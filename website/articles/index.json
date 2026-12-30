@@ -94,7 +94,16 @@
       },
       "readingMinutes": 6,
       "author": "kizi編集部",
-      "url": "/articles/2026.12.30.1"
+      "url": "/articles/2026.12.30.1",
+      "figures": [
+        {
+          "name": "falcon-overview.webp",
+          "hash": "9f24b96fd689e87b2469963c3a6e9e2b164772e0093629d316372a541f3d2411",
+          "ext": "webp",
+          "size": 352450,
+          "contentType": "image/webp"
+        }
+      ]
     },
     {
       "id": "2026.8.19.1",
