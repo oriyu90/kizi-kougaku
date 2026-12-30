@@ -104,7 +104,7 @@
       <div><a class="tag" href="/#engineering">工学</a> <a class="tag" href="/#science">理学</a></div>
       <h1 class="article-title">Falconは記憶への書き込みを1トークンずらす</h1>
       <p class="article-subtitle">KVキャッシュ、固定サイズ状態、そして証拠の読み方</p>
-      <div class="article-meta"><time datetime="2026-12-30">2026.12.30</time><span>約6分</span><span>文 / kizi編集部</span><span>最終更新 2026.12.30</span></div>
+      <div class="article-meta"><time datetime="2026-12-30">2026.12.30</time><span>約9分</span><span>文 / kizi編集部</span><span>最終更新 2026.12.30</span></div>
       <div class="article-actions"><button class="favorite-button" type="button" aria-pressed="false" data-favorite-toggle data-article-slug="2026.12.30.1" data-article-url="/articles/2026.12.30.1" data-article-title="Falconは記憶への書き込みを1トークンずらす" data-article-date="2026-12-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-favorite-label>お気に入りに追加</span></button><button class="read-later-button" type="button" aria-pressed="false" data-read-later-toggle data-article-slug="2026.12.30.1" data-article-url="/articles/2026.12.30.1" data-article-title="Falconは記憶への書き込みを1トークンずらす" data-article-date="2026-12-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8Z"/></svg><span data-read-later-label>あとで読む</span></button></div>
     </header>
     <figure class="article-cover">
@@ -128,18 +128,36 @@
 <h2 id="surface">表層の困りごとから降りる</h2>
 <p>長いチャットでVRAM使用量が増え続ける、生成がだんだん遅くなる、文脈上限に当たって古い話が切れる。LLM利用で見えるこうした現象の裏側には、過去の全トークンのK・Vを保持するKVキャッシュが文脈長に比例して育つ、という構造がある。</p>
 <p>モデルの重みは文脈の長さによらず同じだけVRAMを占めるが、KVキャッシュは「文脈長×バッチサイズ」に比例する。短いやり取りでは重みが支配的で、長文脈・大バッチのサービングではKVが支配的になりうる。「固定サイズ状態で省メモリ」という話は、後者の領域で効く話だという前提を忘れてはいけない。</p>
+<p>文脈長を動かすと3方式のメモリがどう変わるか、例示計算で並べると次のようになる。前提はバッチ1、32層、8 KVヘッド、head_dim 128、fp16で、KVは128 KiB/token、固定サイズ状態は32 MiBと置いた。実モデルでは層数・ヘッド数・次元・dtypeで変わり、状態をfp32で持てば固定状態は倍の64 MiBになる。交点にも注意が要る。この前提では純TransformerのKVが32 MiBに届くのは256 tokens、ハイブリッドでは1,024 tokensで、数百トークン以下の短いやり取りでは固定状態のほうがKVより大きいことすらある。固定サイズ化の旨みは長い文脈・大きなバッチで効く話で、短文脈の省メモリ策ではない。なお、これはFalconの実測値ではない。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>文脈長（tokens）</th><th>純TransformerのKV</th><th>ハイブリッド3:1のKV</th><th>固定サイズ状態</th></tr></thead><tbody><tr><td>4,096</td><td>512 MiB</td><td>128 MiB</td><td>32 MiB</td></tr><tr><td>8,192</td><td>1,024 MiB</td><td>256 MiB</td><td>32 MiB</td></tr><tr><td>16,384</td><td>2,048 MiB</td><td>512 MiB</td><td>32 MiB</td></tr><tr><td>32,768</td><td>4,096 MiB</td><td>1,024 MiB</td><td>32 MiB</td></tr><tr><td>65,536</td><td>8,192 MiB</td><td>2,048 MiB</td><td>32 MiB</td></tr><tr><td>131,072</td><td>16,384 MiB</td><td>4,096 MiB</td><td>32 MiB</td></tr><tr><td>262,144</td><td>32,768 MiB</td><td>8,192 MiB</td><td>32 MiB</td></tr></tbody></table></div>
 <h2 id="shelf">棚と圧縮メモ</h2>
 <p>Transformerは過去を棚に置く。後から正確に取り出せるが、棚は文脈長に比例して伸びる。これに対して線形注意系は、過去を固定サイズの行列に圧縮して持つ。状態はトークンごとに更新され、推論中の重み自体は固定である。つまり状態は「オンライン学習している記憶」と読める。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th></th><th>棚に置く（Transformer／KVキャッシュ）</th><th>ホワイトボードに重ね書き（固定サイズ状態S）</th></tr></thead><tbody><tr><td>持ち方</td><td>過去の全トークンの(k, v)を1つずつ保管する</td><td>1枚の行列Sに外積を重ねていく</td></tr><tr><td>メモリ</td><td>tokens × batchに比例する</td><td>層×ヘッド×次元²で一定</td></tr><tr><td>強み</td><td>後から正確に取り出せる</td><td>文脈が伸びても大きさが変わらない</td></tr><tr><td>弱み</td><td>棚は文脈長に比例して伸びる</td><td>似たキー同士が混ざって読みにくくなる（干渉）</td></tr></tbody></table></div>
+<pre><code>棚:        [k1,v1] [k2,v2] [k3,v3] [k4,v4] [k5,v5] …  ← トークンごとに1組ずつ増える
+重ね書き:  S ← S + φ(k) vᵀ を繰り返す               ← S自体の大きさは一定
+読み出し:  o = Sᵀ φ(q)</code></pre>
 <p>この系譜では、想起との誤差だけを書くdelta rule、そのゲート付き版であるGated DeltaNet、チャネル別ゲートを持つKDAなどが積み重なってきた。Falconは系譜の外から来たのではなく、その流れの先で、書き込みペアの時刻合わせに焦点を当てた仕事として読むのが正確である。</p>
 <p>なお、状態を持つモデルでも系列をchunkに切れば、chunk内は行列積で並列計算し、chunk間だけ状態を受け渡せる。「RNNだから訓練が遅い」は古い常識だが、推論のdecodeが速いかどうかはカーネルの出来次第で、構造だけからは決まらない。</p>
 <h2 id="shift">核心は1トークンのずれ</h2>
 <p>従来型（same-step）では、記憶へ書く組は同じトークンから同時に生まれる。「いま見えているものから、いまのものを当てる」組になっている。Falconはここをずらし、1つ前のキー特徴と現在の値を組にして書く。すると状態は「前の文脈から次を当てる」という、言語モデリングそのものと同じ形の練習をしながら書かれることになる。</p>
 <p>注意したいのは、same-stepが未来リークではないことだ。どちらも未来の情報は使っておらず、因果律違反ではない。違うのは状態の内部目的関数、すなわち「何を予測する練習をしながら書かれるか」だけである。Falconの主張は、その練習問題を次トークン予測に時刻合わせすべきだ、というものだ。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>時刻</th><th>prefix-aligned（Falcon）</th><th>same-step（従来型）</th></tr></thead><tbody><tr><td>t−1</td><td>特徴φ(k_{t−1})の出所。1つ前のトークンから計算済み</td><td>（使わない）</td></tr><tr><td>t</td><td>教師v_tが現れる。記憶へ書く組は(φ(k_{t−1}), v_t)</td><td>φ(k_t)とv_tが同時。記憶へ書く組は(φ(k_t), v_t)</td></tr><tr><td>t+1</td><td>予測したい次トークン</td><td>予測したい次トークン</td></tr></tbody></table></div>
+<p>つまり「教師v_tが現れる前に、特徴は使えたか」への答えが分かれる。Falconでは使えた（前の文脈から次を当てる練習になる）。same-stepでは使えていない（いま見えているものから、いまのものを当てる組になる）。回帰型Falcon-1の処理の流れは、段階に分けると次の5つになる。足し算で勝ったFalcon-3A.3は残差ではなく内積型で、概要の型とベンチマークで勝った型が同じではない点には注意が要る。</p>
+<ol>
+<li>前ステップの特徴φ(k_{t−1})を用意する（x_t = φ(k_{t−1})と置く）。</li>
+<li>新しく現れた値v_tを予測する（ŷ_t = S_{t−1}ᵀ x_t）。</li>
+<li>予測誤差だけを学ぶ（r_t = v_t − S_{t−1}ᵀ x_t）。忘却は縮小λ（0&lt;λ&lt;1）で効かせる。</li>
+<li>正規化した更新で状態を書き換える（S_t = (1−η_t λ_t) S_{t−1} + η_t x_t r_tᵀ）。状態Sはd×dのままでサイズ不変。</li>
+<li>読み出す（o_t = Sᵀ φ(q_t)）。クエリから答えを取り出し、次のステップへ進む。</li>
+</ol>
+<p>対するsoftmax注意は、過去の全トークンのK・VをKVキャッシュに1組ずつ追加し、新しいクエリq_tが全体を参照する。過去をそのまま保存するので正確な検索に強いが、メモリは系列長Nに比例する（O(N)）。fast-weight再帰注意は状態サイズ一定で1ステップのコストも一定（O(1)）だが、圧縮するので干渉し、古い情報は上書きされて混ざり合う。</p>
 <p>型の違いも押さえておきたい。Falcon-1は誤差を使う残差型、Falcon-3は直近の組の窓で書く版で、末尾にAが付く系は残差ではなく加算的な内積型である。概要図で示される型と、ベンチマークで勝った型が同じではない点には注意が要る。</p>
 <h2 id="evidence">証拠の読み方</h2>
 <p>足し算の実験は、1〜32桁で訓練し33〜48桁で評価する長さ外挿の診断である。33〜48桁の平均精度は、Transformerが65.8%、Mamba-2が75.2%、RetNetが82.9%、Falcon-1A.3が85.9%、Falcon-3A.3が87.2%だった。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>モデル</th><th>33〜48桁の平均精度（%）</th></tr></thead><tbody><tr><td>Transformer</td><td>65.8</td></tr><tr><td>Falcon-1.3</td><td>68.8</td></tr><tr><td>Mamba-2</td><td>75.2</td></tr><tr><td>RetNet</td><td>82.9</td></tr><tr><td>Falcon-1A.3</td><td>85.9</td></tr><tr><td>Falcon-3A.3</td><td>87.2</td></tr></tbody></table></div>
 <p>ただし、これは正しい途中経過を与えた条件での1桁ごとの正しさ（teacher-forced精度）であり、48桁を最後まで正解する率ではない。48桁ではFalcon-3A.3も1A.3も69.0で同点で、構成を変えるだけで精度が大きく動くため、正規化とゲイン設計の寄与も大きい。著者自身、この実験を主結果ではなく診断と位置づけている。</p>
 <p>言語モデリングは124M〜130M規模、FineWeb-Edu約49.2Bトークン、系列長1,024で訓練されている。perplexityは回帰型Falcon-1.3が17.1で最も低く、Gated DeltaNetの17.32、Transformerの17.38と差は0.2〜0.6程度である。zero-shot平均はFalcon-1A.2が最良、one-shotはTransformerが最良で、勝者はタスクで割れる。著者の結論は一様な勝利ではなく「競争力の維持」であり、その読み方が正しい。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>モデル</th><th>FineWeb-Edu perplexity（低ほど良い）</th></tr></thead><tbody><tr><td>Falcon-1.3</td><td>17.1</td></tr><tr><td>Gated DeltaNet</td><td>17.32</td></tr><tr><td>Transformer</td><td>17.38</td></tr><tr><td>Falcon-1A.3</td><td>17.4</td></tr><tr><td>Mamba-2</td><td>17.7</td></tr></tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0"><table class="data-table">
 <thead>
 <tr>
@@ -176,6 +194,23 @@
 </table></div>
 <h2 id="adoption">採用されたら何が変わるか</h2>
 <p>現在の実用路線は「全部置き換える」ではなくハイブリッドである。Qwen3-NextとKimi Linearはどちらも線形注意系とfull attentionを3対1で混ぜ、KVを持つ層を4分の1にして、正確な想起はfull attention層に残す。Falconの現実的な入り口は、この線形層のスロットへの移植である。</p>
+<p>16層の例で並べると、配置は次のようになる。full attention（KVあり）は4層に1つで、残りは線形注意系（固定状態）である。</p>
+<pre><code>L16  full attention（KVあり）
+L15  線形注意系（固定状態）
+L14  線形注意系（固定状態）
+L13  線形注意系（固定状態）
+L12  full attention（KVあり）
+L11  線形注意系（固定状態）
+L10  線形注意系（固定状態）
+L9   線形注意系（固定状態）
+L8   full attention（KVあり）
+L7   線形注意系（固定状態）
+L6   線形注意系（固定状態）
+L5   線形注意系（固定状態）
+L4   full attention（KVあり）
+L3   線形注意系（固定状態）
+L2   線形注意系（固定状態）
+L1   線形注意系（固定状態）</code></pre>
 <p>良くなる可能性があるのは、長文脈でのVRAMの天井が下がることと、decodeの1ステップあたりの状態読み書きが文脈長に比例しなくなることだ。ただし状態行列の読み書き自体は毎トークン発生し、速さはカーネル効率次第である。短文脈では固定状態のほうが小さいKVより大きい場合もある。</p>
 <p>難しくなるのは、正確な想起やコピー、prefix cacheのような再利用、分岐や巻き戻し、プロンプト編集である。状態は上書きされるので、過去の位置の状態は現在から復元できない。再利用には位置ごとのcheckpointが必要になる。</p>
 <h2 id="conclusion">結論</h2>
@@ -205,18 +240,36 @@
 <h2 id="surface">من الإزعاج اليومي إلى العمق</h2>
 <p>يزداد استهلاك VRAM في المحادثات الطويلة، ويتباطأ التوليد، ويُقطع السياق القديم عند الحد. خلف هذه الظواهر تقف ذاكرة KV التي تحفظ مفاتيح وقيم كل الرموز الماضية وتنمو مع طول السياق.</p>
 <p>تحتل أوزان النموذج القدر نفسه من VRAM مهما كان السياق، أما ذاكرة KV فتتناسب مع طول السياق مضروبًا في حجم الدفعة. في التبادلات القصيرة تهيمن الأوزان، وفي السياق الطويل والدفعات الكبيرة قد تهيمن ذاكرة KV. حديث توفير الذاكرة بالحالة الثابتة يخص الحالة الثانية.</p>
+<p>حساب توضيحي (دفعة 1، 32 طبقة، 8 رؤوس KV، head_dim 128، fp16؛ KV بمقدار 128 KiB/token والحالة الثابتة 32 MiB) يبين تغير الذاكرة مع طول السياق. تختلف النماذج الحقيقية؛ حالة fp32 تساوي 64 MiB. نقطة التقاطع: KV النقي يبلغ 32 MiB عند 256 tokens والهجين عند 1,024، فقد تكون الحالة الثابتة أكبر في التبادلات القصيرة. الفائدة للسياق الطويل والدفعات الكبيرة. ليست قياسات Falcon.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>السياق (tokens)</th><th>KV لTransformer النقي</th><th>KV الهجين 3:1</th><th>حالة ثابتة الحجم</th></tr></thead><tbody><tr><td>4,096</td><td>512 MiB</td><td>128 MiB</td><td>32 MiB</td></tr><tr><td>8,192</td><td>1,024 MiB</td><td>256 MiB</td><td>32 MiB</td></tr><tr><td>16,384</td><td>2,048 MiB</td><td>512 MiB</td><td>32 MiB</td></tr><tr><td>32,768</td><td>4,096 MiB</td><td>1,024 MiB</td><td>32 MiB</td></tr><tr><td>65,536</td><td>8,192 MiB</td><td>2,048 MiB</td><td>32 MiB</td></tr><tr><td>131,072</td><td>16,384 MiB</td><td>4,096 MiB</td><td>32 MiB</td></tr><tr><td>262,144</td><td>32,768 MiB</td><td>8,192 MiB</td><td>32 MiB</td></tr></tbody></table></div>
 <h2 id="shelf">الرف والمذكرة المضغوطة</h2>
 <p>يضع Transformer الماضي على رف: استرجاع دقيق، لكن الرف يطول مع السياق. أما نماذج الانتباه الخطي فتضغط الماضي في مصفوفة ثابتة الحجم تُحدَّث رمزًا بعد رمز، بينما تبقى الأوزان ثابتة أثناء الاستدلال. الحالة ذاكرة تتعلم عبر الإنترنت.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th></th><th>على رف (Transformer / ذاكرة KV)</th><th>الكتابة فوق لوح (حالة S ثابتة الحجم)</th></tr></thead><tbody><tr><td>طريقة الحفظ</td><td>حفظ (k, v) لكل رمز ماضٍ على حدة</td><td>تجميع الجداءات الخارجية في مصفوفة S واحدة</td></tr><tr><td>الذاكرة</td><td>تتناسب مع tokens × الدفعة</td><td>ثابتة: طبقات × رؤوس × البعد²</td></tr><tr><td>القوة</td><td>استرجاع دقيق لاحقًا</td><td>الحجم ثابت مع نمو السياق</td></tr><tr><td>الضعف</td><td>الرف يطول مع السياق</td><td>المفاتيح المتشابهة تتداخل</td></tr></tbody></table></div>
+<pre><code>الرف:    [k1,v1] [k2,v2] [k3,v3] [k4,v4] [k5,v5] …  ← زوج لكل رمز
+الكتابة: تكرار S ← S + φ(k) vᵀ                      ← حجم S ثابت
+القراءة: o = Sᵀ φ(q)</code></pre>
 <p>تشمل هذه السلالة قاعدة دلتا التي تكتب خطأ الاسترجاع فقط، ونسختها ذات البوابات في Gated DeltaNet، وKDA ببوابات لكل قناة. Falcon ليس غريبًا عن السلالة، بل عمل في نهايتها يركز على توقيت الزوج المكتوب.</p>
 <p>يمكن للنماذج ذات الحالة أن تتدرب بالتوازي داخل المقاطع مع تمرير الحالة بينها، لكن سرعة فك الترميز تعتمد على جودة النواة لا على البنية وحدها.</p>
 <h2 id="shift">الجوهر: إزاحة بمقدار رمز واحد</h2>
 <p>في الصورة التقليدية same-step يولد الزوج المكتوب من الرمز نفسه: مطابقة ما يُرى الآن مع نفسه. يزيح Falcon ذلك فيقرن سمة المفتاح السابق بالقيمة الحالية، فتُكتب الحالة وهي تتدرب على مهمة نمذجة اللغة نفسها: توقع التالي من السياق السابق.</p>
 <p>الكتابة same-step ليست تسربًا من المستقبل؛ لا تستخدم أي من الصورتين معلومات مستقبلية. ما يختلف هو الهدف الداخلي للحالة، أي ما تتدرب على توقعه أثناء كتابتها. ويرى Falcon أن هذا التمرين يجب أن يُحاذى مع توقع الرمز التالي.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>الزمن</th><th>prefix-aligned (Falcon)</th><th>same-step (التقليدي)</th></tr></thead><tbody><tr><td>t−1</td><td>مصدر السمة φ(k_{t−1})، محسوبة من الرمز السابق</td><td>(غير مستخدم)</td></tr><tr><td>t</td><td>يظهر المعلم v_t؛ الزوج المكتوب (φ(k_{t−1}), v_t)</td><td>φ(k_t) وv_t معًا؛ الزوج المكتوب (φ(k_t), v_t)</td></tr><tr><td>t+1</td><td>الرمز التالي المطلوب توقعه</td><td>الرمز التالي المطلوب توقعه</td></tr></tbody></table></div>
+<p>يختلف جواب «هل كانت السمة قابلة للاستخدام قبل ظهور المعلم v_t؟»: نعم لدى Falcon، لا لدى same-step. تدفق Falcon-1 التكراري خمس مراحل. Falcon-3A.3 الفائز في الجمع من نوع الجداء الداخلي لا المتبقي.</p>
+<ol>
+<li>تحضير سمة الخطوة السابقة φ(k_{t−1}) (x_t = φ(k_{t−1})).</li>
+<li>توقع القيمة الجديدة v_t (ŷ_t = S_{t−1}ᵀ x_t).</li>
+<li>تعلم خطأ التوقع فقط (r_t = v_t − S_{t−1}ᵀ x_t)؛ النسيان بانكماش λ (0&lt;λ&lt;1).</li>
+<li>تحديث الحالة بصورة مقننة (S_t = (1−η_t λ_t) S_{t−1} + η_t x_t r_tᵀ)؛ تبقى S بحجم d×d.</li>
+<li>القراءة (o_t = Sᵀ φ(q_t)) والانتقال للخطوة التالية.</li>
+</ol>
+<p>أما انتباه softmax فيضيف K وV لكل رمز إلى ذاكرة KV ويرجع الاستعلام الجديد q_t إلى الكل: بحث دقيق لكن الذاكرة تتناسب مع طول التسلسل N ‏(O(N)). انتباه fast-weight التكراري يبقي الحالة وكلفة الخطوة ثابتتين (O(1)) لكنه يضغط مع تداخل وكتابة فوق القديم.</p>
 <p>تختلف الأنواع أيضًا. Falcon-1 صورة متبقية تستخدم الخطأ، وFalcon-3 يكتب فوق نافذة منزلقة من الأزواج الأخيرة، وعائلة A جمعية بالجداء الداخلي لا متبقية. النوع الظاهر في الرسوم التوضيحية ليس هو الذي فاز في المقارنة.</p>
 <h2 id="evidence">قراءة الأدلة</h2>
 <p>تدرّب تجربة الجمع على 1–32 خانة وتقيّم على 33–48 خانة. بلغ متوسط الدقة في 33–48 خانة 65.8% لـTransformer و75.2% لـMamba-2 و82.9% لـRetNet و85.9% لـFalcon-1A.3 و87.2% لـFalcon-3A.3.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>النموذج</th><th>متوسط الدقة، 33–48 خانة (%)</th></tr></thead><tbody><tr><td>Transformer</td><td>65.8</td></tr><tr><td>Falcon-1.3</td><td>68.8</td></tr><tr><td>Mamba-2</td><td>75.2</td></tr><tr><td>RetNet</td><td>82.9</td></tr><tr><td>Falcon-1A.3</td><td>85.9</td></tr><tr><td>Falcon-3A.3</td><td>87.2</td></tr></tbody></table></div>
 <p>لكنها دقة teacher-forced، أي صحة كل خانة عند إعطاء خطوات وسيطة صحيحة، لا نسبة حل مسائل 48 خانة كاملة. عند 48 خانة يتعادل نوعا Falcon عند 69.0، وتغيّر الإعدادات وحدها يحرك الدقة كثيرًا. المؤلفون أنفسهم يعدّون التجربة تشخيصًا لا نتيجة رئيسية.</p>
 <p>استخدمت نمذجة اللغة 124M–130M معامل ونحو 49.2 مليار رمز من FineWeb-Edu وطول تسلسل 1,024. كانت perplexity الأدنى لدى Falcon-1.3 التكراري عند 17.1 مقابل 17.32 لـGated DeltaNet و17.38 لـTransformer. يختلف الفائز باختلاف المهمة، والخلاصة هي الحفاظ على التنافسية.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>النموذج</th><th>Perplexity على FineWeb-Edu (الأقل أفضل)</th></tr></thead><tbody><tr><td>Falcon-1.3</td><td>17.1</td></tr><tr><td>Gated DeltaNet</td><td>17.32</td></tr><tr><td>Transformer</td><td>17.38</td></tr><tr><td>Falcon-1A.3</td><td>17.4</td></tr><tr><td>Mamba-2</td><td>17.7</td></tr></tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0"><table class="data-table">
 <thead>
 <tr>
@@ -253,6 +306,23 @@
 </table></div>
 <h2 id="adoption">إذا اعتُمد</h2>
 <p>الممارسة الحالية هجينة لا استبدال كامل. يمزج Qwen3-Next وKimi Linear الانتباه الخطي والكامل بنسبة ثلاثة إلى واحد، مع إبقاء الاسترجاع الدقيق في طبقات الانتباه الكامل. مدخل Falcon الواقعي هو هذا الموضع الخطي.</p>
+<p>في مثال من 16 طبقة: انتباه كامل (مع KV) كل أربع طبقات، وانتباه خطي (حالة ثابتة) في الباقي.</p>
+<pre><code>L16  انتباه كامل (مع KV)
+L15  انتباه خطي (حالة ثابتة)
+L14  انتباه خطي (حالة ثابتة)
+L13  انتباه خطي (حالة ثابتة)
+L12  انتباه كامل (مع KV)
+L11  انتباه خطي (حالة ثابتة)
+L10  انتباه خطي (حالة ثابتة)
+L9   انتباه خطي (حالة ثابتة)
+L8   انتباه كامل (مع KV)
+L7   انتباه خطي (حالة ثابتة)
+L6   انتباه خطي (حالة ثابتة)
+L5   انتباه خطي (حالة ثابتة)
+L4   انتباه كامل (مع KV)
+L3   انتباه خطي (حالة ثابتة)
+L2   انتباه خطي (حالة ثابتة)
+L1   انتباه خطي (حالة ثابتة)</code></pre>
 <p>المكاسب المحتملة هي سقف VRAM أدنى في السياق الطويل ووصول إلى الحالة لا يتناسب مع طول السياق. لكن المصفوفة تُقرأ وتُكتب كل رمز، والسرعة رهن بالنواة، وفي السياق القصير قد تكون الحالة الثابتة أكبر من ذاكرة KV صغيرة.</p>
 <p>يصعب الاسترجاع الدقيق والنسخ وإعادة استخدام prefix cache والتفرع والتراجع وتحرير الموجه، لأن الحالة المكتوب فوقها لا يمكن استعادتها للمواضع الماضية دون نقاط حفظ.</p>
 <h2 id="conclusion">الخلاصة</h2>
@@ -279,18 +349,36 @@
 <h2 id="surface">Ausgangspunkt: Alltagsärger</h2>
 <p>Der VRAM-Verbrauch wächst in langen Chats, die Generierung wird langsamer, alter Kontext wird an der Grenze abgeschnitten. Dahinter steht der KV-Cache, der Schlüssel und Werte aller vergangenen Tokens speichert und mit der Kontextlänge wächst.</p>
 <p>Gewichte belegen unabhängig vom Kontext denselben VRAM, der KV-Cache skaliert dagegen mit Kontextlänge mal Batchgröße. Bei kurzen Gesprächen dominieren die Gewichte, bei langem Kontext und großen Batches kann der KV-Cache dominieren. Speicherersparnis durch festen Zustand gilt für das zweite Regime.</p>
+<p>Eine Beispielrechnung (Batch 1, 32 Schichten, 8 KV-Heads, head_dim 128, fp16; KV 128 KiB/Token, fester Zustand 32 MiB) zeigt die Speicheränderung mit der Kontextlänge. Reale Modelle unterscheiden sich; ein fp32-Zustand wäre 64 MiB. Kreuzungspunkt: Reines KV erreicht 32 MiB bei 256 Tokens, hybrides bei 1.024 – bei kurzen Gesprächen kann der feste Zustand größer sein. Der Nutzen liegt bei langem Kontext und großen Batches. Keine Falcon-Messwerte.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Kontext (Tokens)</th><th>KV reiner Transformer</th><th>KV Hybrid 3:1</th><th>Zustand fester Größe</th></tr></thead><tbody><tr><td>4,096</td><td>512 MiB</td><td>128 MiB</td><td>32 MiB</td></tr><tr><td>8,192</td><td>1,024 MiB</td><td>256 MiB</td><td>32 MiB</td></tr><tr><td>16,384</td><td>2,048 MiB</td><td>512 MiB</td><td>32 MiB</td></tr><tr><td>32,768</td><td>4,096 MiB</td><td>1,024 MiB</td><td>32 MiB</td></tr><tr><td>65,536</td><td>8,192 MiB</td><td>2,048 MiB</td><td>32 MiB</td></tr><tr><td>131,072</td><td>16,384 MiB</td><td>4,096 MiB</td><td>32 MiB</td></tr><tr><td>262,144</td><td>32,768 MiB</td><td>8,192 MiB</td><td>32 MiB</td></tr></tbody></table></div>
 <h2 id="shelf">Regal und komprimierte Notizen</h2>
 <p>Der Transformer legt die Vergangenheit ins Regal: exaktes Wiederfinden, aber das Regal wächst. Lineare Aufmerksamkeitsmodelle komprimieren die Vergangenheit in eine Matrix fester Größe, die Token für Token aktualisiert wird, während die Gewichte bei der Inferenz fest bleiben. Der Zustand ist ein Gedächtnis, das online lernt.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th></th><th>Im Regal (Transformer / KV-Cache)</th><th>Whiteboard überschreiben (Zustand S fester Größe)</th></tr></thead><tbody><tr><td>Ablage</td><td>(k, v) jedes vergangenen Tokens einzeln</td><td>Äußere Produkte in einer Matrix S akkumuliert</td></tr><tr><td>Speicher</td><td>Proportional zu Tokens × Batch</td><td>Konstant: Schichten × Heads × Dimension²</td></tr><tr><td>Stärke</td><td>Exaktes Wiederfinden</td><td>Größe bleibt bei wachsendem Kontext</td></tr><tr><td>Schwäche</td><td>Regal wächst mit dem Kontext</td><td>Ähnliche Schlüssel interferieren</td></tr></tbody></table></div>
+<pre><code>Regal:      [k1,v1] [k2,v2] [k3,v3] [k4,v4] [k5,v5] …  ← ein Paar pro Token
+Überschreiben: S ← S + φ(k) vᵀ wiederholen              ← S bleibt gleich groß
+Auslesen:   o = Sᵀ φ(q)</code></pre>
 <p>Zu dieser Linie gehören die Delta-Regel, die nur den Erinnerungsfehler schreibt, ihre gated Variante in Gated DeltaNet und KDA mit Gates pro Kanal. Falcon steht am Ende dieser Linie und fokussiert den Zeitpunkt des geschriebenen Paares.</p>
 <p>Zustandsmodelle können innerhalb von Chunks parallel trainieren und den Zustand zwischen Chunks weitergeben. Ob die Dekodierung schnell ist, hängt aber vom Kernel ab, nicht nur von der Struktur.</p>
 <h2 id="shift">Der Kern: eine Verschiebung um ein Token</h2>
 <p>In der herkömmlichen Same-Step-Form entsteht das geschriebene Paar aus demselben Token: Das jetzt Sichtbare wird mit sich selbst abgeglichen. Falcon verschiebt das und verbindet das vorherige Schlüsselmerkmal mit dem aktuellen Wert. Der Zustand wird dann geschrieben, während er genau die Sprachmodellierungsaufgabe übt: das Nächste aus dem vorherigen Kontext vorherzusagen.</p>
 <p>Same-Step-Schreiben ist kein Zukunftsleck; keine der Formen nutzt Zukunftsinformation. Unterschiedlich ist das interne Ziel des Zustands. Falcon plädiert dafür, diese Übung auf die Vorhersage des nächsten Tokens auszurichten.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Zeit</th><th>prefix-aligned (Falcon)</th><th>same-step (herkömmlich)</th></tr></thead><tbody><tr><td>t−1</td><td>Quelle von φ(k_{t−1}), aus dem vorherigen Token berechnet</td><td>(nicht genutzt)</td></tr><tr><td>t</td><td>Lehrer v_t erscheint; geschrieben wird (φ(k_{t−1}), v_t)</td><td>φ(k_t) und v_t zugleich; geschrieben wird (φ(k_t), v_t)</td></tr><tr><td>t+1</td><td>Zu vorhersagendes nächstes Token</td><td>Zu vorhersagendes nächstes Token</td></tr></tbody></table></div>
+<p>Ob das Merkmal vor dem Lehrer v_t nutzbar war, unterscheidet die Formen: bei Falcon ja, bei Same-Step nein. Der rekurrente Falcon-1-Ablauf hat fünf Stufen. Falcon-3A.3, der Additions-Sieger, ist vom inneren Produkttyp, nicht residual.</p>
+<ol>
+<li>Merkmal φ(k_{t−1}) des vorherigen Schritts bereitstellen (x_t = φ(k_{t−1})).</li>
+<li>Neuen Wert v_t vorhersagen (ŷ_t = S_{t−1}ᵀ x_t).</li>
+<li>Nur den Vorhersagefehler lernen (r_t = v_t − S_{t−1}ᵀ x_t); Vergessen über Schrumpfung λ (0&lt;λ&lt;1).</li>
+<li>Zustand normalisiert aktualisieren (S_t = (1−η_t λ_t) S_{t−1} + η_t x_t r_tᵀ); S bleibt d×d.</li>
+<li>Auslesen (o_t = Sᵀ φ(q_t)) und weiter zum nächsten Schritt.</li>
+</ol>
+<p>Softmax-Aufmerksamkeit hängt K und V jedes Tokens an den KV-Cache und lässt die neue Anfrage q_t alles referenzieren: exakte Suche, aber Speicher proportional zur Sequenzlänge N (O(N)). Fast-Weight-Aufmerksamkeit hält Zustand und Kosten pro Schritt konstant (O(1)), komprimiert aber mit Interferenz und Überschreiben.</p>
 <p>Auch die Varianten zählen. Falcon-1 ist residual und nutzt den Fehler, Falcon-3 schreibt über ein gleitendes Fenster jüngster Paare, und die A-Familie schreibt additiv per innerem Produkt. Die Variante in Übersichtsbildern ist nicht die, die den Benchmark gewann.</p>
 <h2 id="evidence">Die Evidenz lesen</h2>
 <p>Das Additionsexperiment trainiert mit 1–32 Stellen und prüft mit 33–48 Stellen. Die mittlere Genauigkeit bei 33–48 Stellen betrug 65,8 % für den Transformer, 75,2 % für Mamba-2, 82,9 % für RetNet, 85,9 % für Falcon-1A.3 und 87,2 % für Falcon-3A.3.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Modell</th><th>Mittlere Genauigkeit, 33–48 Stellen (%)</th></tr></thead><tbody><tr><td>Transformer</td><td>65.8</td></tr><tr><td>Falcon-1.3</td><td>68.8</td></tr><tr><td>Mamba-2</td><td>75.2</td></tr><tr><td>RetNet</td><td>82.9</td></tr><tr><td>Falcon-1A.3</td><td>85.9</td></tr><tr><td>Falcon-3A.3</td><td>87.2</td></tr></tbody></table></div>
 <p>Das ist Teacher-Forced-Genauigkeit – Richtigkeit pro Stelle bei korrekten Zwischenschritten –, nicht die Rate vollständig gelöster 48-stelliger Aufgaben. Bei 48 Stellen liegen beide Falcon-Varianten mit 69,0 gleichauf, und Konfigurationsänderungen bewegen das Ergebnis stark. Die Autoren selbst sehen darin eine Diagnose.</p>
 <p>Die Sprachmodellierung nutzte 124M–130M Parameter, etwa 49,2 Mrd. FineWeb-Edu-Tokens und Sequenzlänge 1.024. Die Perplexität war beim rekurrenten Falcon-1.3 mit 17,1 am niedrigsten, gegenüber 17,32 bei Gated DeltaNet und 17,38 beim Transformer. Die Sieger wechseln je nach Aufgabe; die Schlussfolgerung lautet gehaltene Wettbewerbsfähigkeit.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Modell</th><th>FineWeb-Edu-Perplexität (niedriger ist besser)</th></tr></thead><tbody><tr><td>Falcon-1.3</td><td>17.1</td></tr><tr><td>Gated DeltaNet</td><td>17.32</td></tr><tr><td>Transformer</td><td>17.38</td></tr><tr><td>Falcon-1A.3</td><td>17.4</td></tr><tr><td>Mamba-2</td><td>17.7</td></tr></tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0"><table class="data-table">
 <thead>
 <tr>
@@ -327,6 +415,23 @@
 </table></div>
 <h2 id="adoption">Wenn es übernommen würde</h2>
 <p>Die Praxis ist hybrid. Qwen3-Next und Kimi Linear mischen lineare und volle Aufmerksamkeit im Verhältnis drei zu eins und behalten exaktes Erinnern in den vollen Schichten. Falcons realistischer Einstieg ist dieser lineare Platz.</p>
+<p>In einem Beispiel mit 16 Schichten: volle Aufmerksamkeit (mit KV) jede vierte Schicht, sonst lineare Aufmerksamkeit (fester Zustand).</p>
+<pre><code>L16  volle Aufmerksamkeit (mit KV)
+L15  lineare Aufmerksamkeit (fester Zustand)
+L14  lineare Aufmerksamkeit (fester Zustand)
+L13  lineare Aufmerksamkeit (fester Zustand)
+L12  volle Aufmerksamkeit (mit KV)
+L11  lineare Aufmerksamkeit (fester Zustand)
+L10  lineare Aufmerksamkeit (fester Zustand)
+L9   lineare Aufmerksamkeit (fester Zustand)
+L8   volle Aufmerksamkeit (mit KV)
+L7   lineare Aufmerksamkeit (fester Zustand)
+L6   lineare Aufmerksamkeit (fester Zustand)
+L5   lineare Aufmerksamkeit (fester Zustand)
+L4   volle Aufmerksamkeit (mit KV)
+L3   lineare Aufmerksamkeit (fester Zustand)
+L2   lineare Aufmerksamkeit (fester Zustand)
+L1   lineare Aufmerksamkeit (fester Zustand)</code></pre>
 <p>Mögliche Gewinne sind eine niedrigere VRAM-Decke bei langem Kontext und Zustandszugriff, der nicht mit der Kontextlänge skaliert. Aber die Matrix wird weiterhin bei jedem Token gelesen und geschrieben, das Tempo hängt von Kernels ab, und bei kurzem Kontext kann der feste Zustand größer sein als ein kleiner KV-Cache.</p>
 <p>Exaktes Erinnern und Kopieren, Prefix-Cache-Wiederverwendung, Verzweigen und Zurückrollen sowie Prompt-Bearbeitung werden schwieriger, weil überschriebener Zustand ohne Checkpoints nicht wiederhergestellt werden kann.</p>
 <h2 id="conclusion">Fazit</h2>
@@ -353,18 +458,36 @@
 <h2 id="surface">Starting from everyday frustrations</h2>
 <p>VRAM use keeps growing in long chats, generation slows down, and old context gets cut at the limit. Behind these symptoms is the KV cache, which stores keys and values for every past token and grows in proportion to context length.</p>
 <p>Model weights occupy the same VRAM regardless of context, but the KV cache scales with context length times batch size. In short exchanges weights dominate; in long-context, large-batch serving the KV cache can dominate. Claims about saving memory with fixed-size state apply to the latter regime.</p>
+<p>An illustrative calculation (batch 1, 32 layers, 8 KV heads, head_dim 128, fp16; KV at 128 KiB/token, fixed state 32 MiB) shows how memory changes with context length. Real models differ by layers, heads, dimension and dtype; an fp32 state would be 64 MiB. Note the crossover: pure KV reaches 32 MiB at 256 tokens and hybrid KV at 1,024, so for short exchanges the fixed state can be larger than the KV cache. The benefit is for long context and large batches, not short-context saving. These are not Falcon measurements.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Context (tokens)</th><th>Pure Transformer KV</th><th>Hybrid 3:1 KV</th><th>Fixed-size state</th></tr></thead><tbody><tr><td>4,096</td><td>512 MiB</td><td>128 MiB</td><td>32 MiB</td></tr><tr><td>8,192</td><td>1,024 MiB</td><td>256 MiB</td><td>32 MiB</td></tr><tr><td>16,384</td><td>2,048 MiB</td><td>512 MiB</td><td>32 MiB</td></tr><tr><td>32,768</td><td>4,096 MiB</td><td>1,024 MiB</td><td>32 MiB</td></tr><tr><td>65,536</td><td>8,192 MiB</td><td>2,048 MiB</td><td>32 MiB</td></tr><tr><td>131,072</td><td>16,384 MiB</td><td>4,096 MiB</td><td>32 MiB</td></tr><tr><td>262,144</td><td>32,768 MiB</td><td>8,192 MiB</td><td>32 MiB</td></tr></tbody></table></div>
 <h2 id="shelf">Shelves and compressed notes</h2>
 <p>A Transformer puts the past on a shelf: exact retrieval, but the shelf grows with context. Linear-attention models instead compress the past into a fixed-size matrix updated token by token, while the weights themselves stay fixed during inference. The state can be read as memory that learns online.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th></th><th>On a shelf (Transformer / KV cache)</th><th>Overwriting a whiteboard (fixed-size state S)</th></tr></thead><tbody><tr><td>How it is held</td><td>Every past token's (k, v) stored individually</td><td>Outer products accumulated into one matrix S</td></tr><tr><td>Memory</td><td>Proportional to tokens × batch</td><td>Constant: layers × heads × dimension²</td></tr><tr><td>Strength</td><td>Exact retrieval later</td><td>Size unchanged as context grows</td></tr><tr><td>Weakness</td><td>The shelf grows with context</td><td>Similar keys interfere and blur (interference)</td></tr></tbody></table></div>
+<pre><code>shelf:     [k1,v1] [k2,v2] [k3,v3] [k4,v4] [k5,v5] …  ← one pair per token
+overwrite: repeat S ← S + φ(k) vᵀ                     ← S itself stays the same size
+readout:   o = Sᵀ φ(q)</code></pre>
 <p>This lineage includes the delta rule, which writes only the recall error, its gated version in Gated DeltaNet, and KDA with per-channel gates. Falcon comes at the end of that line, focusing on the timing of the written pair.</p>
 <p>Stateful models can still train in parallel within chunks, passing state between chunks. But whether decoding is fast depends on kernel quality, not structure alone.</p>
 <h2 id="shift">The core: a one-token shift</h2>
 <p>In the conventional same-step form, the pair written to memory is born from the same token: matching what is visible now against itself. Falcon shifts this, pairing the previous key feature with the current value. The state is then written while practising exactly the language-modelling task: predicting the next from the preceding context.</p>
 <p>Same-step writing is not future leakage; neither form uses future information. What differs is the state's internal objective—what it practises predicting as it is written. Falcon argues that practice problem should be aligned with next-token prediction.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Time</th><th>prefix-aligned (Falcon)</th><th>same-step (conventional)</th></tr></thead><tbody><tr><td>t−1</td><td>Source of feature φ(k_{t−1}), computed from the previous token</td><td>(not used)</td></tr><tr><td>t</td><td>Teacher v_t appears; written pair is (φ(k_{t−1}), v_t)</td><td>φ(k_t) and v_t at once; written pair is (φ(k_t), v_t)</td></tr><tr><td>t+1</td><td>Next token to predict</td><td>Next token to predict</td></tr></tbody></table></div>
+<p>So the answer to “was the feature usable before the teacher v_t appeared?” differs: yes for Falcon (practising next-token prediction from prior context), no for same-step (matching what is visible now against itself). The recurrent Falcon-1 flow splits into five stages. Note Falcon-3A.3, which won on addition, is inner-product type, not residual—the overview type and the winning benchmark type differ.</p>
+<ol>
+<li>Prepare the previous step's feature φ(k_{t−1}) (set x_t = φ(k_{t−1})).</li>
+<li>Predict the newly appeared value v_t (ŷ_t = S_{t−1}ᵀ x_t).</li>
+<li>Learn only the prediction error (r_t = v_t − S_{t−1}ᵀ x_t); forgetting via shrinkage λ (0&lt;λ&lt;1).</li>
+<li>Rewrite the state with a normalised update (S_t = (1−η_t λ_t) S_{t−1} + η_t x_t r_tᵀ); S stays d×d.</li>
+<li>Read out (o_t = Sᵀ φ(q_t)) and move to the next step.</li>
+</ol>
+<p>Softmax attention, by contrast, appends each past token's K and V to the KV cache and lets the new query q_t reference all of it: exact search, but memory proportional to sequence length N (O(N)). Fast-weight recurrent attention keeps state and per-step cost constant (O(1)), but compression causes interference and old information is overwritten and mixed.</p>
 <p>Variants matter too. Falcon-1 is a residual form using the error, Falcon-3 writes over a sliding window of recent pairs, and the A-suffixed family is additive inner-product writing rather than residual. The variant shown in overview diagrams is not the one that won the benchmark.</p>
 <h2 id="evidence">Reading the evidence</h2>
 <p>The addition experiment trains on 1–32 digits and evaluates on 33–48 digits. Mean accuracy on 33–48 digits was 65.8% for a Transformer, 75.2% for Mamba-2, 82.9% for RetNet, 85.9% for Falcon-1A.3 and 87.2% for Falcon-3A.3.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Model</th><th>Mean accuracy, 33–48 digits (%)</th></tr></thead><tbody><tr><td>Transformer</td><td>65.8</td></tr><tr><td>Falcon-1.3</td><td>68.8</td></tr><tr><td>Mamba-2</td><td>75.2</td></tr><tr><td>RetNet</td><td>82.9</td></tr><tr><td>Falcon-1A.3</td><td>85.9</td></tr><tr><td>Falcon-3A.3</td><td>87.2</td></tr></tbody></table></div>
 <p>This is teacher-forced accuracy—per-digit correctness given correct intermediate steps—not the rate of solving 48-digit problems end to end. At 48 digits both Falcon variants tie at 69.0, and configuration changes move accuracy a lot, so normalisation and gain design contribute substantially. The authors themselves treat this as a diagnostic, not the main result.</p>
 <p>Language modelling used 124M–130M parameters, about 49.2B FineWeb-Edu tokens and sequence length 1,024. Perplexity was lowest for recurrent Falcon-1.3 at 17.1, versus 17.32 for Gated DeltaNet and 17.38 for the Transformer—differences of only 0.2–0.6. Winners split by task; the authors' conclusion is maintained competitiveness, and that reading is correct.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Model</th><th>FineWeb-Edu perplexity (lower is better)</th></tr></thead><tbody><tr><td>Falcon-1.3</td><td>17.1</td></tr><tr><td>Gated DeltaNet</td><td>17.32</td></tr><tr><td>Transformer</td><td>17.38</td></tr><tr><td>Falcon-1A.3</td><td>17.4</td></tr><tr><td>Mamba-2</td><td>17.7</td></tr></tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0"><table class="data-table">
 <thead>
 <tr>
@@ -401,6 +524,23 @@
 </table></div>
 <h2 id="adoption">If it were adopted</h2>
 <p>Current practice is hybrid, not wholesale replacement. Qwen3-Next and Kimi Linear both mix linear attention with full attention at three to one, keeping exact recall in the full-attention layers. Falcon's realistic entry point is that linear slot.</p>
+<p>In a 16-layer example the layout is as follows: full attention (with KV) every fourth layer, linear attention (fixed state) elsewhere.</p>
+<pre><code>L16  full attention (with KV)
+L15  linear attention (fixed state)
+L14  linear attention (fixed state)
+L13  linear attention (fixed state)
+L12  full attention (with KV)
+L11  linear attention (fixed state)
+L10  linear attention (fixed state)
+L9   linear attention (fixed state)
+L8   full attention (with KV)
+L7   linear attention (fixed state)
+L6   linear attention (fixed state)
+L5   linear attention (fixed state)
+L4   full attention (with KV)
+L3   linear attention (fixed state)
+L2   linear attention (fixed state)
+L1   linear attention (fixed state)</code></pre>
 <p>Possible gains are a lower VRAM ceiling at long context and per-step state access that does not scale with context length. But the state matrix is still read and written every token, speed depends on kernels, and at short context a fixed state can be larger than a small KV cache.</p>
 <p>Exact recall and copying, prefix-cache reuse, branching and rollback, and prompt editing all become harder, because overwritten state cannot be restored for past positions without checkpoints.</p>
 <h2 id="conclusion">Conclusion</h2>
@@ -427,18 +567,36 @@
 <h2 id="surface">Começando pelos incômodos cotidianos</h2>
 <p>O uso de VRAM cresce em conversas longas, a geração desacelera e o contexto antigo é cortado no limite. Por trás disso está o cache KV, que guarda chaves e valores de todos os tokens passados e cresce com o comprimento do contexto.</p>
 <p>Os pesos ocupam a mesma VRAM independentemente do contexto, mas o cache KV escala com contexto vezes tamanho do lote. Em trocas curtas os pesos dominam; em contexto longo e lotes grandes, o cache KV pode dominar. A economia com estado fixo vale para esse segundo regime.</p>
+<p>Um cálculo ilustrativo (lote 1, 32 camadas, 8 cabeças KV, head_dim 128, fp16; KV de 128 KiB/token, estado fixo de 32 MiB) mostra a memória conforme o contexto. Modelos reais diferem; estado fp32 seria 64 MiB. Cruzamento: o KV puro atinge 32 MiB em 256 tokens e o híbrido em 1.024 — em trocas curtas o estado fixo pode ser maior. O benefício é para contexto longo e lotes grandes. Não são medições do Falcon.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Contexto (tokens)</th><th>KV Transformer puro</th><th>KV híbrido 3:1</th><th>Estado de tamanho fixo</th></tr></thead><tbody><tr><td>4,096</td><td>512 MiB</td><td>128 MiB</td><td>32 MiB</td></tr><tr><td>8,192</td><td>1,024 MiB</td><td>256 MiB</td><td>32 MiB</td></tr><tr><td>16,384</td><td>2,048 MiB</td><td>512 MiB</td><td>32 MiB</td></tr><tr><td>32,768</td><td>4,096 MiB</td><td>1,024 MiB</td><td>32 MiB</td></tr><tr><td>65,536</td><td>8,192 MiB</td><td>2,048 MiB</td><td>32 MiB</td></tr><tr><td>131,072</td><td>16,384 MiB</td><td>4,096 MiB</td><td>32 MiB</td></tr><tr><td>262,144</td><td>32,768 MiB</td><td>8,192 MiB</td><td>32 MiB</td></tr></tbody></table></div>
 <h2 id="shelf">Prateleiras e anotações comprimidas</h2>
 <p>O Transformer coloca o passado numa prateleira: recuperação exata, mas a prateleira cresce. Modelos de atenção linear comprimem o passado numa matriz de tamanho fixo, atualizada token a token, com os pesos fixos na inferência. O estado é uma memória que aprende online.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th></th><th>Na prateleira (Transformer / cache KV)</th><th>Reescrevendo um quadro (estado S de tamanho fixo)</th></tr></thead><tbody><tr><td>Como guarda</td><td>(k, v) de cada token passado, individualmente</td><td>Produtos externos acumulados numa matriz S</td></tr><tr><td>Memória</td><td>Proporcional a tokens × lote</td><td>Constante: camadas × cabeças × dimensão²</td></tr><tr><td>Força</td><td>Recuperação exata depois</td><td>Tamanho inalterado com o contexto</td></tr><tr><td>Fraqueza</td><td>A prateleira cresce com o contexto</td><td>Chaves semelhantes interferem</td></tr></tbody></table></div>
+<pre><code>prateleira: [k1,v1] [k2,v2] [k3,v3] [k4,v4] [k5,v5] …  ← um par por token
+reescrita:  repetir S ← S + φ(k) vᵀ                     ← S mantém o tamanho
+leitura:    o = Sᵀ φ(q)</code></pre>
 <p>Essa linhagem inclui a delta rule, que escreve só o erro de recordação, sua versão com portões no Gated DeltaNet e o KDA, com portões por canal. O Falcon vem no fim dessa linha, focando o momento do par escrito.</p>
 <p>Modelos com estado ainda treinam em paralelo dentro de chunks, passando o estado entre eles. Mas a velocidade de decodificação depende do kernel, não só da estrutura.</p>
 <h2 id="shift">O núcleo: um deslocamento de um token</h2>
 <p>Na forma convencional (same-step), o par escrito nasce do mesmo token: confrontar o que se vê agora consigo mesmo. O Falcon desloca isso, combinando a chave anterior com o valor atual. O estado passa a ser escrito praticando exatamente a tarefa de modelagem de linguagem: prever o próximo a partir do contexto anterior.</p>
 <p>A escrita same-step não é vazamento do futuro; nenhuma das formas usa informação futura. O que muda é o objetivo interno do estado. O Falcon defende alinhar esse exercício à previsão do próximo token.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Tempo</th><th>prefix-aligned (Falcon)</th><th>same-step (convencional)</th></tr></thead><tbody><tr><td>t−1</td><td>Origem de φ(k_{t−1}), calculado do token anterior</td><td>(não usado)</td></tr><tr><td>t</td><td>O professor v_t surge; par escrito (φ(k_{t−1}), v_t)</td><td>φ(k_t) e v_t juntos; par escrito (φ(k_t), v_t)</td></tr><tr><td>t+1</td><td>Próximo token a prever</td><td>Próximo token a prever</td></tr></tbody></table></div>
+<p>Se a característica era utilizável antes do professor v_t difere: no Falcon sim, no same-step não. O fluxo recorrente do Falcon-1 tem cinco etapas. O Falcon-3A.3, vencedor na adição, é do tipo produto interno, não residual.</p>
+<ol>
+<li>Preparar φ(k_{t−1}) do passo anterior (x_t = φ(k_{t−1})).</li>
+<li>Prever o novo valor v_t (ŷ_t = S_{t−1}ᵀ x_t).</li>
+<li>Aprender só o erro de previsão (r_t = v_t − S_{t−1}ᵀ x_t); esquecimento por encolhimento λ (0&lt;λ&lt;1).</li>
+<li>Atualizar o estado de forma normalizada (S_t = (1−η_t λ_t) S_{t−1} + η_t x_t r_tᵀ); S segue d×d.</li>
+<li>Ler (o_t = Sᵀ φ(q_t)) e avançar.</li>
+</ol>
+<p>A atenção softmax anexa K e V de cada token ao cache KV e a nova consulta q_t referencia tudo: busca exata, mas memória proporcional ao comprimento N (O(N)). A atenção recorrente fast-weight mantém estado e custo por passo constantes (O(1)), mas comprime com interferência e sobrescrita.</p>
 <p>As variantes importam. O Falcon-1 é residual e usa o erro, o Falcon-3 escreve sobre uma janela deslizante de pares recentes e a família com sufixo A é aditiva, por produto interno. A variante dos diagramas não é a que venceu o benchmark.</p>
 <h2 id="evidence">Lendo as evidências</h2>
 <p>O experimento de adição treina com 1–32 dígitos e avalia com 33–48. A precisão média em 33–48 dígitos foi 65,8% para o Transformer, 75,2% para o Mamba-2, 82,9% para o RetNet, 85,9% para o Falcon-1A.3 e 87,2% para o Falcon-3A.3.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Modelo</th><th>Precisão média, 33–48 dígitos (%)</th></tr></thead><tbody><tr><td>Transformer</td><td>65.8</td></tr><tr><td>Falcon-1.3</td><td>68.8</td></tr><tr><td>Mamba-2</td><td>75.2</td></tr><tr><td>RetNet</td><td>82.9</td></tr><tr><td>Falcon-1A.3</td><td>85.9</td></tr><tr><td>Falcon-3A.3</td><td>87.2</td></tr></tbody></table></div>
 <p>É precisão teacher-forced — acerto por dígito com passos intermediários corretos — e não a taxa de resolver problemas de 48 dígitos por completo. Em 48 dígitos, ambas as variantes empatam em 69,0, e mudanças de configuração movem muito o resultado. Os próprios autores tratam isso como diagnóstico.</p>
 <p>A modelagem de linguagem usou 124M–130M parâmetros, cerca de 49,2B tokens do FineWeb-Edu e sequência de 1.024. A perplexidade foi menor no Falcon-1.3 recorrente, 17,1, contra 17,32 do Gated DeltaNet e 17,38 do Transformer. Os vencedores variam por tarefa; a conclusão é competitividade mantida.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>Modelo</th><th>Perplexidade FineWeb-Edu (menor é melhor)</th></tr></thead><tbody><tr><td>Falcon-1.3</td><td>17.1</td></tr><tr><td>Gated DeltaNet</td><td>17.32</td></tr><tr><td>Transformer</td><td>17.38</td></tr><tr><td>Falcon-1A.3</td><td>17.4</td></tr><tr><td>Mamba-2</td><td>17.7</td></tr></tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0"><table class="data-table">
 <thead>
 <tr>
@@ -475,6 +633,23 @@
 </table></div>
 <h2 id="adoption">Se fosse adotado</h2>
 <p>A prática atual é híbrida. Qwen3-Next e Kimi Linear misturam atenção linear e completa na proporção de três para um, mantendo a recordação exata nas camadas completas. O ponto de entrada realista do Falcon é esse espaço linear.</p>
+<p>Num exemplo de 16 camadas: atenção completa (com KV) a cada quatro camadas, atenção linear (estado fixo) nas demais.</p>
+<pre><code>L16  atenção completa (com KV)
+L15  atenção linear (estado fixo)
+L14  atenção linear (estado fixo)
+L13  atenção linear (estado fixo)
+L12  atenção completa (com KV)
+L11  atenção linear (estado fixo)
+L10  atenção linear (estado fixo)
+L9   atenção linear (estado fixo)
+L8   atenção completa (com KV)
+L7   atenção linear (estado fixo)
+L6   atenção linear (estado fixo)
+L5   atenção linear (estado fixo)
+L4   atenção completa (com KV)
+L3   atenção linear (estado fixo)
+L2   atenção linear (estado fixo)
+L1   atenção linear (estado fixo)</code></pre>
 <p>Ganhos possíveis: teto de VRAM menor em contexto longo e acesso ao estado sem escalar com o contexto. Mas a matriz ainda é lida e escrita a cada token, a velocidade depende dos kernels e, em contexto curto, o estado fixo pode ser maior que um cache KV pequeno.</p>
 <p>Recordação exata e cópia, reuso de prefix cache, ramificação e reversão e edição de prompt ficam mais difíceis, pois o estado sobrescrito não pode ser restaurado sem checkpoints.</p>
 <h2 id="conclusion">Conclusão</h2>
@@ -501,18 +676,36 @@
 <h2 id="surface">从日常困扰往下挖</h2>
 <p>长对话中VRAM占用不断增长、生成越来越慢、上下文到上限后旧内容被切掉。这些现象背后，是保存过去所有token的K与V的KV缓存，它随上下文长度成比例增长。</p>
 <p>模型权重占用的VRAM与上下文长短无关，KV缓存却与「上下文长度×批大小」成比例。短对话中权重占主导，长上下文、大批量的服务场景中KV可能占主导。「固定状态省内存」说的是后一种情形。</p>
+<p>示例计算（批大小1、32层、8个KV头、head_dim 128、fp16；KV为128 KiB/token，固定状态32 MiB）显示内存随上下文长度的变化。真实模型因层数、头数、维度和dtype而异；fp32状态为64 MiB。注意交点：纯KV在256 tokens达到32 MiB，混合KV在1,024 tokens达到，短对话中固定状态甚至可能更大。收益在长上下文与大批量，而非短上下文。并非Falcon实测值。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>上下文（tokens）</th><th>纯Transformer的KV</th><th>混合3:1的KV</th><th>固定大小状态</th></tr></thead><tbody><tr><td>4,096</td><td>512 MiB</td><td>128 MiB</td><td>32 MiB</td></tr><tr><td>8,192</td><td>1,024 MiB</td><td>256 MiB</td><td>32 MiB</td></tr><tr><td>16,384</td><td>2,048 MiB</td><td>512 MiB</td><td>32 MiB</td></tr><tr><td>32,768</td><td>4,096 MiB</td><td>1,024 MiB</td><td>32 MiB</td></tr><tr><td>65,536</td><td>8,192 MiB</td><td>2,048 MiB</td><td>32 MiB</td></tr><tr><td>131,072</td><td>16,384 MiB</td><td>4,096 MiB</td><td>32 MiB</td></tr><tr><td>262,144</td><td>32,768 MiB</td><td>8,192 MiB</td><td>32 MiB</td></tr></tbody></table></div>
 <h2 id="shelf">货架与压缩笔记</h2>
 <p>Transformer把过去放在货架上：能准确取回，但货架随上下文变长。线性注意力系则把过去压缩进固定大小的矩阵，逐token更新，推理时权重本身不变。状态可以理解为「在线学习的记忆」。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th></th><th>放在货架上（Transformer／KV缓存）</th><th>在白板上重写（固定大小状态S）</th></tr></thead><tbody><tr><td>保存方式</td><td>逐个保存过去每个token的(k, v)</td><td>把外积累加进一块矩阵S</td></tr><tr><td>内存</td><td>与tokens × 批大小成比例</td><td>恒定：层×头×维度²</td></tr><tr><td>优势</td><td>之后能准确取回</td><td>上下文变长大小不变</td></tr><tr><td>弱点</td><td>货架随上下文变长</td><td>相似的键互相干扰</td></tr></tbody></table></div>
+<pre><code>货架:   [k1,v1] [k2,v2] [k3,v3] [k4,v4] [k5,v5] …  ← 每个token一对
+重写:   重复 S ← S + φ(k) vᵀ                        ← S本身大小不变
+读出:   o = Sᵀ φ(q)</code></pre>
 <p>这一谱系包括只写回忆误差的delta rule、带门控的Gated DeltaNet、按通道门控的KDA。Falcon不是谱系之外的来客，而是这条线末端聚焦于写入配对时机的工作。</p>
 <p>带状态的模型也能把序列切成chunk，chunk内并行计算、chunk间传递状态。但decode是否快取决于内核实现，不只取决于结构。</p>
 <h2 id="shift">核心是一个token的错位</h2>
 <p>传统same-step写法中，写入记忆的配对由同一个token同时产生，相当于「用现在看到的去猜现在的东西」。Falcon把这一点错开，用前一个键特征与当前值配对。于是状态是在练习「从前面的上下文猜下一个」——与语言建模本身相同的任务——的过程中被写下的。</p>
 <p>需要注意，same-step并不是未来泄漏；两种写法都不使用未来信息，也不违反因果。不同的是状态的内部目标函数，即它在被写入时练习预测什么。Falcon的主张是，这个练习题应与下一token预测对齐时机。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>时刻</th><th>prefix-aligned（Falcon）</th><th>same-step（传统型）</th></tr></thead><tbody><tr><td>t−1</td><td>特征φ(k_{t−1})的来源，由前一个token算出</td><td>（不用）</td></tr><tr><td>t</td><td>教师v_t出现；写入的配对是(φ(k_{t−1}), v_t)</td><td>φ(k_t)与v_t同时出现；写入(φ(k_t), v_t)</td></tr><tr><td>t+1</td><td>要预测的下一个token</td><td>要预测的下一个token</td></tr></tbody></table></div>
+<p>「教师v_t出现之前特征是否可用」的答案因此不同：Falcon可用，same-step不可用。循环型Falcon-1的流程分五步。注意加法获胜的Falcon-3A.3是内积型而非残差型，示意型号与获胜型号不同。</p>
+<ol>
+<li>准备前一步特征φ(k_{t−1})（记x_t = φ(k_{t−1})）。</li>
+<li>预测新出现的值v_t（ŷ_t = S_{t−1}ᵀ x_t）。</li>
+<li>只学习预测误差（r_t = v_t − S_{t−1}ᵀ x_t）；遗忘由收缩λ（0&lt;λ&lt;1）实现。</li>
+<li>以归一化更新改写状态（S_t = (1−η_t λ_t) S_{t−1} + η_t x_t r_tᵀ）；S保持d×d。</li>
+<li>读出（o_t = Sᵀ φ(q_t)）并进入下一步。</li>
+</ol>
+<p>相比之下，softmax注意力把每个过去token的K、V逐对加入KV缓存，新查询q_t参照全部：检索准确，但内存与序列长N成比例（O(N)）。fast-weight循环注意力状态与每步成本恒定（O(1)），但压缩带来干扰，旧信息被覆盖混合。</p>
 <p>型号差异也要分清。Falcon-1是使用误差的残差型，Falcon-3是在最近配对的滑动窗口上写入，带A后缀的是加法式内积型而非残差型。示意图中的型号与在基准中获胜的型号并不相同。</p>
 <h2 id="evidence">如何读证据</h2>
 <p>加法实验用1–32位训练、33–48位评估。33–48位的平均精度为：Transformer 65.8%、Mamba-2 75.2%、RetNet 82.9%、Falcon-1A.3 85.9%、Falcon-3A.3 87.2%。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>模型</th><th>33–48位平均精度（%）</th></tr></thead><tbody><tr><td>Transformer</td><td>65.8</td></tr><tr><td>Falcon-1.3</td><td>68.8</td></tr><tr><td>Mamba-2</td><td>75.2</td></tr><tr><td>RetNet</td><td>82.9</td></tr><tr><td>Falcon-1A.3</td><td>85.9</td></tr><tr><td>Falcon-3A.3</td><td>87.2</td></tr></tbody></table></div>
 <p>但这是给定正确中间过程时逐位的正确率（teacher-forced精度），不是把48位加法完整做对的比率。48位时两种Falcon同为69.0，且只改配置精度就大幅变化，说明归一化与增益设计的贡献也很大。作者本人也把该实验定位为诊断而非主结果。</p>
 <p>语言建模规模为124M–130M、FineWeb-Edu约49.2B token、序列长1,024。perplexity以循环型Falcon-1.3的17.1最低，Gated DeltaNet为17.32、Transformer为17.38，差距只有0.2–0.6。胜者因任务而异，作者的结论是「维持竞争力」，这个读法是对的。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table"><thead><tr><th>模型</th><th>FineWeb-Edu perplexity（越低越好）</th></tr></thead><tbody><tr><td>Falcon-1.3</td><td>17.1</td></tr><tr><td>Gated DeltaNet</td><td>17.32</td></tr><tr><td>Transformer</td><td>17.38</td></tr><tr><td>Falcon-1A.3</td><td>17.4</td></tr><tr><td>Mamba-2</td><td>17.7</td></tr></tbody></table></div>
 <div class="table-wrap" role="region" tabindex="0"><table class="data-table">
 <thead>
 <tr>
@@ -549,6 +742,23 @@
 </table></div>
 <h2 id="adoption">若被采用会改变什么</h2>
 <p>当前实际路线不是全部替换，而是混合式。Qwen3-Next与Kimi Linear都以3比1混合线性注意力与full attention，把准确回忆留给full attention层。Falcon现实的入口，是移植进这个线性层的位置。</p>
+<p>以16层为例，配置如下：每4层一层full attention（有KV），其余为线性注意力（固定状态）。</p>
+<pre><code>L16  full attention（有KV）
+L15  线性注意力（固定状态）
+L14  线性注意力（固定状态）
+L13  线性注意力（固定状态）
+L12  full attention（有KV）
+L11  线性注意力（固定状态）
+L10  线性注意力（固定状态）
+L9   线性注意力（固定状态）
+L8   full attention（有KV）
+L7   线性注意力（固定状态）
+L6   线性注意力（固定状态）
+L5   线性注意力（固定状态）
+L4   full attention（有KV）
+L3   线性注意力（固定状态）
+L2   线性注意力（固定状态）
+L1   线性注意力（固定状态）</code></pre>
 <p>可能变好的是长上下文下VRAM天花板降低，以及decode每步的状态读写不再随上下文长度增长。但状态矩阵本身每token都要读写，速度取决于内核效率；短上下文时固定状态甚至可能比小的KV缓存更大。</p>
 <p>变难的是准确回忆与复制、prefix cache式复用、分支与回滚、提示编辑。状态会被覆盖，过去位置的状态无法从现在恢复，复用需要逐位置的checkpoint。</p>
 <h2 id="conclusion">结论</h2>
