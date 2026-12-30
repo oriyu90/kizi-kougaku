@@ -56,6 +56,63 @@
   },
   "articles": [
     {
+      "id": "2026.12.30.2",
+      "date": "2026-12-30",
+      "order": 2,
+      "category": "engineering",
+      "secondaryCategories": [
+        "science"
+      ],
+      "title": "半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年",
+      "description": "753BのGLM-5.2に約29.6BのMuse Glimmer 1.5とアクティブ6.7BのMistral 5 Nanoが総合スコアで並び、コード修正と研究寄り数学では上回った。知識と長時間タスクの壁も読む。",
+      "translations": {
+        "ar": {
+          "title": "تجاوز نموذج بحجم 30B وحشَ ما قبل ستة أشهر. نصف عام لحقت فيه النماذج الصغيرة بـ GLM-5.2",
+          "subtitle": "تتفوق في الدرجة الإجمالية وإصلاح الشيفرة، بينما يبقى جدار في المعرفة والمهام الطويلة",
+          "description": "نافس Muse Glimmer 1.5 بنحو 29.6B وMistral 5 Nano ذو المعلمات النشطة 6.7B نموذجَ GLM-5.2 بحجم 753B في الدرجة الإجمالية، وتفوقا عليه في إصلاح الشيفرة والرياضيات القريبة من البحث. نقرأ أيضًا جدارَي المعرفة والمهام الطويلة."
+        },
+        "de": {
+          "title": "Ein 30B-Modell, das das Monster von vor einem halben Jahr übertraf. Ein halbes Jahr, in dem kleine Modelle zu GLM-5.2 aufschlossen",
+          "subtitle": "Beim Gesamtscore und bei Codekorrekturen liegen sie vorn, bei Wissen und langen Aufgaben bleibt noch eine Mauer",
+          "description": "Muse Glimmer 1.5 mit etwa 29.6B und Mistral 5 Nano mit 6.7B aktiven Parametern zogen im Gesamtscore mit dem 753B großen GLM-5.2 gleich und übertrafen es bei Codekorrekturen und forschungsnaher Mathematik. Auch die Mauer bei Wissen und langen Aufgaben wird betrachtet."
+        },
+        "en": {
+          "title": "A 30B Model That Surpassed the Monster of Six Months Ago: The Half Year in Which Small Models Caught Up with GLM-5.2",
+          "subtitle": "Ahead on overall score and code fixes, but walls remain in knowledge and long-running tasks",
+          "description": "Muse Glimmer 1.5, at about 29.6B, and Mistral 5 Nano, with 6.7B active parameters, drew level with the 753B GLM-5.2 on overall score and surpassed it in code fixes and research-oriented mathematics. This article also examines the remaining walls in knowledge and long-running tasks."
+        },
+        "pt": {
+          "title": "Um modelo de 30B superou o monstro de seis meses atrás. Seis meses em que os modelos pequenos alcançaram o GLM-5.2",
+          "subtitle": "Superam na pontuação geral e na correção de código, mas ainda há uma parede no conhecimento e nas tarefas longas",
+          "description": "O Muse Glimmer 1.5, de cerca de 29.6B, e o Mistral 5 Nano, com 6.7B ativos, empataram na pontuação geral com o GLM-5.2, de 753B, e o superaram na correção de código e na matemática voltada à pesquisa. Também lemos a parede do conhecimento e das tarefas longas."
+        },
+        "zh-CN": {
+          "title": "超越半年前怪物的30B。小规模模型追上GLM-5.2的半年",
+          "subtitle": "综合分数和代码修复上反超，知识和长时间任务上仍有壁垒",
+          "description": "约29.6B的Muse Glimmer 1.5和激活参数6.7B的Mistral 5 Nano在综合分数上与753B的GLM-5.2并肩，并在代码修复和偏研究型数学上反超。也要读知识与长时间任务的壁垒。"
+        }
+      },
+      "readingMinutes": 6,
+      "author": "kizi編集部",
+      "url": "/articles/2026.12.30.2",
+      "figures": [
+        {
+          "name": "progress-index.png",
+          "hash": "9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0",
+          "ext": "png",
+          "size": 100133,
+          "contentType": "image/png"
+        },
+        {
+          "name": "diff-vs-glm.png",
+          "hash": "eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b",
+          "ext": "png",
+          "size": 73645,
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
       "id": "2026.12.30.1",
       "date": "2026-12-30",
       "order": 1,

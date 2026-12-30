@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年 | kizi</title>
+  <meta name="description" content="753BのGLM-5.2に約29.6BのMuse Glimmer 1.5とアクティブ6.7BのMistral 5 Nanoが総合スコアで並び、コード修正と研究寄り数学では上回った。知識と長時間タスクの壁も読む。">
+  <meta name="author" content="kizi編集部">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11120f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kizi.pages.dev/articles/2026.12.30.2">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/kizi-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kizi">
+  <link rel="alternate" type="application/rss+xml" title="kizi RSS" href="/feed.xml">
+  <link rel="preload" href="/assets/images/engineering-2026-03.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/assets/styles.css?v=19">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="kizi">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:title" content="半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年">
+  <meta property="og:description" content="753BのGLM-5.2に約29.6BのMuse Glimmer 1.5とアクティブ6.7BのMistral 5 Nanoが総合スコアで並び、コード修正と研究寄り数学では上回った。知識と長時間タスクの壁も読む。">
+  <meta property="og:url" content="https://kizi.pages.dev/articles/2026.12.30.2">
+  <meta property="og:image" content="https://kizi.pages.dev/assets/images/og/2026.12.30.2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Progress Indexの比較図。GLM-5.2が300.6、Muse Glimmer 1.5が323.4、Mistral 5 Nanoが323.7">
+  <meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+  <meta property="article:author" content="kizi編集部">
+  <meta property="article:section" content="工学">
+            <meta property="article:tag" content="LLM">
+  <meta property="article:tag" content="GLM-5.2">
+  <meta property="article:tag" content="Muse Glimmer">
+  <meta property="article:tag" content="Mistral">
+  <meta property="article:tag" content="ベンチマーク">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年">
+  <meta name="twitter:description" content="753BのGLM-5.2に約29.6BのMuse Glimmer 1.5とアクティブ6.7BのMistral 5 Nanoが総合スコアで並び、コード修正と研究寄り数学では上回った。知識と長時間タスクの壁も読む。">
+  <meta name="twitter:image" content="https://kizi.pages.dev/assets/images/og/2026.12.30.2.jpg">
+  <meta name="twitter:image:alt" content="Progress Indexの比較図。GLM-5.2が300.6、Muse Glimmer 1.5が323.4、Mistral 5 Nanoが323.7">
+  <script>
+    (() => {
+      const mode = localStorage.getItem('kizi-theme-mode') || 'system';
+      document.documentElement.dataset.theme = mode === 'system'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : mode;
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "headline": "半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年",
+        "alternativeHeadline": "総合スコアとコード修正では上回り、知識と長時間タスクではまだ壁が残る",
+        "description": "753BのGLM-5.2に約29.6BのMuse Glimmer 1.5とアクティブ6.7BのMistral 5 Nanoが総合スコアで並び、コード修正と研究寄り数学では上回った。知識と長時間タスクの壁も読む。",
+        "image": ["https://kizi.pages.dev/assets/images/og/2026.12.30.2.jpg"],
+        "datePublished": "2026-12-30T09:00:00+09:00",
+        "dateModified": "2026-12-30T09:00:00+09:00",
+        "inLanguage": "ja",
+        "articleSection": ["工学", "理学"],
+        "keywords": ["LLM", "GLM-5.2", "Muse Glimmer", "Mistral", "ベンチマーク"],
+        "author": {"@type": "Organization", "name": "kizi編集部", "url": "https://kizi.pages.dev/"},
+        "publisher": {"@type": "Person", "name": "Yuki Orita", "url": "https://studio-rizi.pages.dev/"},
+        "mainEntityOfPage": "https://kizi.pages.dev/articles/2026.12.30.2"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kizi.pages.dev/"},
+          {"@type": "ListItem", "position": 2, "name": "工学", "item": "https://kizi.pages.dev/#engineering"},
+          {"@type": "ListItem", "position": 3, "name": "半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年", "item": "https://kizi.pages.dev/articles/2026.12.30.2"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body" data-i18n="skipContent">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="kizi ホーム"><span>kizi<span class="brand-dot">.</span></span><span class="brand-tagline">Read beyond<br>the headline</span></a>
+    <div class="header-actions">
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" data-menu-toggle><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label" data-menu-label>メニュー</span></button>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="メインナビゲーション" data-i18n-aria="mainNavigation" data-main-nav>
+    <a href="/#latest" data-i18n="latestNav">最新記事</a><a href="/#categories" data-i18n="categoriesNav">ジャンル</a>
+    <a href="/?edition=engineering#latest" data-i18n="engineeringKizi">工学kiziに飛ぶ</a>
+    <a href="/?edition=other#latest" data-i18n="otherKizi">非工学kiziに飛ぶ</a>
+    <a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener" data-i18n="creatorNav">つくった人 ↗</a>
+    <a href="/favorites" data-i18n="favorites">お気に入り</a>
+    <a href="/read-later" data-i18n="readLater">あとで読む</a>
+    <button class="nav-settings" type="button" data-settings-open data-i18n="settings">閲覧設定</button>
+  </nav>
+  <div class="nav-backdrop" aria-hidden="true" data-menu-backdrop></div>
+  <div class="article-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <main>
+    <header class="article-hero">
+      <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="/">ホーム</a><span>/</span><a href="/#engineering">工学</a><span>/</span><span aria-current="page">Issue 003</span></nav>
+      <p class="eyebrow">Issue 003 / Deep read</p>
+      <div><a class="tag" href="/#engineering">工学</a> <a class="tag" href="/#science">理学</a></div>
+      <h1 class="article-title">半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年</h1>
+      <p class="article-subtitle">総合スコアとコード修正では上回り、知識と長時間タスクではまだ壁が残る</p>
+      <div class="article-meta"><time datetime="2026-12-30">2026.12.30</time><span>約6分</span><span>文 / kizi編集部</span><span>最終更新 2026.12.30</span></div>
+      <div class="article-actions"><button class="favorite-button" type="button" aria-pressed="false" data-favorite-toggle data-article-slug="2026.12.30.2" data-article-url="/articles/2026.12.30.2" data-article-title="半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年" data-article-date="2026-12-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-favorite-label>お気に入りに追加</span></button><button class="read-later-button" type="button" aria-pressed="false" data-read-later-toggle data-article-slug="2026.12.30.2" data-article-url="/articles/2026.12.30.2" data-article-title="半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年" data-article-date="2026-12-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8Z"/></svg><span data-read-later-label>あとで読む</span></button></div>
+    </header>
+    <figure class="article-cover">
+      <img src="/assets/images/engineering-2026-03.webp" data-random-image="engineering" width="1672" height="941" alt="構造物と素材の質感を捉えた工学ジャンルのイメージ" fetchpriority="high">
+    </figure>
+    <div class="article-layout">
+      <aside class="article-aside" aria-label="目次">
+        <div class="article-aside-inner">
+          <h2>Contents</h2>
+          <nav class="toc"><a href="#key-points">要点</a><a href="#yardstick">半年前の物差し</a><a href="#overall-score">総合スコア</a><a href="#coding">コーディング</a><a href="#math-knowledge">数学と知識</a><a href="#long-context">ロングコンテキストと会話</a><a href="#two-ways">二者二様の追いつき方</a><a href="#reference">Qwenとフロンティア</a><a href="#conclusion">結論</a></nav>
+        </div>
+      </aside>
+      <article class="article-body" id="article-body" data-article-body>
+<h2 id="key-points">要点</h2>
+<ul>
+<li>2026年6月のGLM-5.2（総パラメータ753B、アクティブ約40B）に、12月のMuse Glimmer 1.5（約29.6B Dense）とMistral 5 Nano（95.2B、アクティブ6.7B）が並んだ。</li>
+<li>Progress IndexはGLM-5.2の300.6に対し、Glimmer 1.5が323.4、Nanoが323.7で、小規模モデルが総合スコアで上回った。</li>
+<li>DeepSWEのコード修正とFrontierMathの研究寄り数学では差が大きい一方、知識、会話の選好、長時間タスクの安定性ではGLM-5.2側の強さが残る。</li>
+<li>これは完全な上位互換が小さくなったのではなく、大規模モデルの能力が分解され、得意な部分から小規模モデルへ移った半年として読める。</li>
+</ul>
+<h2 id="yardstick">半年前の物差しに、小規模モデルが並んだ</h2>
+<p>2026年6月、GLM-5.2はオープンウェイトモデルの物差しだった。総パラメータ753B、アクティブパラメータ約40Bの巨大なMoEで、1Mトークンのコンテキスト長を「solid」と言い切る設計が売りだった。</p>
+<p>その物差しに、12月になって小規模モデルが並んだ。MetaのMuse Glimmer 1.5は約29.6BのDenseモデル、Mistral AIのMistral 5 Nanoは総パラメータ95.2B、アクティブパラメータ6.7BのMoEである。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>モデル</th>
+<th>公開</th>
+<th>総パラメータ / アクティブパラメータ</th>
+<th>コンテキスト長</th>
+<th>入力モダリティ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.2</td>
+<td>2026年6月</td>
+<td>753B / 約40B</td>
+<td>1M</td>
+<td>モデル本体はテキスト。製品版はvision対応</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>2026年12月17日</td>
+<td>95.2B / 6.7B</td>
+<td>1M</td>
+<td>テキスト・画像・PDF</td>
+</tr>
+<tr>
+<td>Muse Glimmer 1.5</td>
+<td>2026年12月18日</td>
+<td>約29.6B / Dense</td>
+<td>1M</td>
+<td>テキスト・画像・動画</td>
+</tr>
+</tbody>
+</table></div>
+<p>ここでvisionの扱いが少し面白い。GLM-5.2は製品版としてはvisionに対応している。ただし公式ドキュメント上のモデル本体はテキスト入出力で、製品側の別モデルやVision MCPがvisionを担当する構造だ。対してGlimmerとNanoは、モデル本体の時点でマルチモーダルである。**GLM-5.2は製品としてvisionを接続し、小規模モデルはネイティブにvisionを持つ。**半年で変わったのは、そこでもある。</p>
+<h2 id="overall-score">総合スコアでは、追いついたどころか上回っている</h2>
+<p>バージョンをまたいで比較できるProgress Indexでは、GLM-5.2が300.6、Glimmer 1.5が323.4、Nanoが323.7だった。12月組は総合スコアで明確に上回っている。差はGlimmerが$323.4-300.6=22.8$ポイント、Nanoが$323.7-300.6=23.1$ポイントである。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="progress-index-image"><figcaption class="kizi-figure-title">総合スコアでは12月組がGLM-5.2を上回った</figcaption><img class="kizi-figure-image" src="/figure-assets/9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0.png" alt="Progress Indexの比較。GLM-5.2が300.6、Muse Glimmer 1.5が323.4、Mistral 5 Nanoが323.7" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図1：Progress Index。軸は280から始めている。元資料の図をそのまま掲載。</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="progress-index-bars"><figcaption class="kizi-figure-title">Progress Indexの比較</figcaption><div class="kizi-bars" role="img" aria-label="Progress Indexの比較"><div class="kizi-bar-row"><span class="kizi-bar-label">GLM-5.2</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:88.4%"></span></span><span class="kizi-bar-value">300.6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Muse Glimmer 1.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.1%"></span></span><span class="kizi-bar-value">323.4</span></div><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Mistral 5 Nano</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.2%"></span></span><span class="kizi-bar-value">323.7</span></div></div><figcaption class="kizi-figure-caption">バージョンをまたいで比較できる総合スコア。数値は本文の表にも残している。</figcaption></figure>
+<p>ただし、これは「GLM-5.2の完全な上位互換が小さくなった」という意味ではない。内訳を開くと、上回っているベンチマークと、まだ比較条件が揃っていないベンチマークが分かれる。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>ベンチマーク</th>
+<th style="text-align:right">GLM-5.2</th>
+<th style="text-align:right">Glimmer 1.5</th>
+<th style="text-align:right">Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress Index（総合）</td>
+<td style="text-align:right">300.6</td>
+<td style="text-align:right">323.4</td>
+<td style="text-align:right"><strong>323.7</strong></td>
+</tr>
+<tr>
+<td>DeepSWE v1.1（コード修正）</td>
+<td style="text-align:right">46.2</td>
+<td style="text-align:right"><strong>74.1</strong></td>
+<td style="text-align:right">なし</td>
+</tr>
+<tr>
+<td>AutomationBench-AA（業務自動化）</td>
+<td style="text-align:right">なし</td>
+<td style="text-align:right">65.0</td>
+<td style="text-align:right"><strong>70.2</strong></td>
+</tr>
+<tr>
+<td>FrontierMath Tiers 1-3（研究寄り数学）</td>
+<td style="text-align:right">59.2</td>
+<td style="text-align:right">74.7</td>
+<td style="text-align:right"><strong>77.5</strong></td>
+</tr>
+<tr>
+<td>GPQA Diamond（大学院級科学）</td>
+<td style="text-align:right">91.2</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right"><strong>91.4</strong></td>
+</tr>
+<tr>
+<td>HLE（専門知識）</td>
+<td style="text-align:right"><strong>40.5</strong></td>
+<td style="text-align:right">なし</td>
+<td style="text-align:right">なし</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td style="text-align:right">なし</td>
+<td style="text-align:right"><strong>24.7</strong></td>
+<td style="text-align:right">24.6</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="diff-vs-glm-image"><figcaption class="kizi-figure-title">小規模モデルがGLM-5.2を上回ったベンチマーク</figcaption><img class="kizi-figure-image" src="/figure-assets/eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b.png" alt="GLM-5.2との差。GlimmerのDeepSWEがプラス27.9ポイント、NanoのFrontierMathがプラス18.3ポイントなど" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図2：GLM-5.2と直接比較できるベンチマークだけを抜き、差をポイントで示した。右ほどGLM-5.2を上回る。元資料の図をそのまま掲載。</figcaption></figure>
+<p>直接比較できる差を式で並べると、DeepSWEは$74.1-46.2=27.9$ポイント、FrontierMathはGlimmerが$74.7-59.2=15.5$ポイント、Nanoが$77.5-59.2=18.3<span class="kizi-math" role="math" aria-label="ポイントである。GPQA DiamondではGlimmerが"><math><mrow><mtext>ポ</mtext><mtext>イ</mtext><mtext>ン</mtext><mtext>ト</mtext><mtext>で</mtext><mtext>あ</mtext><mtext>る</mtext><mtext>。</mtext><mi>G</mi><mi>P</mi><mi>Q</mi><mi>A</mi><mi>D</mi><mi>i</mi><mi>a</mi><mi>m</mi><mi>o</mi><mi>n</mi><mi>d</mi><mtext>で</mtext><mtext>は</mtext><mi>G</mi><mi>l</mi><mi>i</mi><mi>m</mi><mi>m</mi><mi>e</mi><mi>r</mi><mtext>が</mtext></mrow></math></span>-0.9<span class="kizi-math" role="math" aria-label="ポイント、Nanoが"><math><mrow><mtext>ポ</mtext><mtext>イ</mtext><mtext>ン</mtext><mtext>ト</mtext><mtext>、</mtext><mi>N</mi><mi>a</mi><mi>n</mi><mi>o</mi><mtext>が</mtext></mrow></math></span>+0.2$ポイントで、ほぼ互角の範囲にある。</p>
+<h2 id="coding">コーディングは「修正する能力」から崩れた</h2>
+<p>一番派手なのはDeepSWEである。GLM-5.2の46.2に対してGlimmerが74.1まで伸びた。評価ハーネスなどの条件は完全には揃っていないので小数点の勝負には使えないが、差の大きさ自体は誤差では説明できない。リポジトリを読んで、問題を特定して、修正を入れるタスクでは、30Bモデルがもう753Bモデルの後ろを走っていない。</p>
+<p>Nanoは業務自動化寄りのAutomationBenchで70.2、Glimmerは65.0だった。GLM-5.2側に同じ条件の公表値はないが、少なくともコードと業務ワークフローを回す能力の主役は、大規模モデルだけのものではなくなった。</p>
+<p>一方で、シェルを操作しながら長時間のタスクを完走する能力は話が別だ。GLM-5.2は旧バージョンのTerminal-Benchで非常に高い実績を残しており、12月組の新バージョンのスコアとは直接比較できない。単発の修正では上回っても、長時間タスクの安定性で同じかは、まだ別の問いである。</p>
+<h2 id="math-knowledge">数学は小規模モデル、知識はまだ壁</h2>
+<p>GLM-5.2は競技数学でも大学院級科学でも、6月時点で既に一級品だった。小規模モデルもGPQAでは90台前半に並んでおり、ここはほぼ互角である。</p>
+<p>差が開くのはFrontierMathのような研究寄りの数学で、GLM-5.2の59.2に対してGlimmerが74.7、Nanoが77.5まで来た。競技数学の上限に届いたあと、さらに難しい数学で小規模モデルが半年前の大規模モデルを上回る。これは推論能力の訓練そのものが半年で進んだことを示している。</p>
+<p>逆に知識はまだ壁だ。小規模モデルはHLE-Diamondで24台にとどまり、GLM-5.2のHLE 40.5とは条件が違うため直接は比較できないが、「推論して解く能力」ほどには「保持している知識量」が小さくできていない気配はある。</p>
+<p>知識に対する振る舞いにも性格が出る。Nanoは正答率こそ控えめでも、知らないときに知らないと答える傾向が綺麗で、Glimmerはその中間にある。知識量と、回答の正直さは、別の軸で動いている。</p>
+<h2 id="long-context">ロングコンテキストと会話では、まだ物差しが長い</h2>
+<p>ロングコンテキストはスペック上は互角だ。全モデルが1M級を掲げる。ただしGLM-5.2は最初から「solid 1M」を売りにしていたモデルで、小規模モデルのロングコンテキスト推論を同じ条件で比較した公表値はまだ乏しい。コンテキスト長が1Mと書いてあることと、1Mトークンを最後まで有効に使えることは別物である。</p>
+<p>会話の選好評価でも、GLM-5.2はまだ前にいる。LMArenaの評価ではGLM-5.2が12月組を上回っており、日本語でも順位が付く水準の票を集めているのは大規模モデル側だ。ベンチマークで上回っても、対話モデルとしての選好では半年前の怪物がまだ強い、というねじれが残る。</p>
+<h2 id="two-ways">二者二様の追いつき方</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>モデル</th>
+<th>追いつき方の性格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glimmer 1.5</td>
+<td>Denseモデルで全パラメータを使う。出力トークンが少なく、コード修正で突出する</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>出力トークンが多く、業務自動化とセキュリティ寄りの評価で強い</td>
+</tr>
+</tbody>
+</table></div>
+<p>Glimmerは同じ課題でNanoより大幅に少ない出力トークンで済ませる報告がある。Nanoは脆弱性の発見と修正に寄せた評価で高く、セキュリティ領域では小規模モデルとは思えないスコアを残している。同じ「GLM-5.2超え」でも、片方は少ない出力で修正し、片方は多くの出力でワークフローを回す。</p>
+<h2 id="reference">参考：Qwenと、フロンティア</h2>
+<p>参考として8月のQwen3.8-Flash-Nextを置くと、追いつきは12月に突然起きたわけではないことが分かる。125B本体に51BのN-gram Embeddingを足し、アクティブパラメータは6B、コンテキスト長は262K nativeで拡張1Mという変則的な設計で、DeepSWE 58.7、IFBench 81.3、HLE 35.9だった。指示追従ではGLM-5.2を上回り、知識では届かない。その構図は、12月組にもそのまま残っている。</p>
+<p>そして現在のオープンウェイトのフロンティアであるKimi K3.1 Proを置くと、話はまだ終わっていない。フロンティアはさらに先にあり、小規模モデルがGLM-5.2を上回ったことは、フロンティアに届いたこととは違う。</p>
+<h2 id="conclusion">結論</h2>
+<p>GLM-5.2の役割は半年で変わった。6月には到達目標だったものが、12月には物差しになった。総合スコア、コーディング、研究寄りの数学では小規模モデルがその物差しを上回り、知識、会話の選好、長時間タスクの安定性ではまだ物差しの方が長い。</p>
+<p>半年前の怪物に追いついた、という言い方は少しだけ嘘を含む。正確には、怪物の能力が分解されて、得意な部分から順に小規模モデルへ移っていった。製品版GLM-5.2が外部接続したvisionで処理している入力を、小規模モデルはネイティブなvisionで処理している。残っているのは、知識量と、長時間タスクの安定性と、対話で感じる格の違いである。</p>
+<h2 id="sources">出典</h2>
+<ul>
+<li><a href="https://docs.z.ai/guides/llm/glm-5.2">GLM-5.2公式ドキュメント</a> — Z.ai、2026年参照</li>
+<li><a href="https://docs.z.ai/devpack/mcp/vision-mcp-server">Vision MCP Server</a> — Z.ai、2026年参照</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — Meta、2026年参照</li>
+<li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> — Mistral AI、2026年参照</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> — Qwen、2026年参照</li>
+<li><a href="https://sebastianraschka.com/llm-architecture-gallery/open-weight-gap/">How Far Behind Are Open-Weight LLMs?</a> — Sebastian Raschka、2026年参照</li>
+</ul>
+        <div class="article-end"></div>
+      </article>
+    </div>
+    <div class="article-translations" hidden aria-hidden="true">
+<template data-article-translation="ar">
+<h2 id="key-points">النقاط الرئيسية</h2>
+<ul>
+<li>لحق بـ GLM-5.2 الصادر في يونيو 2026 (إجمالي المعلمات 753B، والنشطة نحو 40B) في ديسمبر كلٌّ من Muse Glimmer 1.5 (نحو 29.6B Dense) وMistral 5 Nano (95.2B، والنشطة 6.7B).</li>
+<li>بلغ Progress Index لدى GLM-5.2 مقدار 300.6، مقابل 323.4 لـ Glimmer 1.5 و323.7 لـ Nano، فتفوقت النماذج الصغيرة في الدرجة الإجمالية.</li>
+<li>بينما الفارق كبير في إصلاح الشيفرة في DeepSWE والرياضيات القريبة من البحث في FrontierMath، تبقى قوة GLM-5.2 في المعرفة، وتفضيل المحادثة، واستقرار المهام الطويلة.</li>
+<li>لا يعني هذا أن بديلًا متفوقًا بالكامل أصبح أصغر، بل يمكن قراءته بوصفه نصف عام تفككت فيه قدرات النموذج الكبير وانتقلت أجزاؤه المتفوقة أولًا إلى النماذج الصغيرة.</li>
+</ul>
+<h2 id="yardstick">نماذج صغيرة اصطفت إلى جانب مقياس ما قبل ستة أشهر</h2>
+<p>في يونيو 2026، كان GLM-5.2 مقياس النماذج مفتوحة الأوزان. كان نموذج MoE ضخمًا بإجمالي معلمات 753B ومعلمات نشطة نحو 40B، وكانت نقطة بيعه تصميمًا يصف طول سياق قدره 1M رمز بأنه «solid» دون تردد.</p>
+<p>وإلى جانب هذا المقياس، اصطفت في ديسمبر نماذج صغيرة. Muse Glimmer 1.5 من Meta نموذج Dense بنحو 29.6B، وMistral 5 Nano من Mistral AI نموذج MoE بإجمالي معلمات 95.2B ومعلمات نشطة 6.7B.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>النموذج</th>
+<th>الإصدار</th>
+<th>إجمالي المعلمات / المعلمات النشطة</th>
+<th>طول السياق</th>
+<th>وسائط الإدخال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.2</td>
+<td>يونيو 2026</td>
+<td>753B / نحو 40B</td>
+<td>1M</td>
+<td>النموذج نفسه نصي. نسخة المنتج تدعم الرؤية</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>17 ديسمبر 2026</td>
+<td>95.2B / 6.7B</td>
+<td>1M</td>
+<td>نص وصور وPDF</td>
+</tr>
+<tr>
+<td>Muse Glimmer 1.5</td>
+<td>18 ديسمبر 2026</td>
+<td>نحو 29.6B / Dense</td>
+<td>1M</td>
+<td>نص وصور وفيديو</td>
+</tr>
+</tbody>
+</table></div>
+<p>وهنا يصبح التعامل مع الرؤية مثيرًا بعض الشيء. يدعم GLM-5.2 الرؤية بوصفه منتجًا. لكن النموذج نفسه في الوثائق الرسمية للإدخال والإخراج النصي، وبنيته تجعل نموذجًا آخر في جانب المنتج أو Vision MCP يتولى الرؤية. في المقابل، Glimmer وNano متعددا الوسائط منذ مستوى النموذج نفسه. <strong>يربط GLM-5.2 الرؤية بوصفه منتجًا، بينما تمتلك النماذج الصغيرة الرؤية أصلًا.</strong> وما تغير في نصف عام يشمل هذا أيضًا.</p>
+<h2 id="overall-score">في الدرجة الإجمالية، لم تلحق فحسب بل تفوقت</h2>
+<p>في Progress Index القابل للمقارنة عبر الإصدارات، بلغ GLM-5.2 مقدار 300.6، وGlimmer 1.5 مقدار 323.4، وNano مقدار 323.7. تتفوق مجموعة ديسمبر بوضوح في الدرجة الإجمالية. الفارق لـ Glimmer هو $323.4-300.6=22.8$ نقطة، ولـ Nano هو $323.7-300.6=23.1$ نقطة.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="progress-index-image"><figcaption class="kizi-figure-title">في الدرجة الإجمالية تفوقت مجموعة ديسمبر على GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0.png" alt="مقارنة Progress Index. GLM-5.2 عند 300.6، وMuse Glimmer 1.5 عند 323.4، وMistral 5 Nano عند 323.7" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 1: Progress Index. يبدأ المحور من 280. نُشر شكل المادة الأصلية كما هو.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="progress-index-bars"><figcaption class="kizi-figure-title">مقارنة Progress Index</figcaption><div class="kizi-bars" role="img" aria-label="مقارنة Progress Index"><div class="kizi-bar-row"><span class="kizi-bar-label">GLM-5.2</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:88.4%"></span></span><span class="kizi-bar-value">300.6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Muse Glimmer 1.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.1%"></span></span><span class="kizi-bar-value">323.4</span></div><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Mistral 5 Nano</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.2%"></span></span><span class="kizi-bar-value">323.7</span></div></div><figcaption class="kizi-figure-caption">درجة إجمالية قابلة للمقارنة عبر الإصدارات. تبقى الأرقام أيضًا في جدول النص.</figcaption></figure>
+<p>لكن هذا لا يعني أن «بديلًا متفوقًا بالكامل عن GLM-5.2 أصبح أصغر». عند فتح التفاصيل، تنفصل المعايير التي تتفوق فيها عن المعايير التي لم تتوحد شروط مقارنتها بعد.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>المعيار</th>
+<th style="text-align:right">GLM-5.2</th>
+<th style="text-align:right">Glimmer 1.5</th>
+<th style="text-align:right">Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress Index (الإجمالي)</td>
+<td style="text-align:right">300.6</td>
+<td style="text-align:right">323.4</td>
+<td style="text-align:right"><strong>323.7</strong></td>
+</tr>
+<tr>
+<td>DeepSWE v1.1 (إصلاح الشيفرة)</td>
+<td style="text-align:right">46.2</td>
+<td style="text-align:right"><strong>74.1</strong></td>
+<td style="text-align:right">لا يوجد</td>
+</tr>
+<tr>
+<td>AutomationBench-AA (أتمتة الأعمال)</td>
+<td style="text-align:right">لا يوجد</td>
+<td style="text-align:right">65.0</td>
+<td style="text-align:right"><strong>70.2</strong></td>
+</tr>
+<tr>
+<td>FrontierMath Tiers 1-3 (رياضيات قريبة من البحث)</td>
+<td style="text-align:right">59.2</td>
+<td style="text-align:right">74.7</td>
+<td style="text-align:right"><strong>77.5</strong></td>
+</tr>
+<tr>
+<td>GPQA Diamond (علوم بمستوى الدراسات العليا)</td>
+<td style="text-align:right">91.2</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right"><strong>91.4</strong></td>
+</tr>
+<tr>
+<td>HLE (معرفة متخصصة)</td>
+<td style="text-align:right"><strong>40.5</strong></td>
+<td style="text-align:right">لا يوجد</td>
+<td style="text-align:right">لا يوجد</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td style="text-align:right">لا يوجد</td>
+<td style="text-align:right"><strong>24.7</strong></td>
+<td style="text-align:right">24.6</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="diff-vs-glm-image"><figcaption class="kizi-figure-title">المعايير التي تفوقت فيها النماذج الصغيرة على GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b.png" alt="الفارق عن GLM-5.2. DeepSWE لدى Glimmer زائد 27.9 نقطة، وFrontierMath لدى Nano زائد 18.3 نقطة، وغير ذلك" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 2: استُخرجت فقط المعايير القابلة للمقارنة المباشرة مع GLM-5.2، وعُرض الفارق بالنقاط. كلما اتجهنا يمينًا زاد التفوق على GLM-5.2. نُشر شكل المادة الأصلية كما هو.</figcaption></figure>
+<p>إذا رتبنا الفروق القابلة للمقارنة المباشرة في صيغ، فإن DeepSWE هو $74.1-46.2=27.9$ نقطة، وFrontierMath لدى Glimmer هو $74.7-59.2=15.5$ نقطة، ولدى Nano هو $77.5-59.2=18.3$ نقطة. وفي GPQA Diamond، Glimmer عند <span class="kizi-math" role="math" aria-label="-0.9"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>0.9</mn></mrow></math></span> نقطة وNano عند <span class="kizi-math" role="math" aria-label="+0.2"><math><mrow><mo form="prefix" stretchy="false">+</mo><mn>0.2</mn></mrow></math></span> نقطة، وهما في نطاق التكافؤ تقريبًا.</p>
+<h2 id="coding">انهارت البرمجة من «قدرة الإصلاح»</h2>
+<p>الأكثر إبهارًا هو DeepSWE. مقابل 46.2 لـ GLM-5.2، امتد Glimmer إلى 74.1. شروط مثل بيئة التقييم ليست موحدة تمامًا، لذا لا يصلح هذا لحسم منافسة على الكسور العشرية، لكن حجم الفارق نفسه لا يفسره الخطأ. في مهام قراءة المستودع وتحديد المشكلة وإدخال الإصلاح، لم يعد نموذج 30B يركض خلف نموذج 753B.</p>
+<p>بلغ Nano في AutomationBench المائل إلى أتمتة الأعمال 70.2، وGlimmer 65.0. لا توجد قيمة منشورة بالشروط نفسها لدى GLM-5.2، لكن على الأقل لم تعد القدرة على تشغيل الشيفرة وسير عمل الأعمال حكرًا على النماذج الكبيرة.</p>
+<p>في المقابل، القدرة على إتمام مهمة طويلة أثناء تشغيل الصدفة قصة أخرى. ترك GLM-5.2 سجلًا عاليًا جدًا في إصدار قديم من Terminal-Bench، ولا يمكن مقارنته مباشرة بدرجات مجموعة ديسمبر في الإصدار الجديد. وحتى إن تفوقت في إصلاح منفرد، فإن مساواتها في استقرار المهام الطويلة ما تزال سؤالًا آخر.</p>
+<h2 id="math-knowledge">الرياضيات للنماذج الصغيرة، والمعرفة ما تزال جدارًا</h2>
+<p>كان GLM-5.2 منذ يونيو من الطراز الأول في رياضيات المسابقات وعلوم الدراسات العليا على حد سواء. وتصطف النماذج الصغيرة أيضًا في أوائل التسعينات في GPQA، وهنا التكافؤ تقريبًا.</p>
+<p>ينفتح الفارق في الرياضيات القريبة من البحث مثل FrontierMath، إذ مقابل 59.2 لـ GLM-5.2 جاء Glimmer عند 74.7 وNano عند 77.5. بعد بلوغ سقف رياضيات المسابقات، تتفوق النماذج الصغيرة في رياضيات أصعب على نموذج كبير من قبل ستة أشهر. وهذا يدل على أن تدريب قدرة الاستدلال نفسه تقدم في نصف عام.</p>
+<p>وفي المقابل، المعرفة ما تزال جدارًا. تبقى النماذج الصغيرة في HLE-Diamond عند مستوى 24، ولا يمكن مقارنتها مباشرة بـ HLE لدى GLM-5.2 عند 40.5 لاختلاف الشروط، لكن هناك إشارة إلى أن «كمية المعرفة المحفوظة» لم تصغر بقدر «قدرة الحل بالاستدلال».</p>
+<p>وتظهر الشخصية أيضًا في السلوك تجاه المعرفة. Nano، رغم تواضع دقة إجاباته، يميل بصورة نظيفة إلى القول إنه لا يعرف حين لا يعرف، وGlimmer في المنتصف. تتحرك كمية المعرفة وصدق الإجابة على محورين مختلفين.</p>
+<h2 id="long-context">في السياق الطويل والمحادثة، ما يزال المقياس أطول</h2>
+<p>السياق الطويل متكافئ على مستوى المواصفات. ترفع كل النماذج مستوى 1M. لكن GLM-5.2 نموذج باع منذ البداية «solid 1M»، وما تزال القيم المنشورة التي تقارن استدلال السياق الطويل لدى النماذج الصغيرة بالشروط نفسها قليلة. كتابة أن طول السياق 1M شيء، والقدرة على استخدام 1M رمز بفاعلية حتى النهاية شيء آخر.</p>
+<p>وفي تقييم تفضيل المحادثة أيضًا، ما يزال GLM-5.2 في المقدمة. في تقييم LMArena يتفوق GLM-5.2 على مجموعة ديسمبر، والجانب الذي يجمع أصواتًا بمستوى يمنحه مرتبة حتى في اليابانية هو النموذج الكبير. يبقى التواء مفاده أنه حتى إن تفوقت في المعايير، فإن وحش ما قبل ستة أشهر ما يزال قويًا في التفضيل بوصفه نموذج حوار.</p>
+<h2 id="two-ways">طريقتان مختلفتان للحاق</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>النموذج</th>
+<th>طبيعة طريقة اللحاق</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glimmer 1.5</td>
+<td>يستخدم كل المعلمات في نموذج Dense. رموز إخراجه قليلة، ويبرز في إصلاح الشيفرة</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>رموز إخراجه كثيرة، وقوي في تقييمات أتمتة الأعمال والمائلة إلى الأمن</td>
+</tr>
+</tbody>
+</table></div>
+<p>هناك تقارير بأن Glimmer يكتفي في المهمة نفسها برموز إخراج أقل بكثير من Nano. وNano عالٍ في التقييمات المائلة إلى اكتشاف الثغرات وإصلاحها، ويترك في مجال الأمن درجات لا توحي بأنه نموذج صغير. حتى في «تجاوز GLM-5.2» نفسه، أحدهما يصلح بإخراج قليل، والآخر يشغّل سير العمل بإخراج كثير.</p>
+<h2 id="reference">مرجع: Qwen والحدود القصوى</h2>
+<p>إذا وضعنا Qwen3.8-Flash-Next من أغسطس مرجعًا، يتبين أن اللحاق لم يحدث فجأة في ديسمبر. بتصميم غير تقليدي يضيف 51B من N-gram Embedding إلى جسم 125B، ومعلمات نشطة 6B، وطول سياق 262K أصليًا يمتد إلى 1M، بلغ DeepSWE 58.7 وIFBench 81.3 وHLE 35.9. يتفوق على GLM-5.2 في اتباع التعليمات ولا يبلغه في المعرفة. وتبقى هذه الصورة كما هي في مجموعة ديسمبر أيضًا.</p>
+<p>وإذا وضعنا Kimi K3.1 Pro، وهو الحدود القصوى الحالية للنماذج مفتوحة الأوزان، فالقصة لم تنته بعد. الحدود القصوى أبعد من ذلك، وتفوق النماذج الصغيرة على GLM-5.2 يختلف عن بلوغها الحدود القصوى.</p>
+<h2 id="conclusion">الخلاصة</h2>
+<p>تغير دور GLM-5.2 في نصف عام. ما كان في يونيو هدفًا للبلوغ صار في ديسمبر مقياسًا. في الدرجة الإجمالية والبرمجة والرياضيات القريبة من البحث تتفوق النماذج الصغيرة على ذلك المقياس، وفي المعرفة وتفضيل المحادثة واستقرار المهام الطويلة ما يزال المقياس أطول.</p>
+<p>القول إنها لحقت بوحش ما قبل ستة أشهر يحمل كذبة صغيرة. بدقة أكبر، تفككت قدرات الوحش وانتقلت إلى النماذج الصغيرة بدءًا بالأجزاء المتفوقة. المدخلات التي يعالجها منتج GLM-5.2 برؤية موصولة خارجيًا تعالجها النماذج الصغيرة برؤية أصلية. وما يبقى هو كمية المعرفة، واستقرار المهام الطويلة، وفارق المكانة الذي يُحس في الحوار.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://docs.z.ai/guides/llm/glm-5.2">وثائق GLM-5.2 الرسمية</a> — Z.ai، رُجعت في 2026</li>
+<li><a href="https://docs.z.ai/devpack/mcp/vision-mcp-server">Vision MCP Server</a> — Z.ai، رُجعت في 2026</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — Meta، رُجعت في 2026</li>
+<li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> — Mistral AI، رُجعت في 2026</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> — Qwen، رُجعت في 2026</li>
+<li><a href="https://sebastianraschka.com/llm-architecture-gallery/open-weight-gap/">How Far Behind Are Open-Weight LLMs?</a> — Sebastian Raschka، رُجعت في 2026</li>
+</ul>
+</template>
+<template data-article-translation="de">
+<h2 id="key-points">Kernpunkte</h2>
+<ul>
+<li>Zu GLM-5.2 aus dem Juni 2026 (insgesamt 753B Parameter, etwa 40B aktiv) schlossen im Dezember Muse Glimmer 1.5 (etwa 29.6B, Dense) und Mistral 5 Nano (95.2B, 6.7B aktiv) auf.</li>
+<li>Beim Progress Index lag GLM-5.2 bei 300.6, Glimmer 1.5 bei 323.4 und Nano bei 323.7; die kleinen Modelle übertrafen es damit beim Gesamtscore.</li>
+<li>Bei Codekorrekturen in DeepSWE und forschungsnaher Mathematik in FrontierMath ist der Unterschied groß, während bei Wissen, Gesprächspräferenz und Stabilität bei langen Aufgaben die Stärke von GLM-5.2 bestehen bleibt.</li>
+<li>Das lässt sich nicht als vollständiger, nur kleiner gewordener Nachfolger lesen, sondern als ein halbes Jahr, in dem die Fähigkeiten großer Modelle zerlegt wurden und von ihren Stärken ausgehend auf kleine Modelle übergingen.</li>
+</ul>
+<h2 id="yardstick">Kleine Modelle schlossen zum Maßstab von vor einem halben Jahr auf</h2>
+<p>Im Juni 2026 war GLM-5.2 der Maßstab für Open-Weight-Modelle. Es war ein riesiges MoE mit insgesamt 753B Parametern und etwa 40B aktiven Parametern, dessen Verkaufsargument ein Design war, das eine Kontextlänge von 1M Token rundheraus als „solid“ bezeichnete.</p>
+<p>Zu diesem Maßstab schlossen im Dezember kleine Modelle auf. Metas Muse Glimmer 1.5 ist ein Dense-Modell mit etwa 29.6B, Mistral AIs Mistral 5 Nano ein MoE mit insgesamt 95.2B Parametern und 6.7B aktiven Parametern.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Modell</th>
+<th>Veröffentlichung</th>
+<th>Parameter gesamt / aktiv</th>
+<th>Kontextlänge</th>
+<th>Eingabemodalitäten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.2</td>
+<td>Juni 2026</td>
+<td>753B / etwa 40B</td>
+<td>1M</td>
+<td>Das Modell selbst ist textbasiert. Die Produktversion unterstützt Vision</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>17. Dezember 2026</td>
+<td>95.2B / 6.7B</td>
+<td>1M</td>
+<td>Text, Bild, PDF</td>
+</tr>
+<tr>
+<td>Muse Glimmer 1.5</td>
+<td>18. Dezember 2026</td>
+<td>etwa 29.6B / Dense</td>
+<td>1M</td>
+<td>Text, Bild, Video</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hier ist der Umgang mit Vision ein wenig interessant. GLM-5.2 unterstützt als Produkt Vision. Das Modell selbst ist in der offiziellen Dokumentation jedoch auf Texteingabe und -ausgabe ausgelegt, und ein separates Modell auf Produktseite oder Vision MCP übernimmt die Vision. Glimmer und Nano sind dagegen schon als Modell selbst multimodal. <strong>GLM-5.2 verbindet Vision als Produkt, die kleinen Modelle besitzen Vision nativ.</strong> Auch darin hat sich in einem halben Jahr etwas verändert.</p>
+<h2 id="overall-score">Beim Gesamtscore haben sie nicht nur aufgeschlossen, sondern liegen vorn</h2>
+<p>Beim Progress Index, der versionsübergreifend verglichen werden kann, lag GLM-5.2 bei 300.6, Glimmer 1.5 bei 323.4 und Nano bei 323.7. Die Dezember-Gruppe liegt beim Gesamtscore deutlich vorn. Der Abstand beträgt bei Glimmer $323.4-300.6=22.8$ Punkte und bei Nano $323.7-300.6=23.1$ Punkte.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="progress-index-image"><figcaption class="kizi-figure-title">Beim Gesamtscore übertraf die Dezember-Gruppe GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0.png" alt="Vergleich des Progress Index. GLM-5.2 liegt bei 300.6, Muse Glimmer 1.5 bei 323.4 und Mistral 5 Nano bei 323.7" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 1: Progress Index. Die Achse beginnt bei 280. Die Abbildung aus dem Ausgangsmaterial wird unverändert gezeigt.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="progress-index-bars"><figcaption class="kizi-figure-title">Vergleich des Progress Index</figcaption><div class="kizi-bars" role="img" aria-label="Vergleich des Progress Index"><div class="kizi-bar-row"><span class="kizi-bar-label">GLM-5.2</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:88.4%"></span></span><span class="kizi-bar-value">300.6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Muse Glimmer 1.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.1%"></span></span><span class="kizi-bar-value">323.4</span></div><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Mistral 5 Nano</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.2%"></span></span><span class="kizi-bar-value">323.7</span></div></div><figcaption class="kizi-figure-caption">Ein Gesamtscore, der versionsübergreifend verglichen werden kann. Die Werte bleiben auch in der Tabelle im Text erhalten.</figcaption></figure>
+<p>Das bedeutet jedoch nicht, dass „ein vollständiger Nachfolger von GLM-5.2 kleiner geworden ist“. Öffnet man die Aufschlüsselung, trennen sich Benchmarks, bei denen sie vorn liegen, von Benchmarks, bei denen die Vergleichsbedingungen noch nicht übereinstimmen.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align:right">GLM-5.2</th>
+<th style="text-align:right">Glimmer 1.5</th>
+<th style="text-align:right">Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress Index (gesamt)</td>
+<td style="text-align:right">300.6</td>
+<td style="text-align:right">323.4</td>
+<td style="text-align:right"><strong>323.7</strong></td>
+</tr>
+<tr>
+<td>DeepSWE v1.1 (Codekorrektur)</td>
+<td style="text-align:right">46.2</td>
+<td style="text-align:right"><strong>74.1</strong></td>
+<td style="text-align:right">keine Angabe</td>
+</tr>
+<tr>
+<td>AutomationBench-AA (Geschäftsautomatisierung)</td>
+<td style="text-align:right">keine Angabe</td>
+<td style="text-align:right">65.0</td>
+<td style="text-align:right"><strong>70.2</strong></td>
+</tr>
+<tr>
+<td>FrontierMath Tiers 1-3 (forschungsnahe Mathematik)</td>
+<td style="text-align:right">59.2</td>
+<td style="text-align:right">74.7</td>
+<td style="text-align:right"><strong>77.5</strong></td>
+</tr>
+<tr>
+<td>GPQA Diamond (Wissenschaft auf Graduiertenniveau)</td>
+<td style="text-align:right">91.2</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right"><strong>91.4</strong></td>
+</tr>
+<tr>
+<td>HLE (Fachwissen)</td>
+<td style="text-align:right"><strong>40.5</strong></td>
+<td style="text-align:right">keine Angabe</td>
+<td style="text-align:right">keine Angabe</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td style="text-align:right">keine Angabe</td>
+<td style="text-align:right"><strong>24.7</strong></td>
+<td style="text-align:right">24.6</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="diff-vs-glm-image"><figcaption class="kizi-figure-title">Benchmarks, bei denen kleine Modelle GLM-5.2 übertrafen</figcaption><img class="kizi-figure-image" src="/figure-assets/eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b.png" alt="Differenz zu GLM-5.2. Unter anderem liegt Glimmer bei DeepSWE um 27.9 Punkte und Nano bei FrontierMath um 18.3 Punkte vorn" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 2: Nur direkt mit GLM-5.2 vergleichbare Benchmarks wurden ausgewählt und die Differenz in Punkten dargestellt. Weiter rechts bedeutet stärker über GLM-5.2. Die Abbildung aus dem Ausgangsmaterial wird unverändert gezeigt.</figcaption></figure>
+<p>Reiht man die direkt vergleichbaren Differenzen als Formeln auf, beträgt DeepSWE $74.1-46.2=27.9$ Punkte, FrontierMath bei Glimmer $74.7-59.2=15.5$ Punkte und bei Nano $77.5-59.2=18.3$ Punkte. Bei GPQA Diamond liegt Glimmer bei <span class="kizi-math" role="math" aria-label="-0.9"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>0.9</mn></mrow></math></span> Punkten und Nano bei <span class="kizi-math" role="math" aria-label="+0.2"><math><mrow><mo form="prefix" stretchy="false">+</mo><mn>0.2</mn></mrow></math></span> Punkten, also ungefähr im Bereich eines Gleichstands.</p>
+<h2 id="coding">Programmieren brach bei der „Fähigkeit zu korrigieren“ ein</h2>
+<p>Am spektakulärsten ist DeepSWE. Gegenüber 46.2 bei GLM-5.2 stieg Glimmer auf 74.1. Bedingungen wie die Evaluierungsharness stimmen nicht vollständig überein, sodass dies nicht für einen Wettstreit um Dezimalstellen taugt, aber die Größe des Abstands selbst lässt sich nicht mit einem Fehler erklären. Bei Aufgaben, ein Repository zu lesen, ein Problem zu bestimmen und eine Korrektur einzufügen, läuft ein 30B-Modell nicht mehr hinter einem 753B-Modell her.</p>
+<p>Nano erreichte bei AutomationBench, das eher auf Geschäftsautomatisierung ausgerichtet ist, 70.2, Glimmer 65.0. Für GLM-5.2 gibt es keinen veröffentlichten Wert unter denselben Bedingungen, aber zumindest gehört die Hauptrolle bei der Fähigkeit, Code und Geschäfts-Workflows auszuführen, nicht mehr allein großen Modellen.</p>
+<p>Andererseits ist die Fähigkeit, während der Bedienung einer Shell lange Aufgaben zu Ende zu bringen, eine andere Geschichte. GLM-5.2 hinterließ in einer älteren Version von Terminal-Bench sehr hohe Leistungen, die sich nicht direkt mit den Werten der Dezember-Gruppe in der neuen Version vergleichen lassen. Ob die Stabilität bei langen Aufgaben dieselbe ist, auch wenn sie bei einzelnen Korrekturen vorn liegen, bleibt eine andere Frage.</p>
+<h2 id="math-knowledge">Mathematik gehört den kleinen Modellen, Wissen ist noch eine Mauer</h2>
+<p>GLM-5.2 war schon im Juni sowohl in Wettbewerbsmathematik als auch in Wissenschaft auf Graduiertenniveau erstklassig. Auch die kleinen Modelle liegen bei GPQA in den niedrigen 90ern; hier herrscht ungefähr Gleichstand.</p>
+<p>Der Abstand öffnet sich bei forschungsnaher Mathematik wie FrontierMath, wo gegenüber 59.2 bei GLM-5.2 Glimmer auf 74.7 und Nano auf 77.5 kamen. Nachdem die Obergrenze der Wettbewerbsmathematik erreicht ist, übertreffen kleine Modelle bei noch schwierigerer Mathematik ein großes Modell von vor einem halben Jahr. Das zeigt, dass sich das Training der Schlussfolgerungsfähigkeit selbst in einem halben Jahr weiterentwickelt hat.</p>
+<p>Umgekehrt ist Wissen noch eine Mauer. Die kleinen Modelle bleiben bei HLE-Diamond in den 24ern, und wegen unterschiedlicher Bedingungen lässt sich das nicht direkt mit 40.5 bei HLE für GLM-5.2 vergleichen, aber es gibt Anzeichen dafür, dass die „Menge des behaltenen Wissens“ nicht so stark verkleinert werden konnte wie die „Fähigkeit, durch Schlussfolgern zu lösen“.</p>
+<p>Auch im Verhalten gegenüber Wissen zeigt sich Charakter. Nano ist bei der Trefferquote zwar zurückhaltend, neigt aber sauber dazu, zu antworten, dass es etwas nicht weiß, wenn es es nicht weiß, und Glimmer liegt dazwischen. Wissensmenge und Ehrlichkeit der Antworten bewegen sich auf getrennten Achsen.</p>
+<h2 id="long-context">Bei langem Kontext und Gesprächen ist der Maßstab noch lang</h2>
+<p>Beim langen Kontext herrscht auf dem Papier Gleichstand. Alle Modelle werben mit der 1M-Klasse. GLM-5.2 war jedoch von Anfang an ein Modell, das „solid 1M“ als Verkaufsargument nutzte, und veröffentlichte Werte, die das Schlussfolgern kleiner Modelle mit langem Kontext unter denselben Bedingungen vergleichen, sind noch spärlich. Dass als Kontextlänge 1M geschrieben steht und dass 1M Token bis zum Ende wirksam genutzt werden können, sind zwei verschiedene Dinge.</p>
+<p>Auch bei der Präferenzbewertung von Gesprächen liegt GLM-5.2 noch vorn. In der LMArena-Bewertung übertrifft GLM-5.2 die Dezember-Gruppe, und auch auf Japanisch sammelt die Seite der großen Modelle Stimmen in einem Ausmaß, das zu einer Platzierung führt. Es bleibt die Verdrehung, dass das Monster von vor einem halben Jahr als Dialogmodell in der Präferenz noch stark ist, selbst wenn es in Benchmarks übertroffen wird.</p>
+<h2 id="two-ways">Zwei verschiedene Arten aufzuschließen</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Modell</th>
+<th>Charakter des Aufschließens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glimmer 1.5</td>
+<td>Nutzt als Dense-Modell alle Parameter. Es hat wenige Ausgabe-Token und ragt bei Codekorrekturen heraus</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>Es hat viele Ausgabe-Token und ist bei Geschäftsautomatisierung und sicherheitsnahen Bewertungen stark</td>
+</tr>
+</tbody>
+</table></div>
+<p>Es gibt Berichte, dass Glimmer bei derselben Aufgabe mit deutlich weniger Ausgabe-Token auskommt als Nano. Nano schneidet bei Bewertungen hoch ab, die auf das Finden und Korrigieren von Schwachstellen ausgerichtet sind, und hinterlässt im Sicherheitsbereich Werte, die man einem kleinen Modell nicht zutrauen würde. Selbst beim selben „Übertreffen von GLM-5.2“ korrigiert das eine mit wenig Ausgabe, während das andere mit viel Ausgabe Workflows ausführt.</p>
+<h2 id="reference">Referenz: Qwen und die Frontier</h2>
+<p>Stellt man als Referenz Qwen3.8-Flash-Next aus dem August daneben, wird klar, dass das Aufschließen nicht plötzlich im Dezember geschah. Mit einem ungewöhnlichen Design, das zu einem 125B-Hauptmodell ein 51B großes N-gram Embedding hinzufügt, 6B aktive Parameter besitzt und eine Kontextlänge von 262K nativ sowie 1M erweitert hat, erreichte es DeepSWE 58.7, IFBench 81.3 und HLE 35.9. Bei der Befolgung von Anweisungen übertraf es GLM-5.2, beim Wissen erreichte es es nicht. Diese Konstellation bleibt auch bei der Dezember-Gruppe unverändert bestehen.</p>
+<p>Und stellt man Kimi K3.1 Pro daneben, die gegenwärtige Frontier der Open-Weight-Modelle, ist die Geschichte noch nicht zu Ende. Die Frontier liegt noch weiter vorn, und dass kleine Modelle GLM-5.2 übertrafen, ist nicht dasselbe, wie die Frontier erreicht zu haben.</p>
+<h2 id="conclusion">Fazit</h2>
+<p>Die Rolle von GLM-5.2 hat sich in einem halben Jahr verändert. Was im Juni ein Ziel war, wurde im Dezember zum Maßstab. Beim Gesamtscore, beim Programmieren und bei forschungsnaher Mathematik übertreffen kleine Modelle diesen Maßstab, während bei Wissen, Gesprächspräferenz und Stabilität bei langen Aufgaben der Maßstab noch länger ist.</p>
+<p>Zu sagen, sie hätten zum Monster von vor einem halben Jahr aufgeschlossen, enthält eine kleine Lüge. Genauer gesagt wurden die Fähigkeiten des Monsters zerlegt und gingen der Reihe nach, von seinen Stärken ausgehend, auf kleine Modelle über. Eingaben, die das Produkt GLM-5.2 mit extern verbundener Vision verarbeitet, verarbeiten kleine Modelle mit nativer Vision. Was bleibt, sind die Wissensmenge, die Stabilität bei langen Aufgaben und der im Dialog spürbare Unterschied im Rang.</p>
+<h2 id="sources">Quellen</h2>
+<ul>
+<li><a href="https://docs.z.ai/guides/llm/glm-5.2">Offizielle Dokumentation zu GLM-5.2</a> — Z.ai, abgerufen 2026</li>
+<li><a href="https://docs.z.ai/devpack/mcp/vision-mcp-server">Vision MCP Server</a> — Z.ai, abgerufen 2026</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — Meta, abgerufen 2026</li>
+<li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> — Mistral AI, abgerufen 2026</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> — Qwen, abgerufen 2026</li>
+<li><a href="https://sebastianraschka.com/llm-architecture-gallery/open-weight-gap/">How Far Behind Are Open-Weight LLMs?</a> — Sebastian Raschka, abgerufen 2026</li>
+</ul>
+</template>
+<template data-article-translation="en">
+<h2 id="key-points">Key points</h2>
+<ul>
+<li>GLM-5.2 from June 2026 (753B total parameters, about 40B active) has been joined by December's Muse Glimmer 1.5 (about 29.6B, Dense) and Mistral 5 Nano (95.2B, 6.7B active).</li>
+<li>On the Progress Index, compared with GLM-5.2's 300.6, Glimmer 1.5 scored 323.4 and Nano scored 323.7, with the small models ahead on overall score.</li>
+<li>While the gaps are large in DeepSWE code fixes and FrontierMath research-oriented mathematics, GLM-5.2 retains strength in knowledge, conversational preference, and stability on long-running tasks.</li>
+<li>This can be read not as a complete superior replacement becoming smaller, but as a half year in which a large model's capabilities were broken apart and moved, starting with its strongest parts, into small models.</li>
+</ul>
+<h2 id="yardstick">Small models have drawn level with the yardstick from six months ago</h2>
+<p>In June 2026, GLM-5.2 was the yardstick for open-weight models. It was a huge MoE with 753B total parameters and about 40B active parameters, and its selling point was a design that confidently called its 1M-token context length “solid.”</p>
+<p>In December, small models drew level with that yardstick. Meta's Muse Glimmer 1.5 is a Dense model of about 29.6B, and Mistral AI's Mistral 5 Nano is an MoE with 95.2B total parameters and 6.7B active parameters.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Model</th>
+<th>Released</th>
+<th>Total parameters / active parameters</th>
+<th>Context length</th>
+<th>Input modalities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.2</td>
+<td>June 2026</td>
+<td>753B / about 40B</td>
+<td>1M</td>
+<td>The model itself is text-based. The product version supports vision</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>December 17, 2026</td>
+<td>95.2B / 6.7B</td>
+<td>1M</td>
+<td>Text, images, and PDFs</td>
+</tr>
+<tr>
+<td>Muse Glimmer 1.5</td>
+<td>December 18, 2026</td>
+<td>About 29.6B / Dense</td>
+<td>1M</td>
+<td>Text, images, and video</td>
+</tr>
+</tbody>
+</table></div>
+<p>The treatment of vision here is a little interesting. GLM-5.2 supports vision as a product. However, in the official documentation, the model itself has text input and output, and a separate model on the product side or Vision MCP handles vision. By contrast, Glimmer and Nano are multimodal at the level of the model itself. <strong>GLM-5.2 connects vision as a product, while the small models have native vision.</strong> That, too, changed over the half year.</p>
+<h2 id="overall-score">On overall score, they have not just caught up—they are ahead</h2>
+<p>On the Progress Index, which can be compared across versions, GLM-5.2 scored 300.6, Glimmer 1.5 scored 323.4, and Nano scored 323.7. The December pair is clearly ahead on overall score. The difference is $323.4-300.6=22.8$ points for Glimmer and $323.7-300.6=23.1$ points for Nano.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="progress-index-image"><figcaption class="kizi-figure-title">On overall score, the December pair surpassed GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0.png" alt="Progress Index comparison. GLM-5.2 scored 300.6, Muse Glimmer 1.5 scored 323.4, and Mistral 5 Nano scored 323.7" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 1: Progress Index. The axis starts at 280. The figure from the original material is reproduced as is.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="progress-index-bars"><figcaption class="kizi-figure-title">Progress Index comparison</figcaption><div class="kizi-bars" role="img" aria-label="Progress Index comparison"><div class="kizi-bar-row"><span class="kizi-bar-label">GLM-5.2</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:88.4%"></span></span><span class="kizi-bar-value">300.6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Muse Glimmer 1.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.1%"></span></span><span class="kizi-bar-value">323.4</span></div><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Mistral 5 Nano</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.2%"></span></span><span class="kizi-bar-value">323.7</span></div></div><figcaption class="kizi-figure-caption">Overall score that can be compared across versions. The values are also retained in the table in the text.</figcaption></figure>
+<p>However, this does not mean that “a complete superior replacement for GLM-5.2 has become smaller.” When the breakdown is opened up, the benchmarks where they are ahead separate from the benchmarks where the comparison conditions are not yet aligned.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align:right">GLM-5.2</th>
+<th style="text-align:right">Glimmer 1.5</th>
+<th style="text-align:right">Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress Index (overall)</td>
+<td style="text-align:right">300.6</td>
+<td style="text-align:right">323.4</td>
+<td style="text-align:right"><strong>323.7</strong></td>
+</tr>
+<tr>
+<td>DeepSWE v1.1 (code fixes)</td>
+<td style="text-align:right">46.2</td>
+<td style="text-align:right"><strong>74.1</strong></td>
+<td style="text-align:right">None</td>
+</tr>
+<tr>
+<td>AutomationBench-AA (business automation)</td>
+<td style="text-align:right">None</td>
+<td style="text-align:right">65.0</td>
+<td style="text-align:right"><strong>70.2</strong></td>
+</tr>
+<tr>
+<td>FrontierMath Tiers 1-3 (research-oriented mathematics)</td>
+<td style="text-align:right">59.2</td>
+<td style="text-align:right">74.7</td>
+<td style="text-align:right"><strong>77.5</strong></td>
+</tr>
+<tr>
+<td>GPQA Diamond (graduate-level science)</td>
+<td style="text-align:right">91.2</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right"><strong>91.4</strong></td>
+</tr>
+<tr>
+<td>HLE (specialist knowledge)</td>
+<td style="text-align:right"><strong>40.5</strong></td>
+<td style="text-align:right">None</td>
+<td style="text-align:right">None</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td style="text-align:right">None</td>
+<td style="text-align:right"><strong>24.7</strong></td>
+<td style="text-align:right">24.6</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="diff-vs-glm-image"><figcaption class="kizi-figure-title">Benchmarks where the small models surpassed GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b.png" alt="Differences from GLM-5.2. Glimmer&#39;s DeepSWE is plus 27.9 points, Nano&#39;s FrontierMath is plus 18.3 points, and so on" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 2: Only benchmarks that can be directly compared with GLM-5.2 were extracted, with differences shown in points. Further to the right means further ahead of GLM-5.2. The figure from the original material is reproduced as is.</figcaption></figure>
+<p>Lining up the directly comparable differences as equations, DeepSWE is $74.1-46.2=27.9$ points, and FrontierMath is $74.7-59.2=15.5$ points for Glimmer and $77.5-59.2=18.3$ points for Nano. On GPQA Diamond, Glimmer is at <span class="kizi-math" role="math" aria-label="-0.9"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>0.9</mn></mrow></math></span> points and Nano is at <span class="kizi-math" role="math" aria-label="+0.2"><math><mrow><mo form="prefix" stretchy="false">+</mo><mn>0.2</mn></mrow></math></span> points, putting them in a roughly even range.</p>
+<h2 id="coding">Coding broke first at the ability to fix</h2>
+<p>The most spectacular result is DeepSWE. Against GLM-5.2's 46.2, Glimmer extended to 74.1. Conditions such as the evaluation harness are not completely aligned, so this cannot be used for a contest over decimal points, but the size of the difference itself cannot be explained by error. On tasks that read a repository, identify the problem, and apply a fix, the 30B model is no longer running behind the 753B model.</p>
+<p>Nano scored 70.2 on AutomationBench, which leans toward business automation, and Glimmer scored 65.0. There is no published value under the same conditions on the GLM-5.2 side, but at the very least, the leading role in the ability to run code and business workflows no longer belongs only to large models.</p>
+<p>On the other hand, the ability to complete long-running tasks while operating a shell is a different story. GLM-5.2 left very high results on the old version of Terminal-Bench, and those cannot be directly compared with the December pair's scores on the new version. Even if they are ahead on one-off fixes, whether they are the same in stability on long-running tasks is still a separate question.</p>
+<h2 id="math-knowledge">Mathematics belongs to the small models; knowledge is still a wall</h2>
+<p>GLM-5.2 was already first-class in both competitive mathematics and graduate-level science as of June. The small models are also lined up in the low 90s on GPQA, and here they are roughly even.</p>
+<p>The gap opens in research-oriented mathematics such as FrontierMath, where against GLM-5.2's 59.2, Glimmer reached 74.7 and Nano reached 77.5. After reaching the ceiling of competitive mathematics, small models surpass the large model of six months earlier in even harder mathematics. This shows that the training of reasoning ability itself advanced over the half year.</p>
+<p>Conversely, knowledge is still a wall. The small models remain in the 24s on HLE-Diamond, and although the conditions differ from GLM-5.2's HLE 40.5, so they cannot be directly compared, there are signs that the “amount of knowledge retained” has not been made as small as the “ability to reason and solve.”</p>
+<p>Character also shows in behavior toward knowledge. Although Nano's accuracy is modest, its tendency to answer that it does not know when it does not know is clean, and Glimmer is in between. The amount of knowledge and the honesty of answers are moving on separate axes.</p>
+<h2 id="long-context">In long context and conversation, the yardstick is still longer</h2>
+<p>In long context, they are even on specifications. Every model advertises the 1M class. However, GLM-5.2 was a model that sold “solid 1M” from the start, and published values comparing the small models' long-context reasoning under the same conditions are still scarce. Having a context length written as 1M and being able to use 1M tokens effectively to the end are different things.</p>
+<p>GLM-5.2 is also still ahead in conversational preference evaluation. In LMArena evaluation, GLM-5.2 surpasses the December pair, and it is the large model side that is gathering enough votes to be ranked even in Japanese. A twist remains: even if they are ahead on benchmarks, the monster of six months ago is still strong in preference as a conversational model.</p>
+<h2 id="two-ways">Two different ways of catching up</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Model</th>
+<th>Character of its way of catching up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glimmer 1.5</td>
+<td>Uses all parameters as a Dense model. It has few output tokens and stands out in code fixes</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>Has many output tokens and is strong in business automation and security-leaning evaluations</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are reports that Glimmer gets by with substantially fewer output tokens than Nano on the same task. Nano is high in evaluations oriented toward discovering and fixing vulnerabilities, and in the security domain it leaves scores that do not seem like those of a small model. Even with the same “surpassing GLM-5.2,” one fixes with little output, and the other runs workflows with much output.</p>
+<h2 id="reference">Reference: Qwen and the frontier</h2>
+<p>Placing August's Qwen3.8-Flash-Next as a reference makes it clear that the catching up did not suddenly happen in December. With an irregular design that adds a 51B N-gram Embedding to a 125B body, has 6B active parameters, and has a context length of 262K native with 1M extension, it scored 58.7 on DeepSWE, 81.3 on IFBench, and 35.9 on HLE. It surpasses GLM-5.2 in instruction following and does not reach it in knowledge. That structure remains as is in the December pair.</p>
+<p>And placing Kimi K3.1 Pro, the current open-weight frontier, the story is not over yet. The frontier is still further ahead, and the small models surpassing GLM-5.2 is different from having reached the frontier.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>GLM-5.2's role changed over the half year. What was a target to reach in June became a yardstick in December. On overall score, coding, and research-oriented mathematics, the small models surpass that yardstick, while in knowledge, conversational preference, and stability on long-running tasks, the yardstick is still longer.</p>
+<p>Saying that they caught up with the monster of six months ago contains a slight lie. More accurately, the monster's capabilities were broken apart and moved into small models in order, starting with its strongest parts. The input that the product version of GLM-5.2 processes with externally connected vision, the small models process with native vision. What remains is the amount of knowledge, stability on long-running tasks, and the difference in stature felt in conversation.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://docs.z.ai/guides/llm/glm-5.2">GLM-5.2 official documentation</a> — Z.ai, accessed in 2026</li>
+<li><a href="https://docs.z.ai/devpack/mcp/vision-mcp-server">Vision MCP Server</a> — Z.ai, accessed in 2026</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — Meta, accessed in 2026</li>
+<li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> — Mistral AI, accessed in 2026</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> — Qwen, accessed in 2026</li>
+<li><a href="https://sebastianraschka.com/llm-architecture-gallery/open-weight-gap/">How Far Behind Are Open-Weight LLMs?</a> — Sebastian Raschka, accessed in 2026</li>
+</ul>
+</template>
+<template data-article-translation="pt">
+<h2 id="key-points">Pontos principais</h2>
+<ul>
+<li>Ao GLM-5.2 de junho de 2026 (753B de parâmetros no total, cerca de 40B ativos), juntaram-se em dezembro o Muse Glimmer 1.5 (cerca de 29.6B, Dense) e o Mistral 5 Nano (95.2B, 6.7B ativos).</li>
+<li>No Progress Index, contra 300.6 do GLM-5.2, o Glimmer 1.5 marcou 323.4 e o Nano, 323.7: os modelos pequenos superaram o maior na pontuação geral.</li>
+<li>Enquanto a diferença é grande na correção de código do DeepSWE e na matemática voltada à pesquisa do FrontierMath, no conhecimento, na preferência em conversas e na estabilidade em tarefas longas a força do GLM-5.2 ainda permanece.</li>
+<li>Isso pode ser lido não como um substituto completo e superior que ficou menor, mas como seis meses em que as capacidades do modelo grande foram decompostas e migraram, a partir das partes em que ele era bom, para os modelos pequenos.</li>
+</ul>
+<h2 id="yardstick">Modelos pequenos se alinharam à régua de seis meses atrás</h2>
+<p>Em junho de 2026, o GLM-5.2 era a régua dos modelos de pesos abertos. Era um MoE enorme, com 753B de parâmetros no total e cerca de 40B de parâmetros ativos, cujo atrativo era o projeto que afirmava sem rodeios um comprimento de contexto de 1M de tokens como &quot;solid&quot;.</p>
+<p>A essa régua, em dezembro, alinharam-se modelos pequenos. O Muse Glimmer 1.5, da Meta, é um modelo Dense de cerca de 29.6B; o Mistral 5 Nano, da Mistral AI, é um MoE com 95.2B de parâmetros no total e 6.7B de parâmetros ativos.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Lançamento</th>
+<th>Parâmetros totais / parâmetros ativos</th>
+<th>Comprimento de contexto</th>
+<th>Modalidades de entrada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.2</td>
+<td>Junho de 2026</td>
+<td>753B / cerca de 40B</td>
+<td>1M</td>
+<td>O modelo em si é de texto. A versão de produto é compatível com vision</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>17 de dezembro de 2026</td>
+<td>95.2B / 6.7B</td>
+<td>1M</td>
+<td>Texto, imagem e PDF</td>
+</tr>
+<tr>
+<td>Muse Glimmer 1.5</td>
+<td>18 de dezembro de 2026</td>
+<td>Cerca de 29.6B / Dense</td>
+<td>1M</td>
+<td>Texto, imagem e vídeo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aqui, o tratamento da vision é um pouco interessante. O GLM-5.2, como versão de produto, é compatível com vision. No entanto, na documentação oficial, o modelo em si é de entrada e saída de texto, e a estrutura é tal que outro modelo do lado do produto ou o Vision MCP fica responsável pela vision. Em contraste, o Glimmer e o Nano são multimodais já no próprio modelo. <strong>O GLM-5.2 conecta a vision como produto, e os modelos pequenos têm vision de forma nativa.</strong> O que mudou em seis meses também está aí.</p>
+<h2 id="overall-score">Na pontuação geral, não apenas alcançaram: superaram</h2>
+<p>No Progress Index, que permite comparações entre versões, o GLM-5.2 marcou 300.6, o Glimmer 1.5, 323.4, e o Nano, 323.7. O grupo de dezembro supera claramente na pontuação geral. A diferença é de $323.4-300.6=22.8$ pontos para o Glimmer e de $323.7-300.6=23.1$ pontos para o Nano.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="progress-index-image"><figcaption class="kizi-figure-title">Na pontuação geral, o grupo de dezembro superou o GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0.png" alt="Comparação do Progress Index. GLM-5.2 com 300.6, Muse Glimmer 1.5 com 323.4 e Mistral 5 Nano com 323.7" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 1: Progress Index. O eixo começa em 280. Figura do material original reproduzida como está.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="progress-index-bars"><figcaption class="kizi-figure-title">Comparação do Progress Index</figcaption><div class="kizi-bars" role="img" aria-label="Comparação do Progress Index"><div class="kizi-bar-row"><span class="kizi-bar-label">GLM-5.2</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:88.4%"></span></span><span class="kizi-bar-value">300.6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Muse Glimmer 1.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.1%"></span></span><span class="kizi-bar-value">323.4</span></div><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Mistral 5 Nano</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.2%"></span></span><span class="kizi-bar-value">323.7</span></div></div><figcaption class="kizi-figure-caption">Pontuação geral que permite comparações entre versões. Os valores também estão mantidos na tabela do texto.</figcaption></figure>
+<p>No entanto, isso não significa que &quot;um substituto completo e superior do GLM-5.2 ficou menor&quot;. Ao abrir o detalhamento, separam-se os benchmarks em que eles superam e os benchmarks em que as condições de comparação ainda não estão alinhadas.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align:right">GLM-5.2</th>
+<th style="text-align:right">Glimmer 1.5</th>
+<th style="text-align:right">Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress Index (geral)</td>
+<td style="text-align:right">300.6</td>
+<td style="text-align:right">323.4</td>
+<td style="text-align:right"><strong>323.7</strong></td>
+</tr>
+<tr>
+<td>DeepSWE v1.1 (correção de código)</td>
+<td style="text-align:right">46.2</td>
+<td style="text-align:right"><strong>74.1</strong></td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>AutomationBench-AA (automação de trabalho)</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">65.0</td>
+<td style="text-align:right"><strong>70.2</strong></td>
+</tr>
+<tr>
+<td>FrontierMath Tiers 1-3 (matemática voltada à pesquisa)</td>
+<td style="text-align:right">59.2</td>
+<td style="text-align:right">74.7</td>
+<td style="text-align:right"><strong>77.5</strong></td>
+</tr>
+<tr>
+<td>GPQA Diamond (ciência de nível de pós-graduação)</td>
+<td style="text-align:right">91.2</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right"><strong>91.4</strong></td>
+</tr>
+<tr>
+<td>HLE (conhecimento especializado)</td>
+<td style="text-align:right"><strong>40.5</strong></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right"><strong>24.7</strong></td>
+<td style="text-align:right">24.6</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="diff-vs-glm-image"><figcaption class="kizi-figure-title">Benchmarks em que os modelos pequenos superaram o GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b.png" alt="Diferença em relação ao GLM-5.2. DeepSWE do Glimmer com mais 27.9 pontos, FrontierMath do Nano com mais 18.3 pontos, entre outros" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 2: Apenas os benchmarks diretamente comparáveis ao GLM-5.2 foram extraídos, e a diferença é mostrada em pontos. Quanto mais à direita, mais supera o GLM-5.2. Figura do material original reproduzida como está.</figcaption></figure>
+<p>Ao alinhar em fórmulas as diferenças diretamente comparáveis, o DeepSWE é de $74.1-46.2=27.9$ pontos, e o FrontierMath é de $74.7-59.2=15.5$ pontos para o Glimmer e de $77.5-59.2=18.3$ pontos para o Nano. No GPQA Diamond, o Glimmer fica em <span class="kizi-math" role="math" aria-label="-0.9"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>0.9</mn></mrow></math></span> ponto e o Nano, em <span class="kizi-math" role="math" aria-label="+0.2"><math><mrow><mo form="prefix" stretchy="false">+</mo><mn>0.2</mn></mrow></math></span> ponto, praticamente em igualdade.</p>
+<h2 id="coding">A programação desmoronou a partir da &quot;capacidade de corrigir&quot;</h2>
+<p>O mais espetacular é o DeepSWE. Contra 46.2 do GLM-5.2, o Glimmer avançou até 74.1. Como as condições, como o harness de avaliação, não estão completamente alinhadas, isso não serve para uma disputa por casas decimais, mas a magnitude da diferença em si não pode ser explicada por margem de erro. Nas tarefas de ler um repositório, identificar o problema e aplicar a correção, um modelo de 30B já não corre atrás de um modelo de 753B.</p>
+<p>O Nano marcou 70.2 no AutomationBench, voltado à automação de trabalho, e o Glimmer, 65.0. Não há valor publicado nas mesmas condições do lado do GLM-5.2, mas, pelo menos, o protagonismo da capacidade de fazer girar código e fluxos de trabalho deixou de ser exclusividade dos modelos grandes.</p>
+<p>Por outro lado, a capacidade de operar um shell e concluir tarefas longas é outra história. O GLM-5.2 deixou um desempenho muito alto na versão antiga do Terminal-Bench, e isso não pode ser comparado diretamente com as pontuações da nova versão do grupo de dezembro. Mesmo superando em correções isoladas, se o mesmo vale para a estabilidade em tarefas longas ainda é outra pergunta.</p>
+<h2 id="math-knowledge">Matemática é dos modelos pequenos; conhecimento ainda é uma parede</h2>
+<p>O GLM-5.2 já era de primeira classe em junho, tanto na matemática de competição quanto na ciência de nível de pós-graduação. Os modelos pequenos também se alinham na casa dos 90 baixos no GPQA, e aqui estão praticamente em igualdade.</p>
+<p>Onde a diferença se abre é na matemática voltada à pesquisa, como o FrontierMath: contra 59.2 do GLM-5.2, o Glimmer chegou a 74.7 e o Nano, a 77.5. Depois de atingir o teto da matemática de competição, em matemática ainda mais difícil os modelos pequenos superam o modelo grande de seis meses atrás. Isso mostra que o próprio treinamento da capacidade de raciocínio avançou em seis meses.</p>
+<p>Em sentido contrário, o conhecimento ainda é uma parede. Os modelos pequenos ficam na casa dos 24 no HLE-Diamond e, embora as condições sejam diferentes das do HLE 40.5 do GLM-5.2, impedindo comparação direta, há sinais de que a &quot;quantidade de conhecimento retido&quot; não pôde ser reduzida tanto quanto a &quot;capacidade de raciocinar e resolver&quot;.</p>
+<p>O comportamento em relação ao conhecimento também revela personalidade. O Nano, embora tenha uma taxa de acertos modesta, tem uma tendência limpa de responder que não sabe quando não sabe, e o Glimmer fica no meio. A quantidade de conhecimento e a honestidade das respostas se movem em eixos diferentes.</p>
+<h2 id="long-context">No contexto longo e na conversa, a régua ainda é longa</h2>
+<p>No contexto longo, as especificações estão em igualdade. Todos os modelos anunciam a classe de 1M. No entanto, o GLM-5.2 é um modelo que desde o início vendia o &quot;solid 1M&quot;, e ainda são escassos os valores publicados que comparam, nas mesmas condições, o raciocínio de contexto longo dos modelos pequenos. Estar escrito que o comprimento de contexto é 1M e conseguir usar efetivamente 1M de tokens até o fim são coisas diferentes.</p>
+<p>Na avaliação de preferência em conversas, o GLM-5.2 também ainda está à frente. Na avaliação do LMArena, o GLM-5.2 supera o grupo de dezembro, e é o lado do modelo grande que reúne votos em nível suficiente para ter classificação inclusive em japonês. Mesmo superando nos benchmarks, na preferência como modelo de diálogo o monstro de seis meses atrás ainda é forte: essa torção permanece.</p>
+<h2 id="two-ways">Duas maneiras diferentes de alcançar</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Caráter da maneira de alcançar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glimmer 1.5</td>
+<td>Usa todos os parâmetros em um modelo Dense. Tem poucos tokens de saída e se destaca na correção de código</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>Tem muitos tokens de saída e é forte na automação de trabalho e em avaliações voltadas à segurança</td>
+</tr>
+</tbody>
+</table></div>
+<p>Há relatos de que o Glimmer resolve a mesma tarefa com muito menos tokens de saída do que o Nano. O Nano é alto em avaliações voltadas à descoberta e correção de vulnerabilidades e, na área de segurança, deixa pontuações que não parecem de um modelo pequeno. Mesmo no mesmo &quot;superar o GLM-5.2&quot;, um corrige com pouca saída, e o outro faz o fluxo de trabalho girar com muita saída.</p>
+<h2 id="reference">Referência: Qwen e a fronteira</h2>
+<p>Ao colocar como referência o Qwen3.8-Flash-Next, de agosto, percebe-se que o alcance não aconteceu de repente em dezembro. Com um projeto irregular — 51B de N-gram Embedding somados a um corpo de 125B, 6B de parâmetros ativos e comprimento de contexto de 262K nativo, expansível a 1M —, marcou DeepSWE 58.7, IFBench 81.3 e HLE 35.9. Supera o GLM-5.2 no seguimento de instruções e não o alcança no conhecimento. Essa estrutura permanece tal como está no grupo de dezembro.</p>
+<p>E, ao colocar o Kimi K3.1 Pro, atual fronteira dos pesos abertos, a história ainda não terminou. A fronteira está ainda mais adiante, e o fato de os modelos pequenos terem superado o GLM-5.2 é diferente de terem alcançado a fronteira.</p>
+<h2 id="conclusion">Conclusão</h2>
+<p>O papel do GLM-5.2 mudou em seis meses. O que em junho era a meta a alcançar, em dezembro se tornou a régua. Na pontuação geral, na programação e na matemática voltada à pesquisa, os modelos pequenos superam essa régua; no conhecimento, na preferência em conversas e na estabilidade em tarefas longas, a régua ainda é mais longa.</p>
+<p>Dizer que alcançaram o monstro de seis meses atrás contém uma pequena mentira. Com precisão, as capacidades do monstro foram decompostas e migraram, em ordem a partir das partes boas, para os modelos pequenos. A entrada que a versão de produto do GLM-5.2 processa com vision conectada externamente, os modelos pequenos processam com vision nativa. O que resta é a quantidade de conhecimento, a estabilidade em tarefas longas e a diferença de classe que se sente no diálogo.</p>
+<h2 id="sources">Fontes</h2>
+<ul>
+<li><a href="https://docs.z.ai/guides/llm/glm-5.2">Documentação oficial do GLM-5.2</a> — Z.ai, consultado em 2026</li>
+<li><a href="https://docs.z.ai/devpack/mcp/vision-mcp-server">Vision MCP Server</a> — Z.ai, consultado em 2026</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — Meta, consultado em 2026</li>
+<li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> — Mistral AI, consultado em 2026</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> — Qwen, consultado em 2026</li>
+<li><a href="https://sebastianraschka.com/llm-architecture-gallery/open-weight-gap/">How Far Behind Are Open-Weight LLMs?</a> — Sebastian Raschka, consultado em 2026</li>
+</ul>
+</template>
+<template data-article-translation="zh-CN">
+<h2 id="key-points">要点</h2>
+<ul>
+<li>2026年6月的GLM-5.2（总参数753B，激活参数约40B），被12月的Muse Glimmer 1.5（约29.6B Dense）和Mistral 5 Nano（95.2B，激活参数6.7B）追平了。</li>
+<li>Progress Index方面，GLM-5.2为300.6，而Glimmer 1.5为323.4，Nano为323.7，小规模模型在综合分数上反超。</li>
+<li>在DeepSWE的代码修复和FrontierMath的偏研究型数学上差距很大，另一方面，在知识、对话偏好、长时间任务的稳定性上，GLM-5.2一侧的强势依然保留。</li>
+<li>这并不是完全的上位替代变小了，而是可以读作：大模型的能力被分解，并从擅长的部分开始转移到小规模模型上的半年。</li>
+</ul>
+<h2 id="yardstick">小规模模型追平了半年前的标尺</h2>
+<p>2026年6月，GLM-5.2是开源权重模型的标尺。它是总参数753B、激活参数约40B的巨大MoE，卖点是把1M token的上下文长度断言为“solid”的设计。</p>
+<p>到了12月，小规模模型追平了这把标尺。Meta的Muse Glimmer 1.5是约29.6B的Dense模型，Mistral AI的Mistral 5 Nano是总参数95.2B、激活参数6.7B的MoE。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>模型</th>
+<th>发布</th>
+<th>总参数 / 激活参数</th>
+<th>上下文长度</th>
+<th>输入模态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-5.2</td>
+<td>2026年6月</td>
+<td>753B / 约40B</td>
+<td>1M</td>
+<td>模型本体为文本。产品版支持vision</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>2026年12月17日</td>
+<td>95.2B / 6.7B</td>
+<td>1M</td>
+<td>文本・图像・PDF</td>
+</tr>
+<tr>
+<td>Muse Glimmer 1.5</td>
+<td>2026年12月18日</td>
+<td>约29.6B / Dense</td>
+<td>1M</td>
+<td>文本・图像・视频</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里vision的处理有点意思。GLM-5.2作为产品版支持vision。不过官方文档上的模型本体是文本输入输出，产品一侧的另一个模型和Vision MCP负责vision的结构。相比之下，Glimmer和Nano在模型本体阶段就是多模态的。**GLM-5.2是作为产品连接vision，小规模模型则原生拥有vision。**半年里改变的，也包括这一点。</p>
+<h2 id="overall-score">综合分数上，不只是追上，而是已经反超</h2>
+<p>在可跨版本比较的Progress Index中，GLM-5.2为300.6，Glimmer 1.5为323.4，Nano为323.7。12月组在综合分数上明确反超。差距是Glimmer为$323.4-300.6=22.8$分，Nano为$323.7-300.6=23.1$分。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="progress-index-image"><figcaption class="kizi-figure-title">综合分数上12月组反超GLM-5.2</figcaption><img class="kizi-figure-image" src="/figure-assets/9faa0a06ab9deb68e82d3863ce8aa8c47d1e8ec4cfd3733de754b31fd97644d0.png" alt="Progress Index的比较。GLM-5.2为300.6，Muse Glimmer 1.5为323.4，Mistral 5 Nano为323.7" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图1：Progress Index。坐标轴从280开始。原样刊载原始资料的图。</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="progress-index-bars"><figcaption class="kizi-figure-title">Progress Index的比较</figcaption><div class="kizi-bars" role="img" aria-label="Progress Index的比较"><div class="kizi-bar-row"><span class="kizi-bar-label">GLM-5.2</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:88.4%"></span></span><span class="kizi-bar-value">300.6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Muse Glimmer 1.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.1%"></span></span><span class="kizi-bar-value">323.4</span></div><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Mistral 5 Nano</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:95.2%"></span></span><span class="kizi-bar-value">323.7</span></div></div><figcaption class="kizi-figure-caption">可跨版本比较的综合分数。数值也保留在正文的表中。</figcaption></figure>
+<p>不过，这并不意味着“GLM-5.2的完全上位替代变小了”。打开明细，就会分出已经反超的基准测试，和比较条件尚不齐备的基准测试。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>基准测试</th>
+<th style="text-align:right">GLM-5.2</th>
+<th style="text-align:right">Glimmer 1.5</th>
+<th style="text-align:right">Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress Index（综合）</td>
+<td style="text-align:right">300.6</td>
+<td style="text-align:right">323.4</td>
+<td style="text-align:right"><strong>323.7</strong></td>
+</tr>
+<tr>
+<td>DeepSWE v1.1（代码修复）</td>
+<td style="text-align:right">46.2</td>
+<td style="text-align:right"><strong>74.1</strong></td>
+<td style="text-align:right">没有</td>
+</tr>
+<tr>
+<td>AutomationBench-AA（业务自动化）</td>
+<td style="text-align:right">没有</td>
+<td style="text-align:right">65.0</td>
+<td style="text-align:right"><strong>70.2</strong></td>
+</tr>
+<tr>
+<td>FrontierMath Tiers 1-3（偏研究型数学）</td>
+<td style="text-align:right">59.2</td>
+<td style="text-align:right">74.7</td>
+<td style="text-align:right"><strong>77.5</strong></td>
+</tr>
+<tr>
+<td>GPQA Diamond（研究生级科学）</td>
+<td style="text-align:right">91.2</td>
+<td style="text-align:right">90.3</td>
+<td style="text-align:right"><strong>91.4</strong></td>
+</tr>
+<tr>
+<td>HLE（专业知识）</td>
+<td style="text-align:right"><strong>40.5</strong></td>
+<td style="text-align:right">没有</td>
+<td style="text-align:right">没有</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td style="text-align:right">没有</td>
+<td style="text-align:right"><strong>24.7</strong></td>
+<td style="text-align:right">24.6</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="diff-vs-glm-image"><figcaption class="kizi-figure-title">小规模模型反超GLM-5.2的基准测试</figcaption><img class="kizi-figure-image" src="/figure-assets/eb90a9089a0decc80df24d5ae414f0a6bd21d2e6b2e619e205f27bfc172a714b.png" alt="与GLM-5.2的差距。Glimmer的DeepSWE为正27.9分，Nano的FrontierMath为正18.3分等" width="2200" height="1100" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图2：只抽出可与GLM-5.2直接比较的基准测试，以分数显示差距。越靠右越反超GLM-5.2。原样刊载原始资料的图。</figcaption></figure>
+<p>把可直接比较的差距用式子排列，DeepSWE为$74.1-46.2=27.9$分，FrontierMath方面Glimmer为$74.7-59.2=15.5$分，Nano为$77.5-59.2=18.3<span class="kizi-math" role="math" aria-label="分。GPQA Diamond方面Glimmer为"><math><mrow><mtext>分</mtext><mtext>。</mtext><mi>G</mi><mi>P</mi><mi>Q</mi><mi>A</mi><mi>D</mi><mi>i</mi><mi>a</mi><mi>m</mi><mi>o</mi><mi>n</mi><mi>d</mi><mtext>方</mtext><mtext>面</mtext><mi>G</mi><mi>l</mi><mi>i</mi><mi>m</mi><mi>m</mi><mi>e</mi><mi>r</mi><mtext>为</mtext></mrow></math></span>-0.9<span class="kizi-math" role="math" aria-label="分，Nano为"><math><mrow><mtext>分</mtext><mtext>，</mtext><mi>N</mi><mi>a</mi><mi>n</mi><mi>o</mi><mtext>为</mtext></mrow></math></span>+0.2$分，几乎在势均力敌的范围内。</p>
+<h2 id="coding">编程从“修复的能力”开始崩塌</h2>
+<p>最醒目的是DeepSWE。相对于GLM-5.2的46.2，Glimmer提升到了74.1。评估harness等条件并不完全齐备，所以不能用于小数点的胜负，但差距的大小本身无法用误差来解释。在读取仓库、确定问题、进行修复的任务中，30B模型已经不再跑在753B模型后面了。</p>
+<p>Nano在偏业务自动化的AutomationBench中为70.2，Glimmer为65.0。GLM-5.2一侧没有相同条件的公开值，但至少，运转代码和业务工作流的能力的主角，已经不再只是大模型了。</p>
+<p>另一方面，一边操作shell一边跑完长时间任务的能力是另一回事。GLM-5.2在旧版本的Terminal-Bench中留下了非常高的成绩，无法与12月组的新版本分数直接比较。即使在单次修复上反超，在长时间任务的稳定性上是否相同，仍是另一个问题。</p>
+<h2 id="math-knowledge">数学是小规模模型，知识仍是壁垒</h2>
+<p>GLM-5.2无论在竞赛数学还是研究生级科学上，在6月时就已经是一流的。小规模模型在GPQA上也并列在90出头，这里几乎势均力敌。</p>
+<p>拉开差距的是FrontierMath这样的偏研究型数学，相对于GLM-5.2的59.2，Glimmer达到了74.7，Nano达到了77.5。在触及竞赛数学的上限之后，在更难的数学上小规模模型反超了半年前的大模型。这表明推理能力的训练本身在半年里取得了进步。</p>
+<p>相反，知识仍是壁垒。小规模模型在HLE-Diamond上停留在24左右，与GLM-5.2的HLE 40.5条件不同，因此不能直接比较，但有一种迹象是，“保有的知识量”并没有像“推理求解的能力”那样变小。</p>
+<p>对知识的行为也显现出性格。Nano的正确率虽然保守，但不知道时就回答不知道的倾向很干净，Glimmer则处于中间。知识量和回答的诚实，是在不同的轴上移动的。</p>
+<h2 id="long-context">长上下文和对话上，标尺仍然更长</h2>
+<p>长上下文在规格上势均力敌。所有模型都打出1M级。不过GLM-5.2是从一开始就以“solid 1M”为卖点的模型，在相同条件下比较小规模模型的长上下文推理的公开值还很少。上下文长度写着1M，和能把1M token用到最后有效利用，是两回事。</p>
+<p>在对话的偏好评估中，GLM-5.2也仍然领先。在LMArena的评估中GLM-5.2反超12月组，在日语上也能收集到能排上名次水平的票数的，是大模型一侧。即使在基准测试上反超，在作为对话模型的偏好上半年前的怪物仍然强势，这种扭曲依然保留。</p>
+<h2 id="two-ways">两者各异的追赶方式</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>模型</th>
+<th>追赶方式的性格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glimmer 1.5</td>
+<td>Dense模型，使用全部参数。输出token少，在代码修复上突出</td>
+</tr>
+<tr>
+<td>Mistral 5 Nano</td>
+<td>输出token多，在业务自动化和偏安全性的评估上强</td>
+</tr>
+</tbody>
+</table></div>
+<p>有报告称，Glimmer在相同课题上用比Nano大幅更少的输出token就能完成。Nano在偏向发现和修复漏洞的评估中很高，在安全领域留下了不像小规模模型的分数。同样是“超越GLM-5.2”，一方用较少的输出进行修复，另一方用较多的输出运转工作流。</p>
+<h2 id="reference">参考：Qwen与前沿</h2>
+<p>作为参考放上8月的Qwen3.8-Flash-Next，就能明白追赶并不是在12月突然发生的。它是125B本体加上51B的N-gram Embedding，激活参数为6B，上下文长度为262K native、扩展1M的变则设计，DeepSWE 58.7、IFBench 81.3、HLE 35.9。在指令遵循上反超GLM-5.2，在知识上够不到。这一格局，在12月组身上也原样保留。</p>
+<p>然后放上现在开源权重的前沿Kimi K3.1 Pro，故事还没有结束。前沿还在更前方，小规模模型反超GLM-5.2，与抵达前沿是不同的。</p>
+<h2 id="conclusion">结论</h2>
+<p>GLM-5.2的角色在半年里改变了。6月时是到达目标的东西，到了12月成了标尺。在综合分数、编程、偏研究型数学上小规模模型反超了那把标尺，在知识、对话偏好、长时间任务的稳定性上标尺仍然更长。</p>
+<p>追上了半年前的怪物，这种说法包含一点谎言。准确地说，是怪物的能力被分解，从擅长的部分开始依次转移到了小规模模型。产品版GLM-5.2用外部连接的vision处理的输入，小规模模型用原生vision处理。剩下的，是知识量、长时间任务的稳定性，以及对话中感受到的格调差异。</p>
+<h2 id="sources">来源</h2>
+<ul>
+<li><a href="https://docs.z.ai/guides/llm/glm-5.2">GLM-5.2官方文档</a> — Z.ai，2026年参照</li>
+<li><a href="https://docs.z.ai/devpack/mcp/vision-mcp-server">Vision MCP Server</a> — Z.ai，2026年参照</li>
+<li><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — Meta，2026年参照</li>
+<li><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> — Mistral AI，2026年参照</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> — Qwen，2026年参照</li>
+<li><a href="https://sebastianraschka.com/llm-architecture-gallery/open-weight-gap/">How Far Behind Are Open-Weight LLMs?</a> — Sebastian Raschka，2026年参照</li>
+</ul>
+</template>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-top"><p class="footer-statement" data-i18n-html="footerStatement"><span>飽くなき</span><em>知の探究</em></p><nav class="footer-links" aria-label="フッターナビゲーション"><a href="/" data-i18n="topPage">トップページ</a><a href="/feed.xml">RSS</a><a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener">Yuki Orita / Studio Rizi ↗</a></nav></div>
+    <div class="footer-bottom"><span>© 2026 kizi</span><span>Independent news / Hiroshima, Japan</span></div>
+  </footer>
+  <script src="/assets/app.js?v=10" defer></script>
+  <script src="/assets/reader.js?v=19" defer></script>
+</body>
+</html>

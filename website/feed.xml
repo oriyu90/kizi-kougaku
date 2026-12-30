@@ -8,6 +8,15 @@
     <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://kizi-kougaku.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年</title>
+      <link>https://kizi.pages.dev/articles/2026.12.30.2</link>
+      <guid isPermaLink="true">https://kizi.pages.dev/articles/2026.12.30.2</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>工学</category>
+      <category>理学</category>
+      <description>753BのGLM-5.2に約29.6BのMuse Glimmer 1.5とアクティブ6.7BのMistral 5 Nanoが総合スコアで並び、コード修正と研究寄り数学では上回った。知識と長時間タスクの壁も読む。</description>
+    </item>
+    <item>
       <title>Falconは記憶への書き込みを1トークンずらす</title>
       <link>https://kizi.pages.dev/articles/2026.12.30.1</link>
       <guid isPermaLink="true">https://kizi.pages.dev/articles/2026.12.30.1</guid>

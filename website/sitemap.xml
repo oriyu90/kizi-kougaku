@@ -30,4 +30,14 @@
       <image:caption>Falconは記憶への書き込みを1トークンずらす</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://kizi.pages.dev/articles/2026.12.30.2</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kizi-kougaku.pages.dev/assets/images/og/2026.12.30.2.jpg</image:loc>
+      <image:caption>半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年</image:caption>
+    </image:image>
+  </url>
 </urlset>
