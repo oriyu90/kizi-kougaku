@@ -5,8 +5,17 @@
     <link>https://kizi-kougaku.pages.dev/</link>
     <description>工学に関わるニュースを、理学や経済とのつながりまで読み解く。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 22 Aug 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://kizi-kougaku.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Falconは記憶への書き込みを1トークンずらす</title>
+      <link>https://kizi.pages.dev/articles/2026.12.30.1</link>
+      <guid isPermaLink="true">https://kizi.pages.dev/articles/2026.12.30.1</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>工学</category>
+      <category>理学</category>
+      <description>線形注意系モデルFalconの新規性は、固定サイズ状態そのものではなく記憶への書き込みの時刻合わせにある。表層の困りごとから証拠の限界までを整理する。</description>
+    </item>
     <item>
       <title>雄武町の「金脈発見」は新たな金山につながるか</title>
       <link>https://kizi.pages.dev/articles/2026.8.19.1</link>

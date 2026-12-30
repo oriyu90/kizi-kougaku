@@ -1,26 +1,110 @@
 {
   "schemaVersion": 1,
   "categories": [
-    { "id": "culture", "name": "文化" },
-    { "id": "economy", "name": "経済" },
-    { "id": "engineering", "name": "工学" },
-    { "id": "politics", "name": "政治" },
-    { "id": "science", "name": "理学" }
+    {
+      "id": "culture",
+      "name": "文化"
+    },
+    {
+      "id": "economy",
+      "name": "経済"
+    },
+    {
+      "id": "engineering",
+      "name": "工学"
+    },
+    {
+      "id": "politics",
+      "name": "政治"
+    },
+    {
+      "id": "science",
+      "name": "理学"
+    }
   ],
   "imagePools": {
-    "culture": ["culture-2026-01.webp", "culture-2026-02.webp", "culture-2026-03.webp", "culture-2026-04.webp"],
-    "economy": ["economy-2026-01.webp", "economy-2026-02.webp", "economy-2026-03.webp", "economy-2026-04.webp"],
-    "engineering": ["engineering-2026-01.webp", "engineering-2026-02.webp", "engineering-2026-03.webp", "engineering-2026-04.webp"],
-    "politics": ["politics-2026-01.webp", "politics-2026-02.webp", "politics-2026-03.webp", "politics-2026-04.webp"],
-    "science": ["science-2026-01.webp", "science-2026-02.webp", "science-2026-03.webp", "science-2026-04.webp"]
+    "culture": [
+      "culture-2026-01.webp",
+      "culture-2026-02.webp",
+      "culture-2026-03.webp",
+      "culture-2026-04.webp"
+    ],
+    "economy": [
+      "economy-2026-01.webp",
+      "economy-2026-02.webp",
+      "economy-2026-03.webp",
+      "economy-2026-04.webp"
+    ],
+    "engineering": [
+      "engineering-2026-01.webp",
+      "engineering-2026-02.webp",
+      "engineering-2026-03.webp",
+      "engineering-2026-04.webp"
+    ],
+    "politics": [
+      "politics-2026-01.webp",
+      "politics-2026-02.webp",
+      "politics-2026-03.webp",
+      "politics-2026-04.webp"
+    ],
+    "science": [
+      "science-2026-01.webp",
+      "science-2026-02.webp",
+      "science-2026-03.webp",
+      "science-2026-04.webp"
+    ]
   },
   "articles": [
+    {
+      "id": "2026.12.30.1",
+      "date": "2026-12-30",
+      "order": 1,
+      "category": "engineering",
+      "secondaryCategories": [
+        "science"
+      ],
+      "title": "Falconは記憶への書き込みを1トークンずらす",
+      "description": "線形注意系モデルFalconの新規性は、固定サイズ状態そのものではなく記憶への書き込みの時刻合わせにある。表層の困りごとから証拠の限界までを整理する。",
+      "translations": {
+        "ar": {
+          "title": "Falcon يزيح الكتابة في الذاكرة بمقدار رمز واحد",
+          "subtitle": "ذاكرة KV والحالة ثابتة الحجم وكيف نقرأ الأدلة",
+          "description": "جدة Falcon ليست في الحالة ثابتة الحجم نفسها بل في توقيت الكتابة في الذاكرة، من الإزعاج اليومي إلى حدود الأدلة."
+        },
+        "de": {
+          "title": "Falcon verschiebt das Schreiben ins Gedächtnis um ein Token",
+          "subtitle": "KV-Cache, Zustand fester Größe und wie man die Evidenz liest",
+          "description": "Falcons Neuheit ist nicht der feste Zustand selbst, sondern der Zeitpunkt des Schreibens ins Gedächtnis – von Alltagsproblemen bis zu den Grenzen der Evidenz."
+        },
+        "en": {
+          "title": "Falcon shifts memory writes by one token",
+          "subtitle": "The KV cache, fixed-size state, and how to read the evidence",
+          "description": "Falcon's novelty is not the fixed-size state itself but the timing of writes to memory. We trace the idea from everyday frustrations to the limits of the evidence."
+        },
+        "pt": {
+          "title": "O Falcon desloca a escrita na memória em um token",
+          "subtitle": "Cache KV, estado de tamanho fixo e como ler as evidências",
+          "description": "A novidade do Falcon não é o estado fixo em si, mas o momento da escrita na memória. Do incômodo cotidiano aos limites das evidências."
+        },
+        "zh-CN": {
+          "title": "Falcon把写入记忆的时机错开一个token",
+          "subtitle": "KV缓存、固定大小状态，以及如何读证据",
+          "description": "Falcon的新意不在固定大小状态本身，而在写入记忆的时机。从日常困扰到证据的边界，逐层梳理。"
+        }
+      },
+      "readingMinutes": 6,
+      "author": "kizi編集部",
+      "url": "/articles/2026.12.30.1"
+    },
     {
       "id": "2026.8.19.1",
       "date": "2026-08-19",
       "order": 1,
       "category": "engineering",
-      "secondaryCategories": ["science", "economy"],
+      "secondaryCategories": [
+        "science",
+        "economy"
+      ],
       "title": "雄武町の「金脈発見」は新たな金山につながるか",
       "description": "世界の金市場、日本の地質、開発条件から、雄武の金銀鉱床の現在地を読み解く。",
       "translations": {
