@@ -56,6 +56,91 @@
   },
   "articles": [
     {
+      "id": "2026.12.31.1",
+      "date": "2026-12-31",
+      "order": 1,
+      "category": "engineering",
+      "secondaryCategories": [
+        "science"
+      ],
+      "title": "なぜ4BはHaikuに追いついたのか",
+      "description": "総合推論の第三者指数で4B級オープンウェイトがClaude Haiku 4.5を上回る例が出た。訓練量、post-training、層のループ、安いvisionという理由と、コード修正や知識に残る壁を2026年末の公表値で読む。",
+      "translations": {
+        "ar": {
+          "title": "لماذا لحقت نماذج 4B بـ Haiku؟",
+          "subtitle": "ملخص النماذج الصغيرة المفتوحة في 2026: كمية التدريب، وpost-training، والحلقات، و«عين» رخيصة",
+          "description": "ظهرت حالات تتفوق فيها أوزان مفتوحة من فئة 4B على Claude Haiku 4.5 في مؤشر طرف ثالث للاستدلال العام. نقرأ أسباب ذلك — كمية التدريب، وpost-training، وحلقات الطبقات، وvision رخيصة — والجدران المتبقية في إصلاح الكود والمعرفة، بالقيم المنشورة في نهاية 2026."
+        },
+        "de": {
+          "title": "Warum 4B zu Haiku aufgeschlossen hat",
+          "subtitle": "Kleine offene Modelle, Bilanz 2026: Trainingsmenge, Post-Training, Schleifen und ein billiges „Auge“",
+          "description": "Bei einem Gesamtindex für Schlussfolgern eines Drittanbieters gibt es inzwischen Fälle, in denen offene Gewichte der 4B-Klasse Claude Haiku 4.5 übertreffen. Trainingsmenge, Post-Training, Schichtschleifen und billige Vision als Gründe – und die verbleibenden Mauern bei Codekorrekturen und Wissen – gelesen anhand der veröffentlichten Werte zum Jahresende 2026."
+        },
+        "en": {
+          "title": "Why Did 4B Catch Up to Haiku?",
+          "subtitle": "Small Open Models in 2026: Training Volume, Post-Training, Loops, and Cheap \"Eyes\"",
+          "description": "On a third-party index of general reasoning, some 4B-class open-weight models have surpassed Claude Haiku 4.5. We read the reasons — training volume, post-training, layer looping, and cheap vision — and the remaining walls in code repair and knowledge, using figures published at the end of 2026."
+        },
+        "pt": {
+          "title": "Por que um modelo de 4B alcançou o Haiku",
+          "subtitle": "Balanço de 2026 dos pequenos modelos abertos: volume de treinamento, post-training, loops e um “olho” barato",
+          "description": "Em um índice terceirizado de raciocínio geral, surgiram casos de modelos open-weight da classe de 4B superando o Claude Haiku 4.5. Lemos, com os valores publicados no fim de 2026, as razões — volume de treinamento, post-training, loops de camadas e vision barata — e as barreiras que restam em correção de código e conhecimento."
+        },
+        "zh-CN": {
+          "title": "为什么4B追上了Haiku",
+          "subtitle": "小型开放模型2026年总括：训练量、post-training、循环，以及便宜的“眼睛”",
+          "description": "在综合推理的第三方指数中，出现了4B级开放权重超过Claude Haiku 4.5的例子。本文以2026年末的公开数值，解读训练量、post-training、层循环、便宜的vision这些原因，以及代码修复和知识方面仍然存在的壁垒。"
+        }
+      },
+      "readingMinutes": 9,
+      "author": "kizi編集部",
+      "url": "/articles/2026.12.31.1",
+      "figures": [
+        {
+          "name": "fig1-aa-index.png",
+          "hash": "6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c",
+          "ext": "png",
+          "size": 165834,
+          "contentType": "image/png"
+        },
+        {
+          "name": "fig2-tokens-per-param.png",
+          "hash": "f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712",
+          "ext": "png",
+          "size": 144617,
+          "contentType": "image/png"
+        },
+        {
+          "name": "fig3-spark-posttraining.png",
+          "hash": "f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0",
+          "ext": "png",
+          "size": 120629,
+          "contentType": "image/png"
+        },
+        {
+          "name": "fig4-vision-composition.png",
+          "hash": "dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202",
+          "ext": "png",
+          "size": 103917,
+          "contentType": "image/png"
+        },
+        {
+          "name": "fig5-vision-categories.png",
+          "hash": "70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437",
+          "ext": "png",
+          "size": 143055,
+          "contentType": "image/png"
+        },
+        {
+          "name": "fig6-swe-wall.png",
+          "hash": "4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12",
+          "ext": "png",
+          "size": 112370,
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
       "id": "2026.12.30.2",
       "date": "2026-12-30",
       "order": 2,

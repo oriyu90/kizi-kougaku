@@ -5,8 +5,17 @@
     <link>https://kizi-kougaku.pages.dev/</link>
     <description>工学に関わるニュースを、理学や経済とのつながりまで読み解く。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://kizi-kougaku.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>なぜ4BはHaikuに追いついたのか</title>
+      <link>https://kizi.pages.dev/articles/2026.12.31.1</link>
+      <guid isPermaLink="true">https://kizi.pages.dev/articles/2026.12.31.1</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>工学</category>
+      <category>理学</category>
+      <description>総合推論の第三者指数で4B級オープンウェイトがClaude Haiku 4.5を上回る例が出た。訓練量、post-training、層のループ、安いvisionという理由と、コード修正や知識に残る壁を2026年末の公表値で読む。</description>
+    </item>
     <item>
       <title>半年前の怪物を超えた30B。GLM-5.2に小規模モデルが追いついた半年</title>
       <link>https://kizi.pages.dev/articles/2026.12.30.2</link>

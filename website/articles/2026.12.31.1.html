@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>なぜ4BはHaikuに追いついたのか | kizi</title>
+  <meta name="description" content="総合推論の第三者指数で4B級オープンウェイトがClaude Haiku 4.5を上回る例が出た。訓練量、post-training、層のループ、安いvisionという理由と、コード修正や知識に残る壁を2026年末の公表値で読む。">
+  <meta name="author" content="kizi編集部">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11120f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kizi.pages.dev/articles/2026.12.31.1">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/kizi-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kizi">
+  <link rel="alternate" type="application/rss+xml" title="kizi RSS" href="/feed.xml">
+  <link rel="preload" href="/assets/images/engineering-2026-03.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/assets/styles.css?v=19">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="kizi">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:title" content="なぜ4BはHaikuに追いついたのか">
+  <meta property="og:description" content="総合推論の第三者指数で4B級オープンウェイトがClaude Haiku 4.5を上回る例が出た。訓練量、post-training、層のループ、安いvisionという理由と、コード修正や知識に残る壁を2026年末の公表値で読む。">
+  <meta property="og:url" content="https://kizi.pages.dev/articles/2026.12.31.1">
+  <meta property="og:image" content="https://kizi.pages.dev/assets/images/og/2026.12.31.1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Artificial Analysis Intelligence Index v5.0.2の比較図。Nanbeige4.3-3Bが14.89、K2 Horizon 3.7Bが8.0、Haiku 4.5が7.4">
+  <meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-31T09:00:00+09:00">
+  <meta property="article:author" content="kizi編集部">
+  <meta property="article:section" content="工学">
+  <meta property="article:tag" content="LLM">
+  <meta property="article:tag" content="小型モデル">
+  <meta property="article:tag" content="Claude Haiku">
+  <meta property="article:tag" content="post-training">
+  <meta property="article:tag" content="ベンチマーク">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="なぜ4BはHaikuに追いついたのか">
+  <meta name="twitter:description" content="総合推論の第三者指数で4B級オープンウェイトがClaude Haiku 4.5を上回る例が出た。訓練量、post-training、層のループ、安いvisionという理由と、コード修正や知識に残る壁を2026年末の公表値で読む。">
+  <meta name="twitter:image" content="https://kizi.pages.dev/assets/images/og/2026.12.31.1.jpg">
+  <meta name="twitter:image:alt" content="Artificial Analysis Intelligence Index v5.0.2の比較図。Nanbeige4.3-3Bが14.89、K2 Horizon 3.7Bが8.0、Haiku 4.5が7.4">
+  <script>
+    (() => {
+      const mode = localStorage.getItem('kizi-theme-mode') || 'system';
+      document.documentElement.dataset.theme = mode === 'system'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : mode;
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "headline": "なぜ4BはHaikuに追いついたのか",
+        "alternativeHeadline": "小型オープンモデル2026年総括：訓練量、post-training、ループ、そして安い「目」",
+        "description": "総合推論の第三者指数で4B級オープンウェイトがClaude Haiku 4.5を上回る例が出た。訓練量、post-training、層のループ、安いvisionという理由と、コード修正や知識に残る壁を2026年末の公表値で読む。",
+        "image": ["https://kizi.pages.dev/assets/images/og/2026.12.31.1.jpg"],
+        "datePublished": "2026-12-31T09:00:00+09:00",
+        "dateModified": "2026-12-31T09:00:00+09:00",
+        "inLanguage": "ja",
+        "articleSection": ["工学", "理学"],
+        "keywords": ["LLM", "小型モデル", "Claude Haiku", "post-training", "ベンチマーク"],
+        "author": {"@type": "Organization", "name": "kizi編集部", "url": "https://kizi.pages.dev/"},
+        "publisher": {"@type": "Person", "name": "Yuki Orita", "url": "https://studio-rizi.pages.dev/"},
+        "mainEntityOfPage": "https://kizi.pages.dev/articles/2026.12.31.1"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kizi.pages.dev/"},
+          {"@type": "ListItem", "position": 2, "name": "工学", "item": "https://kizi.pages.dev/#engineering"},
+          {"@type": "ListItem", "position": 3, "name": "なぜ4BはHaikuに追いついたのか", "item": "https://kizi.pages.dev/articles/2026.12.31.1"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body" data-i18n="skipContent">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="kizi ホーム"><span>kizi<span class="brand-dot">.</span></span><span class="brand-tagline">Read beyond<br>the headline</span></a>
+    <div class="header-actions">
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" data-menu-toggle><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label" data-menu-label>メニュー</span></button>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="メインナビゲーション" data-i18n-aria="mainNavigation" data-main-nav>
+    <a href="/#latest" data-i18n="latestNav">最新記事</a><a href="/#categories" data-i18n="categoriesNav">ジャンル</a>
+    <a href="/?edition=engineering#latest" data-i18n="engineeringKizi">工学kiziに飛ぶ</a>
+    <a href="/?edition=other#latest" data-i18n="otherKizi">非工学kiziに飛ぶ</a>
+    <a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener" data-i18n="creatorNav">つくった人 ↗</a>
+    <a href="/favorites" data-i18n="favorites">お気に入り</a>
+    <a href="/read-later" data-i18n="readLater">あとで読む</a>
+    <button class="nav-settings" type="button" data-settings-open data-i18n="settings">閲覧設定</button>
+  </nav>
+  <div class="nav-backdrop" aria-hidden="true" data-menu-backdrop></div>
+  <div class="article-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <main>
+    <header class="article-hero">
+      <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="/">ホーム</a><span>/</span><a href="/#engineering">工学</a><span>/</span><span aria-current="page">Issue 004</span></nav>
+      <p class="eyebrow">Issue 004 / Deep read</p>
+      <div><a class="tag" href="/#engineering">工学</a> <a class="tag" href="/#science">理学</a></div>
+      <h1 class="article-title">なぜ4BはHaikuに追いついたのか</h1>
+      <p class="article-subtitle">小型オープンモデル2026年総括：訓練量、post-training、ループ、そして安い「目」</p>
+      <div class="article-meta"><time datetime="2026-12-31">2026.12.31</time><span>約9分</span><span>文 / kizi編集部</span><span>最終更新 2026.12.31</span></div>
+      <div class="article-actions"><button class="favorite-button" type="button" aria-pressed="false" data-favorite-toggle data-article-slug="2026.12.31.1" data-article-url="/articles/2026.12.31.1" data-article-title="なぜ4BはHaikuに追いついたのか" data-article-date="2026-12-31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-favorite-label>お気に入りに追加</span></button><button class="read-later-button" type="button" aria-pressed="false" data-read-later-toggle data-article-slug="2026.12.31.1" data-article-url="/articles/2026.12.31.1" data-article-title="なぜ4BはHaikuに追いついたのか" data-article-date="2026-12-31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8Z"/></svg><span data-read-later-label>あとで読む</span></button></div>
+    </header>
+    <figure class="article-cover">
+      <img src="/assets/images/engineering-2026-03.webp" data-random-image="engineering" width="1672" height="941" alt="構造物と素材の質感を捉えた工学ジャンルのイメージ" fetchpriority="high">
+    </figure>
+    <div class="article-layout">
+      <aside class="article-aside" aria-label="目次">
+        <div class="article-aside-inner">
+          <h2>Contents</h2>
+          <nav class="toc"><a href="#key-points">要点</a><a href="#what-happened">何が起きたか</a><a href="#not-small">小さく訓練されていない</a><a href="#post-training">post-training</a><a href="#loop-depth">ループで深さを買う</a><a href="#vision-eyes">visionは目が安い</a><a href="#remaining-walls">残る壁</a><a href="#choosing">用途別の選び方</a><a href="#conclusion">結論</a></nav>
+        </div>
+      </aside>
+      <article class="article-body" id="article-body" data-article-body>
+<h2 id="key-points">要点</h2>
+<ul>
+<li>総合推論の第三者指数では、4B級のオープンウェイトがClaude Haiku 4.5を上回る例が出た。ただし課題あたりの出力トークンは多く、「同じ速さで勝った」わけではない。</li>
+<li>理由の第一は訓練量である。小型モデルは小さく訓練されておらず、パラメータあたりの訓練トークンはChinchilla則の目安の数百倍に達する。</li>
+<li>理由の第二はpost-trainingで、同じアーキテクチャのまま強化学習とオンポリシー蒸留だけで平均スコアが10ポイント以上伸びる例がある。層をループさせる設計も、メモリを増やさずに「深さ」を買う。</li>
+<li>visionは「目」が全体の1割未満で買える。高いのは見る部品ではなく、見たものを考える言語側である。</li>
+<li>残る壁は、実リポジトリのコード修正、知識量、エージェント実行、そして長文脈のKVキャッシュである。</li>
+</ul>
+<p>2026年12月30日時点の公表値に基づく。ベンチマークは開発元公表値と第三者評価が混在するため、各図・表に出所と条件を明記した。</p>
+<h2 id="what-happened">何が起きたか</h2>
+<p>2025年10月に登場したClaude Haiku 4.5は、SWE-bench Verifiedで73.3%を記録し、「小型・高速・安価でも実務コーディングができる」基準を作った。Anthropicはパラメータ数を公表していないため、Haikuとの比較はサイズではなく「小型商用モデルの代表」としての比較になる。</p>
+<p>2026年末、その基準にオープンウェイトの4B級が並び始めた。Artificial Analysis Intelligence Index v5.0.2（2026年12月時点）では、Nanbeige4.3-3B（総量4.17B）が15（14.89）、K2 Horizon 3.7Bが8.0で、思考ありのHaiku 4.5（7.4）を上回る。参考としてMoEのMiniCPM5-15B-A2.5Bは10.9、LFM3-1.7Bは6.0、Gemma 4 E4B（思考あり）は4.8である。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="aa-index-image"><figcaption class="kizi-figure-title">総合推論指数で4B級がHaiku 4.5を上回った</figcaption><img class="kizi-figure-image" src="/figure-assets/6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c.png" alt="Artificial Analysis Intelligence Index v5.0.2の比較。Nanbeige4.3-3Bが14.89、MiniCPM5-15B-A2.5Bが10.9、K2 Horizon 3.7Bが8.0、Haiku 4.5が7.4、LFM3-1.7Bが6.0、Gemma 4 E4Bが4.8" width="1991" height="1033" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図1：Artificial Analysis Intelligence Index v5.0.2。指数は版が変わると絶対値が変わる（v5.1以降とは直接比較できない）。NanbeigeとK2は課題あたり出力が121k／91kトークンと多い。元資料の図をそのまま掲載。</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="aa-index-bars"><figcaption class="kizi-figure-title">Artificial Analysis Intelligence Index v5.0.2</figcaption><div class="kizi-bars" role="img" aria-label="Artificial Analysis Intelligence Index v5.0.2"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Nanbeige4.3-3B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:93.1%"></span></span><span class="kizi-bar-value">14.89</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">MiniCPM5-15B-A2.5B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:68.1%"></span></span><span class="kizi-bar-value">10.9</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:50.0%"></span></span><span class="kizi-bar-value">8</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Haiku 4.5（思考あり）</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:46.3%"></span></span><span class="kizi-bar-value">7.4</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">LFM3-1.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:37.5%"></span></span><span class="kizi-bar-value">6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Gemma 4 E4B（思考あり）</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:30.0%"></span></span><span class="kizi-bar-value">4.8</span></div></div><figcaption class="kizi-figure-caption">総合推論の第三者指数。数値は本文にも残している。NanbeigeとK2は課題あたり出力トークンが多い点に注意。</figcaption></figure>
+<p>ここで重要な留保が二つある。</p>
+<p>第一に、<strong>出力トークンの量</strong>である。Nanbeige4.3-3Bは課題あたり平均121kトークンを出力する。仮に毎秒60トークンで生成すれば、1課題に約34分かかる計算になる。指数の勝ちは「長く考えて勝つ」勝ちであり、レイテンシと生成コストを無視した勝ちである。</p>
+<p>第二に、<strong>総合指数と実務タスクは別物</strong>である。後述するようにSWE-bench VerifiedではHaiku 4.5がまだ先にいる。追いついたのは総合推論であり、すべての実務ではない。</p>
+<h2 id="not-small">小さく訓練されていない</h2>
+<p>2022年のChinchilla則は、固定の訓練計算量に対して損失を最小化する目安として「パラメータあたり約20トークン」を示した。これは訓練効率の最適点であって、推論コストまで含めた最適点ではない。配布後に何億回も推論される小型モデルでは、訓練に余分に払ってでも推論を安くする方が合理的になる。いわゆる推論最適（inference-optimal）な過剰訓練である。</p>
+<p>2026年の小型モデルは、この過剰訓練を極端な水準まで進めた。</p>
+<ul>
+<li><strong>LFM3-1.7B</strong>（Liquid AI、2026年10月27日）：1.73Bの基盤を22兆トークンで事前訓練。最後の3.5兆トークンは高品質データとエージェント軌跡を増やしたmid-trainingで、文脈も256Kへ拡張された。</li>
+<li><strong>K2 Horizon 3.7B</strong>（MBZUAI系IFM）：約22兆トークン規模の共有コーパスで訓練されたと説明される。モデルカード上の内訳は事前訓練22.9兆トークンにmid-training約1.9兆トークンを加えたもので、表記には幅がある。</li>
+<li><strong>Dory2.0-4B</strong>（NVIDIA Nemotron Labs、2026年12月22日）：7兆トークンで事前訓練し、8Kから256Kへの文脈拡張にさらに500億トークンを使った。</li>
+</ul>
+<p>パラメータあたりに換算すると、LFM3は約12,717トークン（Chinchilla目安の約636倍）、K2は約5,946（約297倍）、Dory2.0は名目4Bで割って1,750（約88倍）になる。目安20トークンとの比は <span class="kizi-math" role="math" aria-label="12717/20 \approx 636"><math><mrow><mn>12717</mn><mi>/</mi><mn>20</mn><mo>≈</mo><mn>636</mn></mrow></math></span> 倍である。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="tokens-per-param-image"><figcaption class="kizi-figure-title">パラメータあたり訓練トークンはChinchilla目安の数百倍</figcaption><img class="kizi-figure-image" src="/figure-assets/f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712.png" alt="パラメータあたり事前訓練トークン数の対数軸グラフ。LFM3-1.7Bが約12,717、K2 Horizon 3.7Bが約5,946、Dory2.0-4Bが1,750で、Chinchilla目安は約20" width="1976" height="913" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図2：パラメータあたり事前訓練トークン数（対数軸）。Dory2.0はループによる追加計算を含まない単純計算。元資料の図をそのまま掲載。</figcaption></figure>
+<p>もちろんトークン数だけが効くのではない。LFM3の最後の3.5兆トークンのように、後段ほどデータの質と構成（科学論文、リポジトリ単位のコード、数学、ツール呼び出し軌跡）を寄せる設計が共通している。量で土台を作り、質で仕上げる、という二段構えである。</p>
+<h2 id="post-training">post-trainingが本体になった</h2>
+<p>訓練量の次に効いたのがpost-training、とりわけ強化学習（RL）とオンポリシー蒸留（OPD）の組み合わせである。</p>
+<p>OPDは、教師モデルが「生徒自身が生成した軌跡」の各トークンを採点し、その分布へ近づけるよう学習させる手法である。教師の模範解答を真似る通常の蒸留と違い、生徒が実際に陥る状態から回復する練習になる。複数ドメインの教師を並行にRLで作り、1つの生徒へ蒸留し戻すMulti-Teacher OPD（MOPD）が2026年の標準レシピになった。</p>
+<p>最も分かりやすい証拠がSparkである。iFLYTEK系のSpark-X2.6-4Bは、前世代X2.5-4Bと<strong>同じアーキテクチャ</strong>（36層、うち27層が512トークンのスライディングウィンドウ注意、9層が全体注意、文脈1,048,576トークン）を使い、改善はpost-trainingのみと説明される。結果、ラボ平均は52.1から63.3へ、SWE-bench Verifiedは41.6から62.8へ、BFCL-V4（ツール呼び出し）は65.1から71.8へ、GPQA Diamondは73.7から77.1へ伸びた。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="spark-posttraining-image"><figcaption class="kizi-figure-title">同じアーキテクチャでpost-trainingだけで伸びたSpark</figcaption><img class="kizi-figure-image" src="/figure-assets/f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0.png" alt="Spark-X2.5-4BからX2.6-4Bへの変化。ラボ平均52.1から63.3、SWE-bench Verified 41.6から62.8、BFCL-V4 65.1から71.8、GPQA Diamond 73.7から77.1" width="1993" height="1032" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図3：Spark-X2.5-4BからX2.6-4Bへの変化。アーキテクチャは同一で、数値は開発元公表値。元資料の図をそのまま掲載。</figcaption></figure>
+<p>同じ型は他にも見られる。Nanbeige4.3-3Bは33Bの教師からのOPDで仕上げられ、LFM3-VL-2Bの最終段もvision教師とテキスト側RLモデルを1つへ蒸留し戻すMOPDである。MiniCPM5-2B（総量2.52B、標準的なdense Transformer）の伸びもRLとOPDを合わせた段階によるもので、奇抜なアーキテクチャなしに2B級が4B級へ迫る例になっている。</p>
+<p>もう一つの変化は、訓練データ自体の合成コストである。MicrosoftのMage-VL-Cowork（4B、OSWorld-Verifiedで66.0%）は、GUI操作とターミナル操作を切り替えるハイブリッドなコンピュータ操作エージェントで、その訓練用に293,806件のタスクを合成した。生成パイプラインMage-CUA-Forgeは、タスクあたり生成コストを0.906ドルから0.158ドルへ、82.6%削減したと報告される。post-trainingの材料が安くなったこと自体が、小型モデルの底上げになっている。</p>
+<h2 id="loop-depth">ループで「深さ」を買う</h2>
+<p>パラメータ数を増やさずに計算を増やす方法として、層のループが定着した。</p>
+<p>Nanbeige4.3-3Bは22層の重みを2回通すLooped Transformerで、実効44層として働く。総量は4.17Bだが、埋め込みを除くと約3Bであり、名前の「3B」はそちらの数え方である。文脈は512K、ライセンスはApache 2.0。</p>
+<p>Dory2.0-4Bは共有24層ブロックを1〜4回通す。ループ数を1から4へ上げると、AIME25は74.8から94.6へ、SWE-bench Verifiedは47.1から65.5へ、13ベンチマーク平均は43.3から58.6へ伸びる。興味深いのは、出力トークンが平均44%減ることである。考える場所が「長い出力」から「層の内側」へ移る。仕上げにはdepth distillation、すなわち深いループの自分が浅いループの自分を教える自己蒸留が使われ、1ループ側の平均も38.5から43.3へ引き上げられた。</p>
+<p>代償は推論計算である。4ループは概ね4倍の層計算を意味する。メモリ（重み）は4Bのまま買えるが、時間は買えない。「小さい」はメモリの話であって、速度の話ではない、という区別がここでも効く。</p>
+<h2 id="vision-eyes">visionは「目」が安い</h2>
+<p>マルチモーダルでも同じ構図が見える。LFM3-VL-2B（総量1.92B）の内訳は、言語モデル1.73B、vision encoder 164M、projector 25Mである。「目」は全体の8.5%しかない。Qwen3.5-4Bも総量約4.54Bのうちvision encoderは約334M（7.3%）で、言語側が約4.21Bを占める。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-composition-image"><figcaption class="kizi-figure-title">visionの「目」は全体の1割未満</figcaption><img class="kizi-figure-image" src="/figure-assets/dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202.png" alt="visionモデルのパラメータ構成比。LFM3-VL-2Bは言語1.73B、vision encoder 164M、projector 25M。Qwen3.5-4Bは言語約4.21B、vision encoder約334M" width="1991" height="728" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図4：visionモデルのパラメータ構成比。LFM3-VL-2Bのprojectorは1.3%。元資料の図をそのまま掲載。</figcaption></figure>
+<p>LFM3-VL-2Bのvision encoderは自社製で、14層（ゲート付き深さ方向2D畳み込み8層＋双方向注意6層）、16×16パッチに2D回転埋め込みを使い、2×2パッチ（32×32ピクセル相当）を言語トークン1つへまとめる。動画入力（2fps、4〜768フレーム）にも対応し、LFM系で初めて動画を読むモデルになった。LFM3ファミリー自体は、同一の1.73B基盤から分岐したテキスト／vision／audio／omni／decisionの6モデル構成である。</p>
+<p>Liquid AIの同一表（62件のvisionベンチマーク）では、LFM3-VL-2Bは平均71.4で、Gemma 4 12Bの71.7に並び、Qwen3.5-4Bの73.4とGPT-5.6 Lunaの73.4に2.0ポイント差まで迫る。カテゴリ別に見ると、視覚grounding（77.3）とGUI理解（83.1）で勝ち、一般（66.0）と数学・論理推論（68.8）で負ける。文書・OCR・グラフは83.9でほぼ互角である。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-categories-image"><figcaption class="kizi-figure-title">visionカテゴリ別では勝ち負けが分かれる</figcaption><img class="kizi-figure-image" src="/figure-assets/70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437.png" alt="visionカテゴリ平均の比較。LFM3-VL-2Bは視覚grounding 77.3とGUI理解83.1で勝ち、一般66.0と数学・論理推論68.8で負ける" width="2093" height="1059" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図5：visionカテゴリ平均。Liquid AIの同一表による比較で、カテゴリは各ベンチマークの単純平均。元資料の図をそのまま掲載。</figcaption></figure>
+<p>留保も明確である。第一に、思考を切ると平均は71.4から62.1へ9.3ポイント落ちる。visionでも「長く考える」ことが性能の源泉である。第二に、エージェント系は弱い。表中のAgenticカテゴリ42.5は単一ベンチマークMM-ToolSandboxの値で、Gemini 3.5 Flash Liteの62.4に大きく離される。第三に、知識量は言語側のサイズに縛られる。MMMU（val）はLFM3-VL-2Bが55.7、Qwen3.5-4Bは同一表で74.6（自社カードでは77.6と評価条件が異なる）である。</p>
+<p>音声まで含めたLFM3-Omni-2Bも構図は同じで、動画＋音声理解のDaily-Omniでは70.09とQwen2.5-Omni-7Bの61.32を上回る一方、MMMU（val）は42.44と知識面で劣る。知覚と操作は小さく買えるが、知識は買えない。</p>
+<h2 id="remaining-walls">残る壁</h2>
+<p>第一の壁は<strong>実リポジトリのコード修正</strong>である。SWE-bench VerifiedではHaiku 4.5の73.3%に対し、K2 Horizon 3.7Bが65.6%、Dory2.0-4B（4ループ）が65.5%、Spark-X2.6-4Bが62.8%である。評価ハーネスは各社で異なるため厳密な横比較ではないが、差の向きは一貫している。総合推論で追いついても、長い文脈でリポジトリを読み、複数ファイルへ一貫した修正を入れる仕事ではまだ先行されている。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="swe-wall-image"><figcaption class="kizi-figure-title">SWE-bench VerifiedではHaiku 4.5がまだ先にいる</figcaption><img class="kizi-figure-image" src="/figure-assets/4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12.png" alt="SWE-bench Verifiedの比較。Haiku 4.5が73.3%、K2 Horizon 3.7Bが65.6%、Dory2.0-4Bが65.5%、Spark-X2.6-4Bが62.8%" width="1990" height="832" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図6：SWE-bench Verified。各開発元の公表値で、評価ハーネスは同一ではない。K2は本体モデルカードの65.6を採用した（GGUFカードには68.6とあり食い違う）。元資料の図をそのまま掲載。</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="swe-wall-bars"><figcaption class="kizi-figure-title">SWE-bench Verified（各開発元公表値）</figcaption><div class="kizi-bars" role="img" aria-label="SWE-bench Verified（各開発元公表値）"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Haiku 4.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:91.6%"></span></span><span class="kizi-bar-value">73.3 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:82.0%"></span></span><span class="kizi-bar-value">65.6 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Dory2.0-4B（4ループ）</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:81.9%"></span></span><span class="kizi-bar-value">65.5 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Spark-X2.6-4B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:78.5%"></span></span><span class="kizi-bar-value">62.8 %</span></div></div><figcaption class="kizi-figure-caption">評価ハーネスは各社で異なるため厳密な横比較ではない。数値は本文にも残している。</figcaption></figure>
+<p>第二の壁は<strong>知識とエージェント実行</strong>である。MMMUやMM-ToolSandboxの差が示すように、覚えている量と、道具を使って最後までやり切る力は、パラメータ数と訓練・運用の蓄積に比例しやすい。</p>
+<p>第三の壁は<strong>長文脈のメモリ</strong>である。Spark-X2.6-4Bの文脈は1,048,576トークンだが、全体注意の9層はKVキャッシュが文脈長に比例する。4 KVヘッド、ヘッド次元256、BF16で概算すると1トークンあたり <span class="kizi-math" role="math" aria-label="4 \times 256 \times 2 \times 9 \times 2 = 36{,}864"><math><mrow><mn>4</mn><mo>×</mo><mn>256</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>36,864</mn></mrow></math></span> バイト、すなわち36KiBで、100万トークンでは約36GiBになる。スライディングウィンドウ側は512トークンで頭打ちになるため無視できるが、「4Bだから軽い」と「1M文脈が軽い」は別の話である。文脈長の公称値と、実際に載せられる長さは分けて読む必要がある。</p>
+<p>第四に<strong>ライセンスと運用条件</strong>である。Nanbeige4.3-3BとMiniCPM5-2BはApache 2.0、Dory2.0-4BはOpenMDW 1.1、LFM3系はLFM Open License v1.0と、条件はモデルごとに異なる。「オープンウェイト」は一括りにはできない。</p>
+<h2 id="choosing">用途別の選び方</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>用途</th>
+<th>候補</th>
+<th>理由と注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ローカルで長く考えさせる推論</td>
+<td>Nanbeige4.3-3B、K2 Horizon 3.7B</td>
+<td>総合指数でHaiku 4.5超え。ただし出力が長く、レイテンシは大きい</td>
+</tr>
+<tr>
+<td>メモリ制約下で深さを調整</td>
+<td>Dory2.0-4B</td>
+<td>ループ数で計算量を選べる。4ループは時間も約4倍</td>
+</tr>
+<tr>
+<td>文書・画面・動画の理解</td>
+<td>LFM3-VL-2B</td>
+<td>groundingとGUIに強い。思考を切ると大きく落ちる</td>
+</tr>
+<tr>
+<td>音声＋動画の理解</td>
+<td>LFM3-Omni-2B</td>
+<td>Daily-Omniで7B級超え。知識面は弱い</td>
+</tr>
+<tr>
+<td>コンピュータ操作</td>
+<td>Mage-VL-Cowork、Spark-X2.6-4B</td>
+<td>GUIとコードの使い分け、ツール呼び出しの強さ</td>
+</tr>
+<tr>
+<td>実リポジトリのコーディング</td>
+<td>Haiku 4.5など商用API</td>
+<td>SWE-bench Verifiedではまだ差がある</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fact-check">ファクトチェックで直した点</h2>
+<p>初稿から本稿への主な修正は次の通りである。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>項目</th>
+<th>修正内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA指数の版</td>
+<td>v5.0.2と明記。v5.1以降は絶対値が変わり直接比較できない</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>5から4.8へ（v5.0.2の公表値）</td>
+</tr>
+<tr>
+<td>K2のSWE-bench</td>
+<td>本体カードの65.6を採用。GGUFカードの68.6とは食い違うため注記</td>
+</tr>
+<tr>
+<td>K2の訓練量</td>
+<td>「約22兆トークン規模」と幅を持たせた。カード内訳は事前訓練22.9兆＋mid-training約1.9兆</td>
+</tr>
+<tr>
+<td>Qwen3.5-4Bの総量</td>
+<td>約4.54B（言語約4.21B＋vision約0.33B）と明記</td>
+</tr>
+<tr>
+<td>Qwen3.5-4BのMMMU</td>
+<td>同一表比較では74.6、自社カードでは77.6と条件差を注記</td>
+</tr>
+<tr>
+<td>LFM3-VLのAgentic</td>
+<td>42.5は単一ベンチマークMM-ToolSandboxの値であることを明記</td>
+</tr>
+<tr>
+<td>MiniCPMの伸び</td>
+<td>OPD単独ではなくRL＋OPD合算の段階であることを明記</td>
+</tr>
+<tr>
+<td>Spark3リーク</td>
+<td>2026年8月時点のvLLM PRに基づく未確認情報のため、本文の根拠から除外</td>
+</tr>
+<tr>
+<td>旧SWE図</td>
+<td>未検証のバーを削除し、確認できた4モデルのみに差し替え</td>
+</tr>
+<tr>
+<td>図の言語</td>
+<td>全図を日本語化し、数値ラベルと条件注記を追加</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">結論</h2>
+<p>小型モデルがHaikuに追いついた理由は、魔法のアーキテクチャではない。訓練量を数百倍にし、post-trainingで教師の能力を蒸留し、推論時に長く考え、あるいは層を回す。つまり「小さい」のは配布される重みだけで、訓練と推論の計算は小さくない。</p>
+<p>逆に言えば、重みの小ささが効く場面、すなわちローカル実行、プライバシー、オフライン、大量配布では、この取引は非常に有利である。2027年の争点は、指数の勝ち負けよりも、出力トークンとKVキャッシュを含めた「1課題あたりの総コスト」でどちらが安いかへ移るはずである。</p>
+<h2 id="sources">出典</h2>
+<ul>
+<li>Anthropic, Introducing Claude Haiku 4.5（2025年10月15日）。SWE-bench Verified 73.3%は128K思考予算、50試行平均。</li>
+<li>Artificial Analysis Intelligence Index v5.0.2 集計（2026年12月時点）：<a href="https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2">https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2</a></li>
+<li>Nanbeige4.3-3B モデルカード：<a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">https://huggingface.co/Nanbeige/Nanbeige4.3-3B</a></li>
+<li>K2 Horizon 3.7B モデルカード：<a href="https://huggingface.co/IFM/K2-Horizon-3.7B">https://huggingface.co/IFM/K2-Horizon-3.7B</a></li>
+<li>Liquid AI, LFM3-VL-2B モデルカード：<a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">https://huggingface.co/LiquidAI/LFM3-VL-2B</a></li>
+<li>Liquid AI, LFM3 Technical Report（arXiv:2612.00514）。</li>
+<li>NVIDIA Nemotron Labs, Dory2.0 4B（2026年12月22日公表）。</li>
+<li>OpenBMB, MiniCPM5-2B モデルカード：<a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></li>
+<li>Microsoft Mage, Mage-VL-Cowork：<a href="https://microsoft.github.io/Mage/cowork/">https://microsoft.github.io/Mage/cowork/</a></li>
+<li>Spark-X2.6-4B 技術報告およびモデルカード（XHToken）。</li>
+<li>Hoffmann et al., Training Compute-Optimal Large Language Models（2022年）。Chinchilla則の原典。</li>
+<li>OrcaRouter, Spark3 Leak（2026年8月）。未確認リークの経緯確認にのみ使用：<a href="https://www.orcarouter.ai/blog/spark3-leak">https://www.orcarouter.ai/blog/spark3-leak</a></li>
+</ul>
+<p><em>本稿の数値は2026年12月30日時点の公表値に基づく。モデルカードは更新されることがあり、特にベンチマーク値は再測定で変わり得る。</em></p>
+        <div class="article-end"></div>
+      </article>
+    </div>
+    <div class="article-translations" hidden aria-hidden="true">
+<template data-article-translation="ar">
+<h2 id="key-points">النقاط الرئيسية</h2>
+<ul>
+<li>في مؤشر طرف ثالث للاستدلال العام، ظهرت حالات تتفوق فيها أوزان مفتوحة من فئة 4B على Claude Haiku 4.5. غير أن عدد رموز الإخراج لكل مهمة كبير، فليس الأمر «فوزًا بالسرعة نفسها».</li>
+<li>السبب الأول هو كمية التدريب. النماذج الصغيرة ليست مدرَّبة تدريبًا صغيرًا؛ فعدد رموز التدريب لكل معامل يصل إلى مئات أضعاف مرجع قانون Chinchilla.</li>
+<li>السبب الثاني هو post-training، إذ توجد حالات يرتفع فيها متوسط الدرجة بأكثر من 10 نقاط بالتعلم المعزز والتقطير على السياسة فقط مع بقاء المعمارية نفسها. وتصميم حلقات الطبقات أيضًا يشتري «العمق» دون زيادة الذاكرة.</li>
+<li>في vision، يمكن شراء «العين» بأقل من عُشر الكل. المكلف ليس جزء الرؤية، بل جانب اللغة الذي يفكر فيما رآه.</li>
+<li>الجدران المتبقية هي إصلاح الكود في مستودعات حقيقية، وكمية المعرفة، وتنفيذ الوكلاء، وذاكرة KV cache للسياق الطويل.</li>
+</ul>
+<p>يستند هذا إلى القيم المنشورة حتى 30 ديسمبر 2026. وبما أن المقاييس تختلط بين قيم منشورة من المطورين وتقييمات طرف ثالث، فقد ذُكر مصدر كل شكل وجدول وشروطه.</p>
+<h2 id="what-happened">ما الذي حدث</h2>
+<p>سجل Claude Haiku 4.5، الذي ظهر في أكتوبر 2025، نسبة 73.3% في SWE-bench Verified، وأسس معيار «حتى النموذج الصغير والسريع والرخيص يمكنه القيام ببرمجة عملية». وبما أن Anthropic لا تنشر عدد المعاملات، فإن المقارنة مع Haiku ليست مقارنة بالحجم، بل بوصفه «ممثل النماذج التجارية الصغيرة».</p>
+<p>وفي نهاية 2026، بدأت أوزان مفتوحة من فئة 4B تصطف إلى جانب ذلك المعيار. ففي Artificial Analysis Intelligence Index v5.0.2 (حتى ديسمبر 2026)، حقق Nanbeige4.3-3B (بمجموع 4.17B) قيمة 15 (14.89)، وK2 Horizon 3.7B قيمة 8.0، متجاوزين Haiku 4.5 مع التفكير (7.4). وللمرجع، MiniCPM5-15B-A2.5B من نوع MoE عند 10.9، وLFM3-1.7B عند 6.0، وGemma 4 E4B (مع التفكير) عند 4.8.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="aa-index-image"><figcaption class="kizi-figure-title">في مؤشر الاستدلال العام تجاوزت فئة 4B نموذج Haiku 4.5</figcaption><img class="kizi-figure-image" src="/figure-assets/6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c.png" alt="مقارنة Artificial Analysis Intelligence Index v5.0.2. Nanbeige4.3-3B عند 14.89، وMiniCPM5-15B-A2.5B عند 10.9، وK2 Horizon 3.7B عند 8.0، وHaiku 4.5 عند 7.4، وLFM3-1.7B عند 6.0، وGemma 4 E4B عند 4.8" width="1991" height="1033" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 1: Artificial Analysis Intelligence Index v5.0.2. تتغير القيمة المطلقة للمؤشر بتغير الإصدار (لا يمكن مقارنته مباشرة مع v5.1 وما بعده). إخراج Nanbeige وK2 لكل مهمة كبير، 121k / 91k رمز. نُشر شكل المصدر الأصلي كما هو.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="aa-index-bars"><figcaption class="kizi-figure-title">Artificial Analysis Intelligence Index v5.0.2</figcaption><div class="kizi-bars" role="img" aria-label="Artificial Analysis Intelligence Index v5.0.2"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Nanbeige4.3-3B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:93.1%"></span></span><span class="kizi-bar-value">14.89</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">MiniCPM5-15B-A2.5B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:68.1%"></span></span><span class="kizi-bar-value">10.9</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:50.0%"></span></span><span class="kizi-bar-value">8</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Haiku 4.5 (مع التفكير)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:46.3%"></span></span><span class="kizi-bar-value">7.4</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">LFM3-1.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:37.5%"></span></span><span class="kizi-bar-value">6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Gemma 4 E4B (مع التفكير)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:30.0%"></span></span><span class="kizi-bar-value">4.8</span></div></div><figcaption class="kizi-figure-caption">مؤشر طرف ثالث للاستدلال العام. الأرقام باقية أيضًا في النص. انتبه إلى كثرة رموز إخراج Nanbeige وK2 لكل مهمة.</figcaption></figure>
+<p>وهنا تحفظان مهمان.</p>
+<p>الأول هو <strong>كمية رموز الإخراج</strong>. يخرج Nanbeige4.3-3B في المتوسط 121k رمز لكل مهمة. ولو تولدت بمعدل 60 رمزًا في الثانية، لاستغرقت المهمة الواحدة نحو 34 دقيقة. فالفوز في المؤشر هو فوز «التفكير الطويل»، وفوز يتجاهل زمن الاستجابة وتكلفة التوليد.</p>
+<p>الثاني هو أن <strong>المؤشر العام والمهام العملية شيئان مختلفان</strong>. فكما سيأتي، ما يزال Haiku 4.5 متقدمًا في SWE-bench Verified. ما تم اللحاق به هو الاستدلال العام، لا كل العمل العملي.</p>
+<h2 id="not-small">ليست مدرَّبة تدريبًا صغيرًا</h2>
+<p>أشار قانون Chinchilla لعام 2022، بوصفه مرجعًا لتصغير الخسارة مقابل كمية حساب تدريب ثابتة، إلى «نحو 20 رمزًا لكل معامل». هذه هي نقطة الأمثلية لكفاءة التدريب، وليست نقطة الأمثلية عند احتساب تكلفة الاستدلال. ففي نموذج صغير يُستدل به مئات ملايين المرات بعد التوزيع، يكون من المعقول الدفع إضافيًا في التدريب لجعل الاستدلال أرخص. هذا هو الإفراط في التدريب الأمثل للاستدلال (inference-optimal).</p>
+<p>وقد دفعت النماذج الصغيرة في 2026 هذا الإفراط في التدريب إلى مستوى متطرف.</p>
+<ul>
+<li><strong>LFM3-1.7B</strong> (Liquid AI، 27 أكتوبر 2026): دُرّب مسبقًا أساسٌ من 1.73B على 22 تريليون رمز. وكانت آخر 3.5 تريليون رمز مرحلة mid-training زادت فيها البيانات عالية الجودة ومسارات الوكلاء، ووُسّع السياق أيضًا إلى 256K.</li>
+<li><strong>K2 Horizon 3.7B</strong> (IFM التابعة لـ MBZUAI): يُوصف بأنه دُرّب على مدونة مشتركة بحجم نحو 22 تريليون رمز. والتفصيل على بطاقة النموذج هو تدريب مسبق من 22.9 تريليون رمز مضافًا إليه mid-training بنحو 1.9 تريليون رمز، وفي التدوين مدى.</li>
+<li><strong>Dory2.0-4B</strong> (NVIDIA Nemotron Labs، 22 ديسمبر 2026): دُرّب مسبقًا على 7 تريليونات رمز، واستُخدم 50 مليار رمز إضافية لتوسيع السياق من 8K إلى 256K.</li>
+</ul>
+<p>وبالتحويل لكل معامل، يصبح LFM3 نحو 12,717 رمزًا (نحو 636 ضعف مرجع Chinchilla)، وK2 نحو 5,946 (نحو 297 ضعفًا)، وDory2.0 بقسمة اسمية على 4B يصبح 1,750 (نحو 88 ضعفًا). ونسبة ذلك إلى مرجع 20 رمزًا هي <span class="kizi-math" role="math" aria-label="12717/20 \approx 636"><math><mrow><mn>12717</mn><mi>/</mi><mn>20</mn><mo>≈</mo><mn>636</mn></mrow></math></span> ضعفًا.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="tokens-per-param-image"><figcaption class="kizi-figure-title">رموز التدريب لكل معامل مئات أضعاف مرجع Chinchilla</figcaption><img class="kizi-figure-image" src="/figure-assets/f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712.png" alt="رسم بمحور لوغاريتمي لعدد رموز التدريب المسبق لكل معامل. LFM3-1.7B نحو 12,717، وK2 Horizon 3.7B نحو 5,946، وDory2.0-4B عند 1,750، ومرجع Chinchilla نحو 20" width="1976" height="913" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 2: عدد رموز التدريب المسبق لكل معامل (محور لوغاريتمي). Dory2.0 حساب بسيط لا يشمل الحساب الإضافي بالحلقات. نُشر شكل المصدر الأصلي كما هو.</figcaption></figure>
+<p>وبالطبع لا يعمل عدد الرموز وحده. فكما في آخر 3.5 تريليون رمز لدى LFM3، يشترك الجميع في تصميم يميل كلما تقدمت المرحلة إلى جودة البيانات وتكوينها (الأوراق العلمية، والكود على مستوى المستودع، والرياضيات، ومسارات استدعاء الأدوات). إنه ترتيب من مرحلتين: بناء الأساس بالكمية، والإنهاء بالجودة.</p>
+<h2 id="post-training">أصبح post-training هو الجسم الرئيسي</h2>
+<p>ما عمل بعد كمية التدريب هو post-training، ولا سيما مزيج التعلم المعزز (RL) والتقطير على السياسة (OPD).</p>
+<p>OPD طريقة يقيّم فيها نموذج المعلم كل رمز في «المسار الذي ولّده الطالب نفسه»، ويعلّمه الاقتراب من ذلك التوزيع. وعلى خلاف التقطير العادي الذي يقلد إجابة المعلم النموذجية، فهو تدريب على التعافي من الحالات التي يقع فيها الطالب فعلًا. وقد أصبح Multi-Teacher OPD (MOPD)، الذي يبني معلمين متعددي المجالات بالتوازي بـ RL ثم يقطرهم عودة إلى طالب واحد، وصفة 2026 القياسية.</p>
+<p>وأوضح دليل هو Spark. يستخدم Spark-X2.6-4B التابع لـ iFLYTEK <strong>المعمارية نفسها</strong> للجيل السابق X2.5-4B (36 طبقة، منها 27 طبقة انتباه بنافذة منزلقة من 512 رمزًا، و9 طبقات انتباه شامل، وسياق 1,048,576 رمز)، ويُوصف التحسن بأنه من post-training فقط. ونتيجة لذلك، ارتفع متوسط المختبر من 52.1 إلى 63.3، وSWE-bench Verified من 41.6 إلى 62.8، وBFCL-V4 (استدعاء الأدوات) من 65.1 إلى 71.8، وGPQA Diamond من 73.7 إلى 77.1.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="spark-posttraining-image"><figcaption class="kizi-figure-title">Spark الذي تحسن بـ post-training فقط بالمعمارية نفسها</figcaption><img class="kizi-figure-image" src="/figure-assets/f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0.png" alt="التغير من Spark-X2.5-4B إلى X2.6-4B. متوسط المختبر من 52.1 إلى 63.3، وSWE-bench Verified من 41.6 إلى 62.8، وBFCL-V4 من 65.1 إلى 71.8، وGPQA Diamond من 73.7 إلى 77.1" width="1993" height="1032" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 3: التغير من Spark-X2.5-4B إلى X2.6-4B. المعمارية متماثلة، والأرقام قيم منشورة من المطور. نُشر شكل المصدر الأصلي كما هو.</figcaption></figure>
+<p>ويُرى النمط نفسه في أماكن أخرى. فقد أُنهي Nanbeige4.3-3B بـ OPD من معلم 33B، والمرحلة الأخيرة من LFM3-VL-2B أيضًا MOPD يقطر معلم vision ونموذج RL نصيًا عودة إلى واحد. وتقدم MiniCPM5-2B (بمجموع 2.52B، Transformer كثيف قياسي) أيضًا بفضل مرحلة تجمع RL وOPD، وهو مثال تقترب فيه فئة 2B من فئة 4B دون معمارية غريبة.</p>
+<p>وتغير آخر هو تكلفة تركيب بيانات التدريب نفسها. Mage-VL-Cowork من Microsoft (4B، 66.0% في OSWorld-Verified) وكيل تشغيل حاسوب هجين يبدل بين تشغيل GUI وتشغيل الطرفية، وقد رُكّبت لتدريبه 293,806 مهمة. ويُبلَّغ أن خط التوليد Mage-CUA-Forge خفض تكلفة التوليد لكل مهمة من 0.906 دولار إلى 0.158 دولار، أي بنسبة 82.6%. ورخص مواد post-training نفسه يرفع قاع النماذج الصغيرة.</p>
+<h2 id="loop-depth">شراء «العمق» بالحلقات</h2>
+<p>بوصفها طريقة لزيادة الحساب دون زيادة عدد المعاملات، ترسخت حلقات الطبقات.</p>
+<p>Nanbeige4.3-3B هو Looped Transformer يمرر أوزان 22 طبقة مرتين، فيعمل فعليًا بـ 44 طبقة. مجموعه 4.17B، لكن باستثناء التضمينات نحو 3B، و«3B» في الاسم هي طريقة العد تلك. السياق 512K، والترخيص Apache 2.0.</p>
+<p>ويمرر Dory2.0-4B كتلة مشتركة من 24 طبقة من 1 إلى 4 مرات. وعند رفع عدد الحلقات من 1 إلى 4، يرتفع AIME25 من 74.8 إلى 94.6، وSWE-bench Verified من 47.1 إلى 65.5، ومتوسط 13 مقياسًا من 43.3 إلى 58.6. والمثير أن رموز الإخراج تنخفض في المتوسط بنسبة 44%. ينتقل مكان التفكير من «الإخراج الطويل» إلى «داخل الطبقات». وللإنهاء استُخدم depth distillation، أي التقطير الذاتي حيث يعلّم الذاتُ عميقُ الحلقات الذاتَ ضحلَ الحلقات، فارتفع متوسط جانب الحلقة الواحدة أيضًا من 38.5 إلى 43.3.</p>
+<p>والثمن هو حساب الاستدلال. 4 حلقات تعني تقريبًا 4 أضعاف حساب الطبقات. يمكن شراء الذاكرة (الأوزان) ببقاء 4B، لكن لا يمكن شراء الوقت. والتمييز بأن «الصغير» حديث عن الذاكرة لا عن السرعة يعمل هنا أيضًا.</p>
+<h2 id="vision-eyes">في vision «العين» رخيصة</h2>
+<p>يُرى التكوين نفسه في تعدد الوسائط. تفصيل LFM3-VL-2B (بمجموع 1.92B) هو نموذج لغة 1.73B، وvision encoder من 164M، وprojector من 25M. «العين» ليست سوى 8.5% من الكل. وQwen3.5-4B أيضًا، من مجموع نحو 4.54B، vision encoder نحو 334M (7.3%)، ويشغل جانب اللغة نحو 4.21B.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-composition-image"><figcaption class="kizi-figure-title">«عين» vision أقل من عُشر الكل</figcaption><img class="kizi-figure-image" src="/figure-assets/dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202.png" alt="نسب تكوين معاملات نماذج vision. LFM3-VL-2B لغة 1.73B، وvision encoder 164M، وprojector 25M. Qwen3.5-4B لغة نحو 4.21B، وvision encoder نحو 334M" width="1991" height="728" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 4: نسب تكوين معاملات نماذج vision. projector لدى LFM3-VL-2B هو 1.3%. نُشر شكل المصدر الأصلي كما هو.</figcaption></figure>
+<p>vision encoder لدى LFM3-VL-2B من صنع الشركة نفسها، 14 طبقة (8 طبقات التفاف ثنائي الأبعاد بعمق وبوابات + 6 طبقات انتباه ثنائي الاتجاه)، ويستخدم تضمينًا دورانيًا ثنائي الأبعاد في رقع 16×16، ويجمع رقع 2×2 (ما يعادل 32×32 بكسل) في رمز لغة واحد. ويدعم أيضًا إدخال الفيديو (2fps، من 4 إلى 768 إطارًا)، فأصبح أول نموذج في سلسلة LFM يقرأ الفيديو. وعائلة LFM3 نفسها تكوين من 6 نماذج تفرعت من الأساس نفسه 1.73B: نص / vision / audio / omni / decision.</p>
+<p>وفي الجدول نفسه لدى Liquid AI (62 مقياس vision)، متوسط LFM3-VL-2B هو 71.4، يضاهي Gemma 4 12B عند 71.7، ويقترب حتى فارق 2.0 نقطة من Qwen3.5-4B عند 73.4 وGPT-5.6 Luna عند 73.4. وبحسب الفئة، يفوز في التأريض البصري (grounding) (77.3) وفهم GUI (83.1)، ويخسر في العام (66.0) والرياضيات والاستدلال المنطقي (68.8). والمستندات وOCR والرسوم البيانية عند 83.9 شبه متكافئة.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-categories-image"><figcaption class="kizi-figure-title">بحسب فئات vision ينقسم الفوز والخسارة</figcaption><img class="kizi-figure-image" src="/figure-assets/70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437.png" alt="مقارنة متوسطات فئات vision. LFM3-VL-2B يفوز في التأريض البصري 77.3 وفهم GUI 83.1، ويخسر في العام 66.0 والرياضيات والاستدلال المنطقي 68.8" width="2093" height="1059" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 5: متوسطات فئات vision. مقارنة بالجدول نفسه لدى Liquid AI، والفئات متوسطات بسيطة لكل مقياس. نُشر شكل المصدر الأصلي كما هو.</figcaption></figure>
+<p>والتحفظات واضحة أيضًا. أولًا، عند إطفاء التفكير ينخفض المتوسط من 71.4 إلى 62.1، أي 9.3 نقطة. في vision أيضًا «التفكير الطويل» مصدر الأداء. ثانيًا، جانب الوكلاء ضعيف. فئة Agentic في الجدول 42.5 هي قيمة مقياس وحيد MM-ToolSandbox، ويبتعد كثيرًا عن Gemini 3.5 Flash Lite عند 62.4. ثالثًا، كمية المعرفة مقيدة بحجم جانب اللغة. MMMU (val) لدى LFM3-VL-2B هو 55.7، ولدى Qwen3.5-4B في الجدول نفسه 74.6 (وفي بطاقته الخاصة 77.6، فشروط التقييم مختلفة).</p>
+<p>وLFM3-Omni-2B الذي يشمل الصوت أيضًا تكوينه نفسه؛ ففي Daily-Omni لفهم الفيديو + الصوت يتفوق بـ 70.09 على Qwen2.5-Omni-7B عند 61.32، بينما MMMU (val) عند 42.44 أدنى في جانب المعرفة. الإدراك والتشغيل يمكن شراؤهما صغيرين، لكن المعرفة لا تُشترى.</p>
+<h2 id="remaining-walls">الجدران المتبقية</h2>
+<p>الجدار الأول هو <strong>إصلاح الكود في مستودعات حقيقية</strong>. ففي SWE-bench Verified، مقابل 73.3% لدى Haiku 4.5، K2 Horizon 3.7B عند 65.6%، وDory2.0-4B (4 حلقات) عند 65.5%، وSpark-X2.6-4B عند 62.8%. وبما أن أطر التقييم تختلف بين الشركات، فليست مقارنة أفقية صارمة، لكن اتجاه الفارق متسق. حتى لو لحق في الاستدلال العام، ففي عمل قراءة مستودع بسياق طويل وإدخال إصلاحات متسقة على ملفات متعددة ما يزال متأخرًا.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="swe-wall-image"><figcaption class="kizi-figure-title">في SWE-bench Verified ما يزال Haiku 4.5 متقدمًا</figcaption><img class="kizi-figure-image" src="/figure-assets/4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12.png" alt="مقارنة SWE-bench Verified. Haiku 4.5 عند 73.3%، وK2 Horizon 3.7B عند 65.6%، وDory2.0-4B عند 65.5%، وSpark-X2.6-4B عند 62.8%" width="1990" height="832" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 6: SWE-bench Verified. قيم منشورة من كل مطور، وأطر التقييم ليست متماثلة. اعتُمد لـ K2 رقم 65.6 من بطاقة النموذج الرئيسية (في بطاقة GGUF توجد 68.6 وتتعارض). نُشر شكل المصدر الأصلي كما هو.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="swe-wall-bars"><figcaption class="kizi-figure-title">SWE-bench Verified (قيم منشورة من كل مطور)</figcaption><div class="kizi-bars" role="img" aria-label="SWE-bench Verified (قيم منشورة من كل مطور)"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Haiku 4.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:91.6%"></span></span><span class="kizi-bar-value">73.3 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:82.0%"></span></span><span class="kizi-bar-value">65.6 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Dory2.0-4B (4 حلقات)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:81.9%"></span></span><span class="kizi-bar-value">65.5 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Spark-X2.6-4B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:78.5%"></span></span><span class="kizi-bar-value">62.8 %</span></div></div><figcaption class="kizi-figure-caption">بما أن أطر التقييم تختلف بين الشركات، فليست مقارنة أفقية صارمة. الأرقام باقية أيضًا في النص.</figcaption></figure>
+<p>الجدار الثاني هو <strong>المعرفة وتنفيذ الوكلاء</strong>. وكما يبين فارق MMMU وMM-ToolSandbox، فإن كمية ما يُحفظ، وقدرة الإنجاز حتى النهاية باستخدام الأدوات، يميلان إلى التناسب مع عدد المعاملات وتراكم التدريب والتشغيل.</p>
+<p>الجدار الثالث هو <strong>ذاكرة السياق الطويل</strong>. سياق Spark-X2.6-4B هو 1,048,576 رمز، لكن طبقات الانتباه الشامل الـ 9 يتناسب فيها KV cache مع طول السياق. وبحساب تقريبي بـ 4 رؤوس KV، وبعد رأس 256، وBF16، يصبح لكل رمز <span class="kizi-math" role="math" aria-label="4 \times 256 \times 2 \times 9 \times 2 = 36{,}864"><math><mrow><mn>4</mn><mo>×</mo><mn>256</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>36,864</mn></mrow></math></span> بايت، أي 36KiB، وعند مليون رمز نحو 36GiB. جانب النافذة المنزلقة يبلغ سقفه عند 512 رمزًا فيمكن تجاهله، لكن «خفيف لأنه 4B» و«سياق 1M خفيف» حديثان مختلفان. يجب قراءة طول السياق الاسمي والطول الذي يمكن تحميله فعليًا منفصلين.</p>
+<p>رابعًا <strong>الترخيص وشروط التشغيل</strong>. Nanbeige4.3-3B وMiniCPM5-2B بترخيص Apache 2.0، وDory2.0-4B بترخيص OpenMDW 1.1، وسلسلة LFM3 بترخيص LFM Open License v1.0، فالشروط تختلف بحسب النموذج. لا يمكن جمع «الأوزان المفتوحة» في حزمة واحدة.</p>
+<h2 id="choosing">كيفية الاختيار بحسب الاستخدام</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>الاستخدام</th>
+<th>المرشح</th>
+<th>السبب والانتباه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>استدلال محلي بتفكير طويل</td>
+<td>Nanbeige4.3-3B، K2 Horizon 3.7B</td>
+<td>تجاوز Haiku 4.5 في المؤشر العام. غير أن الإخراج طويل وزمن الاستجابة كبير</td>
+</tr>
+<tr>
+<td>ضبط العمق تحت قيود الذاكرة</td>
+<td>Dory2.0-4B</td>
+<td>يمكن اختيار كمية الحساب بعدد الحلقات. 4 حلقات وقتها أيضًا نحو 4 أضعاف</td>
+</tr>
+<tr>
+<td>فهم المستندات والشاشات والفيديو</td>
+<td>LFM3-VL-2B</td>
+<td>قوي في grounding وGUI. ينخفض كثيرًا عند إطفاء التفكير</td>
+</tr>
+<tr>
+<td>فهم الصوت + الفيديو</td>
+<td>LFM3-Omni-2B</td>
+<td>تجاوز فئة 7B في Daily-Omni. جانب المعرفة ضعيف</td>
+</tr>
+<tr>
+<td>تشغيل الحاسوب</td>
+<td>Mage-VL-Cowork، Spark-X2.6-4B</td>
+<td>التبديل بين GUI والكود، وقوة استدعاء الأدوات</td>
+</tr>
+<tr>
+<td>برمجة مستودعات حقيقية</td>
+<td>Haiku 4.5 وغيره من واجهات API التجارية</td>
+<td>ما يزال هناك فارق في SWE-bench Verified</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fact-check">ما صُحح في التحقق من الحقائق</h2>
+<p>التصحيحات الرئيسية من المسودة الأولى إلى هذه النسخة كما يلي.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>البند</th>
+<th>محتوى التصحيح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>إصدار مؤشر AA</td>
+<td>ذُكر v5.0.2 صراحة. من v5.1 تتغير القيمة المطلقة ولا يمكن المقارنة مباشرة</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>من 5 إلى 4.8 (القيمة المنشورة في v5.0.2)</td>
+</tr>
+<tr>
+<td>SWE-bench لدى K2</td>
+<td>اعتُمد 65.6 من البطاقة الرئيسية. ولتعارضه مع 68.6 في بطاقة GGUF ذُكرت ملاحظة</td>
+</tr>
+<tr>
+<td>كمية تدريب K2</td>
+<td>جُعلت بمدى «بحجم نحو 22 تريليون رمز». تفصيل البطاقة تدريب مسبق 22.9 تريليون + mid-training نحو 1.9 تريليون</td>
+</tr>
+<tr>
+<td>مجموع Qwen3.5-4B</td>
+<td>ذُكر نحو 4.54B (لغة نحو 4.21B + vision نحو 0.33B)</td>
+</tr>
+<tr>
+<td>MMMU لدى Qwen3.5-4B</td>
+<td>ذُكر فارق الشروط: 74.6 في مقارنة الجدول نفسه، و77.6 في بطاقته الخاصة</td>
+</tr>
+<tr>
+<td>Agentic لدى LFM3-VL</td>
+<td>ذُكر أن 42.5 قيمة مقياس وحيد MM-ToolSandbox</td>
+</tr>
+<tr>
+<td>تقدم MiniCPM</td>
+<td>ذُكر أنه مرحلة مجموع RL + OPD لا OPD وحده</td>
+</tr>
+<tr>
+<td>تسريب Spark3</td>
+<td>لأنه معلومة غير مؤكدة تستند إلى vLLM PR حتى أغسطس 2026، استُبعد من أساس النص</td>
+</tr>
+<tr>
+<td>شكل SWE القديم</td>
+<td>حُذفت الأعمدة غير المتحقق منها، واستُبدلت بالنماذج الأربعة المؤكدة فقط</td>
+</tr>
+<tr>
+<td>لغة الأشكال</td>
+<td>جُعلت كل الأشكال باليابانية، وأضيفت تسميات الأرقام وملاحظات الشروط</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">الخلاصة</h2>
+<p>سبب لحاق النماذج الصغيرة بـ Haiku ليس معمارية سحرية. جعلوا كمية التدريب مئات الأضعاف، وقطروا قدرة المعلم بـ post-training، وفكروا طويلًا عند الاستدلال، أو أداروا الطبقات. أي أن «الصغير» هو الأوزان الموزعة فقط، وحساب التدريب والاستدلال ليس صغيرًا.</p>
+<p>وبعبارة معكوسة، في المواضع التي يعمل فيها صغر الأوزان، أي التنفيذ المحلي، والخصوصية، وعدم الاتصال، والتوزيع بكميات كبيرة، هذه الصفقة مفيدة جدًا. ونقطة نزاع 2027 ينبغي أن تنتقل من فوز المؤشر وخسارته إلى أيهما أرخص في «التكلفة الكلية لكل مهمة» شاملة رموز الإخراج وKV cache.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li>Anthropic, Introducing Claude Haiku 4.5 (15 أكتوبر 2025). SWE-bench Verified عند 73.3% بميزانية تفكير 128K، متوسط 50 محاولة.</li>
+<li>تجميع Artificial Analysis Intelligence Index v5.0.2 (حتى ديسمبر 2026): <a href="https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2">https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2</a></li>
+<li>بطاقة نموذج Nanbeige4.3-3B: <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">https://huggingface.co/Nanbeige/Nanbeige4.3-3B</a></li>
+<li>بطاقة نموذج K2 Horizon 3.7B: <a href="https://huggingface.co/IFM/K2-Horizon-3.7B">https://huggingface.co/IFM/K2-Horizon-3.7B</a></li>
+<li>Liquid AI, بطاقة نموذج LFM3-VL-2B: <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">https://huggingface.co/LiquidAI/LFM3-VL-2B</a></li>
+<li>Liquid AI, LFM3 Technical Report (arXiv:2612.00514).</li>
+<li>NVIDIA Nemotron Labs, Dory2.0 4B (نُشر 22 ديسمبر 2026).</li>
+<li>OpenBMB, بطاقة نموذج MiniCPM5-2B: <a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></li>
+<li>Microsoft Mage, Mage-VL-Cowork: <a href="https://microsoft.github.io/Mage/cowork/">https://microsoft.github.io/Mage/cowork/</a></li>
+<li>التقرير التقني وبطاقة نموذج Spark-X2.6-4B (XHToken).</li>
+<li>Hoffmann et al., Training Compute-Optimal Large Language Models (2022). أصل قانون Chinchilla.</li>
+<li>OrcaRouter, Spark3 Leak (أغسطس 2026). استُخدم فقط للتحقق من سياق التسريب غير المؤكد: <a href="https://www.orcarouter.ai/blog/spark3-leak">https://www.orcarouter.ai/blog/spark3-leak</a></li>
+</ul>
+<p><em>أرقام هذا المقال تستند إلى القيم المنشورة حتى 30 ديسمبر 2026. قد تُحدَّث بطاقات النماذج، وخصوصًا قيم المقاييس قد تتغير بإعادة القياس.</em></p>
+</template>
+<template data-article-translation="de">
+<h2 id="key-points">Kernpunkte</h2>
+<ul>
+<li>Bei einem Gesamtindex für Schlussfolgern eines Drittanbieters gibt es inzwischen Fälle, in denen offene Gewichte der 4B-Klasse Claude Haiku 4.5 übertreffen. Allerdings ist die Zahl der Ausgabetoken pro Aufgabe groß; es ist kein Sieg „bei gleicher Geschwindigkeit“.</li>
+<li>Der erste Grund ist die Trainingsmenge. Kleine Modelle werden nicht klein trainiert: Die Zahl der Trainingstoken pro Parameter erreicht das Mehrhundertfache des Richtwerts der Chinchilla-Regel.</li>
+<li>Der zweite Grund ist das Post-Training. Es gibt Fälle, in denen bei gleicher Architektur allein durch Reinforcement Learning und On-Policy-Destillation der Durchschnittsscore um mehr als 10 Punkte steigt. Auch ein Design, das Schichten in einer Schleife durchläuft, kauft „Tiefe“, ohne den Speicher zu vergrößern.</li>
+<li>Bei Vision lässt sich das „Auge“ für weniger als ein Zehntel des Ganzen kaufen. Teuer ist nicht das Bauteil, das sieht, sondern die Sprachseite, die über das Gesehene nachdenkt.</li>
+<li>Die verbleibenden Mauern sind Codekorrekturen in echten Repositories, Wissensmenge, Agentenausführung und der KV-Cache bei langem Kontext.</li>
+</ul>
+<p>Dies beruht auf den veröffentlichten Werten mit Stand 30. Dezember 2026. Da bei den Benchmarks von den Entwicklern veröffentlichte Werte und Bewertungen von Drittanbietern gemischt vorliegen, sind in jeder Abbildung und Tabelle Quelle und Bedingungen angegeben.</p>
+<h2 id="what-happened">Was geschehen ist</h2>
+<p>Claude Haiku 4.5, das im Oktober 2025 erschien, erreichte bei SWE-bench Verified 73.3% und setzte den Maßstab, dass „klein, schnell und billig trotzdem praktisches Coding leisten kann“. Da Anthropic die Parameterzahl nicht veröffentlicht, ist der Vergleich mit Haiku kein Größenvergleich, sondern ein Vergleich mit dem „Vertreter kleiner kommerzieller Modelle“.</p>
+<p>Zum Jahresende 2026 begannen offene Gewichte der 4B-Klasse, sich diesem Maßstab anzunähern. Im Artificial Analysis Intelligence Index v5.0.2 (Stand Dezember 2026) liegt Nanbeige4.3-3B (gesamt 4.17B) bei 15 (14.89) und K2 Horizon 3.7B bei 8.0, womit sie Haiku 4.5 mit Denken (7.4) übertreffen. Zum Vergleich: das MoE-Modell MiniCPM5-15B-A2.5B liegt bei 10.9, LFM3-1.7B bei 6.0 und Gemma 4 E4B (mit Denken) bei 4.8.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="aa-index-image"><figcaption class="kizi-figure-title">Beim Gesamtindex für Schlussfolgern hat die 4B-Klasse Haiku 4.5 übertroffen</figcaption><img class="kizi-figure-image" src="/figure-assets/6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c.png" alt="Vergleich im Artificial Analysis Intelligence Index v5.0.2. Nanbeige4.3-3B bei 14.89, MiniCPM5-15B-A2.5B bei 10.9, K2 Horizon 3.7B bei 8.0, Haiku 4.5 bei 7.4, LFM3-1.7B bei 6.0, Gemma 4 E4B bei 4.8" width="1991" height="1033" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 1: Artificial Analysis Intelligence Index v5.0.2. Ändert sich die Version des Index, ändern sich die Absolutwerte (mit v5.1 und später nicht direkt vergleichbar). Nanbeige und K2 geben pro Aufgabe mit 121k/91k Token viel aus. Die Abbildung des Ausgangsmaterials wird unverändert übernommen.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="aa-index-bars"><figcaption class="kizi-figure-title">Artificial Analysis Intelligence Index v5.0.2</figcaption><div class="kizi-bars" role="img" aria-label="Artificial Analysis Intelligence Index v5.0.2"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Nanbeige4.3-3B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:93.1%"></span></span><span class="kizi-bar-value">14.89</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">MiniCPM5-15B-A2.5B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:68.1%"></span></span><span class="kizi-bar-value">10.9</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:50.0%"></span></span><span class="kizi-bar-value">8</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Haiku 4.5 (mit Denken)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:46.3%"></span></span><span class="kizi-bar-value">7.4</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">LFM3-1.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:37.5%"></span></span><span class="kizi-bar-value">6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Gemma 4 E4B (mit Denken)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:30.0%"></span></span><span class="kizi-bar-value">4.8</span></div></div><figcaption class="kizi-figure-caption">Gesamtindex für Schlussfolgern eines Drittanbieters. Die Werte stehen auch im Text. Beachten: Nanbeige und K2 haben viele Ausgabetoken pro Aufgabe.</figcaption></figure>
+<p>Hier gibt es zwei wichtige Vorbehalte.</p>
+<p>Der erste ist die <strong>Menge der Ausgabetoken</strong>. Nanbeige4.3-3B gibt pro Aufgabe im Durchschnitt 121k Token aus. Generierte es mit 60 Token pro Sekunde, dauerte eine Aufgabe rechnerisch etwa 34 Minuten. Der Sieg im Index ist ein Sieg durch „langes Nachdenken“, ein Sieg unter Missachtung von Latenz und Generierungskosten.</p>
+<p>Der zweite ist, dass <strong>Gesamtindex und praktische Aufgaben verschiedene Dinge sind</strong>. Wie weiter unten ausgeführt, liegt Haiku 4.5 bei SWE-bench Verified noch vorn. Aufgeschlossen wurde beim allgemeinen Schlussfolgern, nicht bei jeder praktischen Arbeit.</p>
+<h2 id="not-small">Nicht klein trainiert</h2>
+<p>Die Chinchilla-Regel von 2022 gab als Richtwert zur Minimierung des Verlusts bei fester Trainingsrechenleistung „etwa 20 Token pro Parameter“ an. Das ist der Optimalpunkt der Trainingseffizienz, nicht der Optimalpunkt einschließlich der Inferenzkosten. Bei einem kleinen Modell, das nach der Verteilung hunderte Millionen Male für Inferenz genutzt wird, ist es vernünftiger, beim Training extra zu zahlen und dafür die Inferenz billig zu machen. Das ist das sogenannte inferenzoptimale (inference-optimal) Übertraining.</p>
+<p>Die kleinen Modelle von 2026 haben dieses Übertraining auf ein extremes Niveau getrieben.</p>
+<ul>
+<li><strong>LFM3-1.7B</strong> (Liquid AI, 27. Oktober 2026): Die 1.73B-Basis wurde mit 22 Billionen Token vortrainiert. Die letzten 3.5 Billionen Token waren Mid-Training mit mehr hochwertigen Daten und Agententrajektorien, und der Kontext wurde auf 256K erweitert.</li>
+<li><strong>K2 Horizon 3.7B</strong> (IFM aus dem Umfeld der MBZUAI): Es wird erklärt, es sei mit einem gemeinsamen Korpus in der Größenordnung von etwa 22 Billionen Token trainiert worden. Die Aufschlüsselung auf der Modellkarte besteht aus 22.9 Billionen Token Vortraining plus etwa 1.9 Billionen Token Mid-Training; die Angaben haben eine Spanne.</li>
+<li><strong>Dory2.0-4B</strong> (NVIDIA Nemotron Labs, 22. Dezember 2026): Vortraining mit 7 Billionen Token, und für die Kontexterweiterung von 8K auf 256K wurden weitere 50 Milliarden Token verwendet.</li>
+</ul>
+<p>Auf pro Parameter umgerechnet ergibt das bei LFM3 etwa 12,717 Token (etwa das 636-Fache des Chinchilla-Richtwerts), bei K2 etwa 5,946 (etwa das 297-Fache) und bei Dory2.0, geteilt durch die nominalen 4B, 1,750 (etwa das 88-Fache). Das Verhältnis zum Richtwert von 20 Token beträgt <span class="kizi-math" role="math" aria-label="12717/20 \approx 636"><math><mrow><mn>12717</mn><mi>/</mi><mn>20</mn><mo>≈</mo><mn>636</mn></mrow></math></span>-fach.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="tokens-per-param-image"><figcaption class="kizi-figure-title">Trainingstoken pro Parameter sind das Mehrhundertfache des Chinchilla-Richtwerts</figcaption><img class="kizi-figure-image" src="/figure-assets/f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712.png" alt="Diagramm mit logarithmischer Achse zur Zahl der Vortrainingstoken pro Parameter. LFM3-1.7B etwa 12,717, K2 Horizon 3.7B etwa 5,946, Dory2.0-4B 1,750, der Chinchilla-Richtwert etwa 20" width="1976" height="913" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 2: Zahl der Vortrainingstoken pro Parameter (logarithmische Achse). Bei Dory2.0 eine einfache Rechnung ohne die zusätzliche Berechnung durch die Schleifen. Die Abbildung des Ausgangsmaterials wird unverändert übernommen.</figcaption></figure>
+<p>Natürlich wirkt nicht allein die Tokenzahl. Wie bei den letzten 3.5 Billionen Token von LFM3 ist ein Design verbreitet, bei dem in den späteren Phasen Qualität und Zusammensetzung der Daten (wissenschaftliche Arbeiten, Code auf Repository-Ebene, Mathematik, Trajektorien von Tool-Aufrufen) stärker gewichtet werden. Ein zweistufiger Aufbau: mit Menge das Fundament schaffen, mit Qualität den Abschluss machen.</p>
+<h2 id="post-training">Post-Training wurde zum Kern</h2>
+<p>Was nach der Trainingsmenge wirkte, war das Post-Training, insbesondere die Kombination aus Reinforcement Learning (RL) und On-Policy-Destillation (OPD).</p>
+<p>OPD ist ein Verfahren, bei dem ein Lehrermodell jedes Token der „vom Schüler selbst generierten Trajektorie“ bewertet und der Schüler lernt, sich dieser Verteilung anzunähern. Anders als bei der üblichen Destillation, die die Musterlösung des Lehrers nachahmt, übt der Schüler, sich aus den Zuständen zu erholen, in die er tatsächlich gerät. Multi-Teacher OPD (MOPD), bei dem Lehrer für mehrere Domänen parallel per RL gebaut und in einen Schüler zurückdestilliert werden, wurde zum Standardrezept von 2026.</p>
+<p>Der anschaulichste Beleg ist Spark. Spark-X2.6-4B aus dem Umfeld von iFLYTEK nutzt <strong>dieselbe Architektur</strong> wie die Vorgängergeneration X2.5-4B (36 Schichten, davon 27 Schichten Sliding-Window-Attention mit 512 Token, 9 Schichten globale Attention, Kontext 1,048,576 Token), und die Verbesserung wird als allein dem Post-Training geschuldet erklärt. Im Ergebnis stieg der Labordurchschnitt von 52.1 auf 63.3, SWE-bench Verified von 41.6 auf 62.8, BFCL-V4 (Tool-Aufrufe) von 65.1 auf 71.8 und GPQA Diamond von 73.7 auf 77.1.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="spark-posttraining-image"><figcaption class="kizi-figure-title">Spark stieg bei gleicher Architektur allein durch Post-Training</figcaption><img class="kizi-figure-image" src="/figure-assets/f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0.png" alt="Veränderung von Spark-X2.5-4B zu X2.6-4B. Labordurchschnitt von 52.1 auf 63.3, SWE-bench Verified von 41.6 auf 62.8, BFCL-V4 von 65.1 auf 71.8, GPQA Diamond von 73.7 auf 77.1" width="1993" height="1032" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 3: Veränderung von Spark-X2.5-4B zu X2.6-4B. Die Architektur ist identisch, die Werte sind vom Entwickler veröffentlicht. Die Abbildung des Ausgangsmaterials wird unverändert übernommen.</figcaption></figure>
+<p>Dasselbe Muster zeigt sich auch anderswo. Nanbeige4.3-3B wurde per OPD von einem 33B-Lehrer fertiggestellt, und auch die letzte Stufe von LFM3-VL-2B ist MOPD, das einen Vision-Lehrer und ein RL-Modell der Textseite in eines zurückdestilliert. Auch der Anstieg von MiniCPM5-2B (gesamt 2.52B, ein Standard-Dense-Transformer) geht auf eine Phase zurück, die RL und OPD kombiniert, und ist ein Beispiel dafür, dass die 2B-Klasse ohne ausgefallene Architektur an die 4B-Klasse heranrückt.</p>
+<p>Eine weitere Veränderung sind die Synthesekosten der Trainingsdaten selbst. Microsofts Mage-VL-Cowork (4B, 66.0% bei OSWorld-Verified) ist ein hybrider Computerbedienungs-Agent, der zwischen GUI-Bedienung und Terminalbedienung wechselt, und für sein Training wurden 293,806 Aufgaben synthetisiert. Es wird berichtet, dass die Generierungspipeline Mage-CUA-Forge die Generierungskosten pro Aufgabe von 0.906 Dollar auf 0.158 Dollar, also um 82.6%, gesenkt hat. Dass das Material für das Post-Training billiger geworden ist, hebt die kleinen Modelle insgesamt an.</p>
+<h2 id="loop-depth">Mit Schleifen „Tiefe“ kaufen</h2>
+<p>Als Methode, die Berechnung zu erhöhen, ohne die Parameterzahl zu erhöhen, haben sich Schichtschleifen etabliert.</p>
+<p>Nanbeige4.3-3B ist ein Looped Transformer, der die Gewichte von 22 Schichten zweimal durchläuft und effektiv als 44 Schichten arbeitet. Die Gesamtmenge beträgt 4.17B, ohne Embeddings jedoch etwa 3B, und das „3B“ im Namen folgt dieser Zählweise. Der Kontext beträgt 512K, die Lizenz ist Apache 2.0.</p>
+<p>Dory2.0-4B durchläuft einen gemeinsamen Block von 24 Schichten 1- bis 4-mal. Erhöht man die Zahl der Schleifen von 1 auf 4, steigt AIME25 von 74.8 auf 94.6, SWE-bench Verified von 47.1 auf 65.5 und der Durchschnitt aus 13 Benchmarks von 43.3 auf 58.6. Interessant ist, dass die Ausgabetoken im Durchschnitt um 44% abnehmen. Der Ort des Nachdenkens verlagert sich von der „langen Ausgabe“ ins „Innere der Schichten“. Für den Abschluss wird Depth Distillation verwendet, also Selbstdestillation, bei der das eigene Selbst mit tiefer Schleife das eigene Selbst mit flacher Schleife lehrt, und auch der Durchschnitt der 1-Schleifen-Seite wurde von 38.5 auf 43.3 angehoben.</p>
+<p>Der Preis ist die Inferenzberechnung. 4 Schleifen bedeuten ungefähr die 4-fache Schichtberechnung. Den Speicher (die Gewichte) kann man für 4B kaufen, die Zeit nicht. Auch hier wirkt die Unterscheidung: „Klein“ ist eine Frage des Speichers, nicht der Geschwindigkeit.</p>
+<h2 id="vision-eyes">Bei Vision ist das „Auge“ billig</h2>
+<p>Auch bei Multimodalität zeigt sich dieselbe Struktur. Die Aufschlüsselung von LFM3-VL-2B (gesamt 1.92B) lautet: Sprachmodell 1.73B, Vision Encoder 164M, Projector 25M. Das „Auge“ macht nur 8.5% des Ganzen aus. Auch bei Qwen3.5-4B beträgt der Vision Encoder von insgesamt etwa 4.54B etwa 334M (7.3%), und die Sprachseite nimmt etwa 4.21B ein.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-composition-image"><figcaption class="kizi-figure-title">Das „Auge“ von Vision macht weniger als ein Zehntel des Ganzen aus</figcaption><img class="kizi-figure-image" src="/figure-assets/dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202.png" alt="Parameteranteile der Vision-Modelle. LFM3-VL-2B: Sprache 1.73B, Vision Encoder 164M, Projector 25M. Qwen3.5-4B: Sprache etwa 4.21B, Vision Encoder etwa 334M" width="1991" height="728" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 4: Parameteranteile der Vision-Modelle. Der Projector von LFM3-VL-2B beträgt 1.3%. Die Abbildung des Ausgangsmaterials wird unverändert übernommen.</figcaption></figure>
+<p>Der Vision Encoder von LFM3-VL-2B ist eine Eigenentwicklung mit 14 Schichten (8 Schichten gegatete tiefenweise 2D-Faltung plus 6 Schichten bidirektionale Attention), nutzt 16×16-Patches mit 2D-Rotations-Embeddings und fasst 2×2 Patches (entsprechend 32×32 Pixeln) zu einem Sprachtoken zusammen. Es unterstützt auch Videoeingaben (2fps, 4 bis 768 Frames) und wurde zum ersten Modell der LFM-Reihe, das Video liest. Die LFM3-Familie selbst besteht aus 6 Modellen – Text/Vision/Audio/Omni/Decision –, die von derselben 1.73B-Basis abzweigen.</p>
+<p>In derselben Tabelle von Liquid AI (62 Vision-Benchmarks) liegt LFM3-VL-2B im Durchschnitt bei 71.4, gleichauf mit Gemma 4 12B bei 71.7, und rückt bis auf 2.0 Punkte an Qwen3.5-4B mit 73.4 und GPT-5.6 Luna mit 73.4 heran. Nach Kategorien betrachtet gewinnt es bei visuellem Grounding (77.3) und GUI-Verständnis (83.1) und verliert bei Allgemein (66.0) sowie Mathematik und logischem Schlussfolgern (68.8). Bei Dokumenten, OCR und Diagrammen liegt es mit 83.9 nahezu gleichauf.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-categories-image"><figcaption class="kizi-figure-title">Nach Vision-Kategorien teilen sich Sieg und Niederlage</figcaption><img class="kizi-figure-image" src="/figure-assets/70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437.png" alt="Vergleich der Durchschnitte der Vision-Kategorien. LFM3-VL-2B gewinnt bei visuellem Grounding mit 77.3 und GUI-Verständnis mit 83.1 und verliert bei Allgemein mit 66.0 sowie Mathematik und logischem Schlussfolgern mit 68.8" width="2093" height="1059" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 5: Durchschnitte der Vision-Kategorien. Vergleich anhand derselben Tabelle von Liquid AI; die Kategorien sind einfache Durchschnitte der jeweiligen Benchmarks. Die Abbildung des Ausgangsmaterials wird unverändert übernommen.</figcaption></figure>
+<p>Auch die Vorbehalte sind klar. Erstens fällt der Durchschnitt von 71.4 auf 62.1, also um 9.3 Punkte, wenn man das Denken ausschaltet. Auch bei Vision ist „langes Nachdenken“ die Quelle der Leistung. Zweitens sind Agentenaufgaben schwach. Die Agentic-Kategorie in der Tabelle mit 42.5 ist der Wert eines einzelnen Benchmarks, MM-ToolSandbox, und liegt weit hinter Gemini 3.5 Flash Lite mit 62.4. Drittens ist die Wissensmenge an die Größe der Sprachseite gebunden. Bei MMMU (val) liegt LFM3-VL-2B bei 55.7, Qwen3.5-4B in derselben Tabelle bei 74.6 (auf der eigenen Karte 77.6, bei anderen Bewertungsbedingungen).</p>
+<p>Auch bei LFM3-Omni-2B einschließlich Audio ist die Struktur dieselbe: Bei Daily-Omni, dem Verständnis von Video plus Audio, liegt es mit 70.09 über Qwen2.5-Omni-7B mit 61.32, während es bei MMMU (val) mit 42.44 auf der Wissensseite unterlegen ist. Wahrnehmung und Bedienung lassen sich klein kaufen, Wissen nicht.</p>
+<h2 id="remaining-walls">Die verbleibenden Mauern</h2>
+<p>Die erste Mauer ist die <strong>Codekorrektur in echten Repositories</strong>. Bei SWE-bench Verified stehen den 73.3% von Haiku 4.5 K2 Horizon 3.7B mit 65.6%, Dory2.0-4B (4 Schleifen) mit 65.5% und Spark-X2.6-4B mit 62.8% gegenüber. Da sich die Bewertungsharnische je nach Unternehmen unterscheiden, ist es kein strenger Quervergleich, aber die Richtung der Differenz ist konsistent. Selbst wenn beim allgemeinen Schlussfolgern aufgeschlossen wurde, liegt man bei der Arbeit, ein Repository in langem Kontext zu lesen und konsistente Korrekturen über mehrere Dateien hinweg vorzunehmen, noch zurück.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="swe-wall-image"><figcaption class="kizi-figure-title">Bei SWE-bench Verified liegt Haiku 4.5 noch vorn</figcaption><img class="kizi-figure-image" src="/figure-assets/4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12.png" alt="Vergleich bei SWE-bench Verified. Haiku 4.5 bei 73.3%, K2 Horizon 3.7B bei 65.6%, Dory2.0-4B bei 65.5%, Spark-X2.6-4B bei 62.8%" width="1990" height="832" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 6: SWE-bench Verified. Von den jeweiligen Entwicklern veröffentlichte Werte; die Bewertungsharnische sind nicht identisch. Bei K2 wurde 65.6 von der Modellkarte des Hauptmodells übernommen (auf der GGUF-Karte steht 68.6, was abweicht). Die Abbildung des Ausgangsmaterials wird unverändert übernommen.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="swe-wall-bars"><figcaption class="kizi-figure-title">SWE-bench Verified (von den jeweiligen Entwicklern veröffentlichte Werte)</figcaption><div class="kizi-bars" role="img" aria-label="SWE-bench Verified (von den jeweiligen Entwicklern veröffentlichte Werte)"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Haiku 4.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:91.6%"></span></span><span class="kizi-bar-value">73.3 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:82.0%"></span></span><span class="kizi-bar-value">65.6 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Dory2.0-4B (4 Schleifen)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:81.9%"></span></span><span class="kizi-bar-value">65.5 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Spark-X2.6-4B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:78.5%"></span></span><span class="kizi-bar-value">62.8 %</span></div></div><figcaption class="kizi-figure-caption">Da sich die Bewertungsharnische je nach Unternehmen unterscheiden, ist es kein strenger Quervergleich. Die Werte stehen auch im Text.</figcaption></figure>
+<p>Die zweite Mauer ist <strong>Wissen und Agentenausführung</strong>. Wie die Differenzen bei MMMU und MM-ToolSandbox zeigen, neigen die erinnerte Menge und die Kraft, mit Werkzeugen bis zum Ende durchzuhalten, dazu, mit der Parameterzahl und der Anhäufung von Training und Betrieb zu wachsen.</p>
+<p>Die dritte Mauer ist der <strong>Speicher bei langem Kontext</strong>. Der Kontext von Spark-X2.6-4B beträgt 1,048,576 Token, aber bei den 9 Schichten mit globaler Attention ist der KV-Cache proportional zur Kontextlänge. Grob geschätzt mit 4 KV-Heads, Head-Dimension 256 und BF16 sind es pro Token <span class="kizi-math" role="math" aria-label="4 \times 256 \times 2 \times 9 \times 2 = 36{,}864"><math><mrow><mn>4</mn><mo>×</mo><mn>256</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>36,864</mn></mrow></math></span> Byte, also 36KiB, und bei 1 Million Token etwa 36GiB. Die Sliding-Window-Seite erreicht bei 512 Token ihre Obergrenze und kann daher vernachlässigt werden, aber „leicht, weil 4B“ und „1M Kontext ist leicht“ sind verschiedene Dinge. Den nominalen Wert der Kontextlänge und die Länge, die sich tatsächlich laden lässt, muss man getrennt lesen.</p>
+<p>Viertens <strong>Lizenz und Betriebsbedingungen</strong>. Nanbeige4.3-3B und MiniCPM5-2B stehen unter Apache 2.0, Dory2.0-4B unter OpenMDW 1.1 und die LFM3-Reihe unter der LFM Open License v1.0; die Bedingungen unterscheiden sich je nach Modell. „Offene Gewichte“ lassen sich nicht in einen Topf werfen.</p>
+<h2 id="choosing">Auswahl nach Einsatzzweck</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Einsatzzweck</th>
+<th>Kandidaten</th>
+<th>Gründe und Hinweise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schlussfolgern mit langem Nachdenken lokal</td>
+<td>Nanbeige4.3-3B, K2 Horizon 3.7B</td>
+<td>Im Gesamtindex über Haiku 4.5. Allerdings ist die Ausgabe lang und die Latenz groß</td>
+</tr>
+<tr>
+<td>Tiefe unter Speicherbeschränkung anpassen</td>
+<td>Dory2.0-4B</td>
+<td>Die Rechenmenge lässt sich über die Zahl der Schleifen wählen. 4 Schleifen bedeuten auch etwa die 4-fache Zeit</td>
+</tr>
+<tr>
+<td>Verständnis von Dokumenten, Bildschirmen und Video</td>
+<td>LFM3-VL-2B</td>
+<td>Stark bei Grounding und GUI. Fällt stark ab, wenn das Denken ausgeschaltet wird</td>
+</tr>
+<tr>
+<td>Verständnis von Audio plus Video</td>
+<td>LFM3-Omni-2B</td>
+<td>Bei Daily-Omni über der 7B-Klasse. Auf der Wissensseite schwach</td>
+</tr>
+<tr>
+<td>Computerbedienung</td>
+<td>Mage-VL-Cowork, Spark-X2.6-4B</td>
+<td>Umschalten zwischen GUI und Code, Stärke bei Tool-Aufrufen</td>
+</tr>
+<tr>
+<td>Coding in echten Repositories</td>
+<td>Haiku 4.5 und andere kommerzielle APIs</td>
+<td>Bei SWE-bench Verified besteht noch eine Differenz</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fact-check">Im Faktencheck korrigierte Punkte</h2>
+<p>Die wichtigsten Korrekturen vom Erstentwurf zu diesem Text sind die folgenden.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Inhalt der Korrektur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version des AA-Index</td>
+<td>Als v5.0.2 angegeben. Ab v5.1 ändern sich die Absolutwerte und sind nicht direkt vergleichbar</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>Von 5 auf 4.8 (veröffentlichter Wert von v5.0.2)</td>
+</tr>
+<tr>
+<td>SWE-bench von K2</td>
+<td>65.6 von der Hauptkarte übernommen. Da es von 68.6 auf der GGUF-Karte abweicht, mit Anmerkung</td>
+</tr>
+<tr>
+<td>Trainingsmenge von K2</td>
+<td>Als „Größenordnung von etwa 22 Billionen Token“ mit Spanne angegeben. Die Aufschlüsselung auf der Karte: 22.9 Billionen Vortraining plus etwa 1.9 Billionen Mid-Training</td>
+</tr>
+<tr>
+<td>Gesamtmenge von Qwen3.5-4B</td>
+<td>Als etwa 4.54B angegeben (Sprache etwa 4.21B plus Vision etwa 0.33B)</td>
+</tr>
+<tr>
+<td>MMMU von Qwen3.5-4B</td>
+<td>Im Vergleich in derselben Tabelle 74.6, auf der eigenen Karte 77.6; die Bedingungsdifferenz wurde angemerkt</td>
+</tr>
+<tr>
+<td>Agentic von LFM3-VL</td>
+<td>Angegeben, dass 42.5 der Wert eines einzelnen Benchmarks, MM-ToolSandbox, ist</td>
+</tr>
+<tr>
+<td>Anstieg von MiniCPM</td>
+<td>Angegeben, dass es sich nicht um OPD allein, sondern um eine Phase aus RL plus OPD handelt</td>
+</tr>
+<tr>
+<td>Spark3-Leak</td>
+<td>Da es sich um unbestätigte Informationen auf Grundlage eines vLLM-PR mit Stand August 2026 handelt, aus der Begründung im Text ausgeschlossen</td>
+</tr>
+<tr>
+<td>Alte SWE-Abbildung</td>
+<td>Unüberprüfte Balken entfernt und durch nur die 4 bestätigten Modelle ersetzt</td>
+</tr>
+<tr>
+<td>Sprache der Abbildungen</td>
+<td>Alle Abbildungen ins Japanische übertragen und Wertbeschriftungen sowie Bedingungsanmerkungen hinzugefügt</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Fazit</h2>
+<p>Der Grund, warum kleine Modelle zu Haiku aufgeschlossen haben, ist keine magische Architektur. Die Trainingsmenge wurde um ein Mehrhundertfaches erhöht, die Fähigkeit der Lehrer wird per Post-Training destilliert, bei der Inferenz wird lange nachgedacht oder Schichten werden in Schleifen durchlaufen. Klein sind also nur die verteilten Gewichte; die Berechnung bei Training und Inferenz ist nicht klein.</p>
+<p>Umgekehrt ist dieser Handel dort, wo die Kleinheit der Gewichte wirkt – also bei lokaler Ausführung, Privatsphäre, Offline-Betrieb und Massenverteilung –, äußerst vorteilhaft. Der Streitpunkt von 2027 dürfte sich von Sieg oder Niederlage im Index dahin verlagern, wer bei den „Gesamtkosten pro Aufgabe“ einschließlich Ausgabetoken und KV-Cache billiger ist.</p>
+<h2 id="sources">Quellen</h2>
+<ul>
+<li>Anthropic, Introducing Claude Haiku 4.5 (15. Oktober 2025). SWE-bench Verified 73.3% bei einem Denkbudget von 128K, Durchschnitt aus 50 Versuchen.</li>
+<li>Auswertung des Artificial Analysis Intelligence Index v5.0.2 (Stand Dezember 2026): <a href="https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2">https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2</a></li>
+<li>Modellkarte von Nanbeige4.3-3B: <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">https://huggingface.co/Nanbeige/Nanbeige4.3-3B</a></li>
+<li>Modellkarte von K2 Horizon 3.7B: <a href="https://huggingface.co/IFM/K2-Horizon-3.7B">https://huggingface.co/IFM/K2-Horizon-3.7B</a></li>
+<li>Liquid AI, Modellkarte von LFM3-VL-2B: <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">https://huggingface.co/LiquidAI/LFM3-VL-2B</a></li>
+<li>Liquid AI, LFM3 Technical Report (arXiv:2612.00514).</li>
+<li>NVIDIA Nemotron Labs, Dory2.0 4B (veröffentlicht am 22. Dezember 2026).</li>
+<li>OpenBMB, Modellkarte von MiniCPM5-2B: <a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></li>
+<li>Microsoft Mage, Mage-VL-Cowork: <a href="https://microsoft.github.io/Mage/cowork/">https://microsoft.github.io/Mage/cowork/</a></li>
+<li>Technischer Bericht und Modellkarte von Spark-X2.6-4B (XHToken).</li>
+<li>Hoffmann et al., Training Compute-Optimal Large Language Models (2022). Quelle der Chinchilla-Regel.</li>
+<li>OrcaRouter, Spark3 Leak (August 2026). Nur zur Bestätigung des Hergangs des unbestätigten Leaks verwendet: <a href="https://www.orcarouter.ai/blog/spark3-leak">https://www.orcarouter.ai/blog/spark3-leak</a></li>
+</ul>
+<p><em>Die Werte in diesem Text beruhen auf den veröffentlichten Werten mit Stand 30. Dezember 2026. Modellkarten können aktualisiert werden, und insbesondere Benchmarkwerte können sich bei erneuter Messung ändern.</em></p>
+</template>
+<template data-article-translation="en">
+<h2 id="key-points">Key points</h2>
+<ul>
+<li>On a third-party index of general reasoning, some 4B-class open-weight models have surpassed Claude Haiku 4.5. However, they produce many output tokens per task, so this does not mean they won &quot;at the same speed.&quot;</li>
+<li>The first reason is training volume. Small models are not trained small: training tokens per parameter reach several hundred times the Chinchilla-rule guideline.</li>
+<li>The second reason is post-training. In some cases, average scores rise by more than 10 points through reinforcement learning and on-policy distillation alone, with the same architecture. Looping layers also buys &quot;depth&quot; without increasing memory.</li>
+<li>In vision, the &quot;eyes&quot; can be bought for less than one-tenth of the whole. What is expensive is not the part that sees, but the language side that thinks about what was seen.</li>
+<li>The remaining walls are code repair in real repositories, knowledge, agent execution, and the KV cache for long contexts.</li>
+</ul>
+<p>Based on figures published as of December 30, 2026. Because the benchmarks mix developer-published figures and third-party evaluations, the source and conditions are stated for each figure and table.</p>
+<h2 id="what-happened">What happened</h2>
+<p>Claude Haiku 4.5, which appeared in October 2025, recorded 73.3% on SWE-bench Verified and set the standard that &quot;even small, fast, and cheap models can do practical coding.&quot; Because Anthropic has not published the parameter count, comparisons with Haiku are not about size but about Haiku as a representative small commercial model.</p>
+<p>At the end of 2026, 4B-class open-weight models began to line up against that standard. On the Artificial Analysis Intelligence Index v5.0.2 (as of December 2026), Nanbeige4.3-3B (4.17B total) scored 15 (14.89) and K2 Horizon 3.7B scored 8.0, surpassing Haiku 4.5 with thinking (7.4). For reference, the MoE MiniCPM5-15B-A2.5B scored 10.9, LFM3-1.7B 6.0, and Gemma 4 E4B (with thinking) 4.8.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="aa-index-image"><figcaption class="kizi-figure-title">4B-class models surpassed Haiku 4.5 on the general reasoning index</figcaption><img class="kizi-figure-image" src="/figure-assets/6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c.png" alt="Comparison on the Artificial Analysis Intelligence Index v5.0.2. Nanbeige4.3-3B at 14.89, MiniCPM5-15B-A2.5B at 10.9, K2 Horizon 3.7B at 8.0, Haiku 4.5 at 7.4, LFM3-1.7B at 6.0, Gemma 4 E4B at 4.8" width="1991" height="1033" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 1: Artificial Analysis Intelligence Index v5.0.2. Absolute values change when the index version changes (not directly comparable with v5.1 and later). Nanbeige and K2 produce a lot of output per task, at 121k / 91k tokens. Figure from the original source reproduced as is.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="aa-index-bars"><figcaption class="kizi-figure-title">Artificial Analysis Intelligence Index v5.0.2</figcaption><div class="kizi-bars" role="img" aria-label="Artificial Analysis Intelligence Index v5.0.2"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Nanbeige4.3-3B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:93.1%"></span></span><span class="kizi-bar-value">14.89</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">MiniCPM5-15B-A2.5B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:68.1%"></span></span><span class="kizi-bar-value">10.9</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:50.0%"></span></span><span class="kizi-bar-value">8</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Haiku 4.5 (with thinking)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:46.3%"></span></span><span class="kizi-bar-value">7.4</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">LFM3-1.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:37.5%"></span></span><span class="kizi-bar-value">6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Gemma 4 E4B (with thinking)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:30.0%"></span></span><span class="kizi-bar-value">4.8</span></div></div><figcaption class="kizi-figure-caption">A third-party index of general reasoning. The values are also kept in the text. Note that Nanbeige and K2 produce many output tokens per task.</figcaption></figure>
+<p>There are two important caveats here.</p>
+<p>First, <strong>the amount of output tokens</strong>. Nanbeige4.3-3B outputs an average of 121k tokens per task. If generated at 60 tokens per second, that works out to about 34 minutes per task. The win on the index is a win by &quot;thinking for a long time,&quot; ignoring latency and generation cost.</p>
+<p>Second, <strong>a general index and practical tasks are different things</strong>. As discussed below, Haiku 4.5 is still ahead on SWE-bench Verified. What has caught up is general reasoning, not every practical task.</p>
+<h2 id="not-small">Not trained small</h2>
+<p>The 2022 Chinchilla rule indicated &quot;about 20 tokens per parameter&quot; as a guideline for minimizing loss under a fixed training compute budget. This is the optimum for training efficiency, not the optimum including inference cost. For a small model that will be run hundreds of millions of times after distribution, it is more rational to pay extra in training to make inference cheap. This is so-called inference-optimal overtraining.</p>
+<p>Small models in 2026 pushed this overtraining to an extreme level.</p>
+<ul>
+<li><strong>LFM3-1.7B</strong> (Liquid AI, October 27, 2026): a 1.73B base pre-trained on 22 trillion tokens. The final 3.5 trillion tokens were mid-training with more high-quality data and agent trajectories, and the context was also extended to 256K.</li>
+<li><strong>K2 Horizon 3.7B</strong> (MBZUAI-affiliated IFM): described as trained on a shared corpus of about 22 trillion tokens. The breakdown on the model card is 22.9 trillion tokens of pre-training plus about 1.9 trillion tokens of mid-training, so the figures have some range.</li>
+<li><strong>Dory2.0-4B</strong> (NVIDIA Nemotron Labs, December 22, 2026): pre-trained on 7 trillion tokens, with a further 50 billion tokens used to extend the context from 8K to 256K.</li>
+</ul>
+<p>Converted per parameter, LFM3 is about 12,717 tokens (about 636 times the Chinchilla guideline), K2 about 5,946 (about 297 times), and Dory2.0, divided by its nominal 4B, 1,750 (about 88 times). The ratio to the 20-token guideline is <span class="kizi-math" role="math" aria-label="12717/20 \approx 636"><math><mrow><mn>12717</mn><mi>/</mi><mn>20</mn><mo>≈</mo><mn>636</mn></mrow></math></span> times.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="tokens-per-param-image"><figcaption class="kizi-figure-title">Training tokens per parameter are several hundred times the Chinchilla guideline</figcaption><img class="kizi-figure-image" src="/figure-assets/f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712.png" alt="Logarithmic-axis chart of pre-training tokens per parameter. LFM3-1.7B at about 12,717, K2 Horizon 3.7B at about 5,946, Dory2.0-4B at 1,750, and the Chinchilla guideline at about 20" width="1976" height="913" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 2: Pre-training tokens per parameter (logarithmic axis). For Dory2.0 this is a simple calculation not including the extra compute from looping. Figure from the original source reproduced as is.</figcaption></figure>
+<p>Of course, token count alone is not what works. As with LFM3's final 3.5 trillion tokens, a common design is to shift toward data quality and composition (scientific papers, repository-level code, mathematics, tool-calling trajectories) in the later stages. It is a two-stage approach: build the foundation with quantity, finish with quality.</p>
+<h2 id="post-training">Post-training became the main event</h2>
+<p>What worked next after training volume was post-training, especially the combination of reinforcement learning (RL) and on-policy distillation (OPD).</p>
+<p>OPD is a method in which a teacher model scores each token of &quot;trajectories generated by the student itself&quot; and trains the student to move closer to that distribution. Unlike ordinary distillation, which imitates the teacher's model answers, this is practice in recovering from states the student actually falls into. Multi-Teacher OPD (MOPD), in which teachers for multiple domains are built in parallel with RL and distilled back into a single student, became the standard recipe of 2026.</p>
+<p>The clearest evidence is Spark. The iFLYTEK-affiliated Spark-X2.6-4B uses the <strong>same architecture</strong> as the previous-generation X2.5-4B (36 layers, of which 27 use 512-token sliding-window attention and 9 use full attention, with a context of 1,048,576 tokens), and the improvement is described as coming from post-training alone. As a result, the lab average rose from 52.1 to 63.3, SWE-bench Verified from 41.6 to 62.8, BFCL-V4 (tool calling) from 65.1 to 71.8, and GPQA Diamond from 73.7 to 77.1.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="spark-posttraining-image"><figcaption class="kizi-figure-title">Spark improved through post-training alone, with the same architecture</figcaption><img class="kizi-figure-image" src="/figure-assets/f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0.png" alt="Change from Spark-X2.5-4B to X2.6-4B. Lab average from 52.1 to 63.3, SWE-bench Verified from 41.6 to 62.8, BFCL-V4 from 65.1 to 71.8, GPQA Diamond from 73.7 to 77.1" width="1993" height="1032" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 3: Change from Spark-X2.5-4B to X2.6-4B. The architecture is identical, and the figures are developer-published. Figure from the original source reproduced as is.</figcaption></figure>
+<p>The same pattern appears elsewhere. Nanbeige4.3-3B was finished with OPD from a 33B teacher, and the final stage of LFM3-VL-2B is also MOPD, distilling a vision teacher and a text-side RL model back into one. The gains of MiniCPM5-2B (2.52B total, a standard dense Transformer) also come from a stage combining RL and OPD, making it an example of a 2B-class model approaching the 4B class without an exotic architecture.</p>
+<p>Another change is the synthesis cost of the training data itself. Microsoft's Mage-VL-Cowork (4B, 66.0% on OSWorld-Verified) is a hybrid computer-use agent that switches between GUI operation and terminal operation, and 293,806 tasks were synthesized for its training. The generation pipeline Mage-CUA-Forge is reported to have reduced the generation cost per task from $0.906 to $0.158, a reduction of 82.6%. The fact that the raw material for post-training has become cheaper is itself raising the floor for small models.</p>
+<h2 id="loop-depth">Buying &quot;depth&quot; with loops</h2>
+<p>Layer looping has become established as a way to increase compute without increasing the parameter count.</p>
+<p>Nanbeige4.3-3B is a Looped Transformer that passes through 22 layers of weights twice, working effectively as 44 layers. Its total is 4.17B, but excluding embeddings it is about 3B, and the &quot;3B&quot; in its name uses that count. The context is 512K, and the license is Apache 2.0.</p>
+<p>Dory2.0-4B passes through a shared 24-layer block 1 to 4 times. Raising the loop count from 1 to 4 lifts AIME25 from 74.8 to 94.6, SWE-bench Verified from 47.1 to 65.5, and the 13-benchmark average from 43.3 to 58.6. What is interesting is that output tokens fall by an average of 44%. The place where thinking happens moves from &quot;long output&quot; to &quot;inside the layers.&quot; Finishing uses depth distillation — self-distillation in which the deep-loop version of itself teaches the shallow-loop version — and the 1-loop average was also raised from 38.5 to 43.3.</p>
+<p>The cost is inference compute. 4 loops roughly mean 4 times the layer compute. Memory (the weights) can be bought at 4B, but time cannot. The distinction that &quot;small&quot; is about memory, not speed, applies here too.</p>
+<h2 id="vision-eyes">In vision, the &quot;eyes&quot; are cheap</h2>
+<p>The same structure appears in multimodal models. The breakdown of LFM3-VL-2B (1.92B total) is a 1.73B language model, a 164M vision encoder, and a 25M projector. The &quot;eyes&quot; are only 8.5% of the whole. Qwen3.5-4B likewise has a vision encoder of about 334M (7.3%) out of a total of about 4.54B, with the language side accounting for about 4.21B.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-composition-image"><figcaption class="kizi-figure-title">The vision &quot;eyes&quot; are less than one-tenth of the whole</figcaption><img class="kizi-figure-image" src="/figure-assets/dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202.png" alt="Parameter composition of vision models. LFM3-VL-2B has language 1.73B, vision encoder 164M, projector 25M. Qwen3.5-4B has language about 4.21B, vision encoder about 334M" width="1991" height="728" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 4: Parameter composition of vision models. LFM3-VL-2B&#39;s projector is 1.3%. Figure from the original source reproduced as is.</figcaption></figure>
+<p>LFM3-VL-2B's vision encoder is developed in-house: 14 layers (8 gated depthwise 2D convolution layers plus 6 bidirectional attention layers), using 16×16 patches with 2D rotary embeddings, and combining 2×2 patches (equivalent to 32×32 pixels) into a single language token. It also supports video input (2fps, 4–768 frames), becoming the first LFM-family model to read video. The LFM3 family itself consists of 6 models — text / vision / audio / omni / decision — branching from the same 1.73B base.</p>
+<p>In Liquid AI's common table (62 vision benchmarks), LFM3-VL-2B averages 71.4, matching Gemma 4 12B's 71.7 and closing to within 2.0 points of Qwen3.5-4B's 73.4 and GPT-5.6 Luna's 73.4. By category, it wins on visual grounding (77.3) and GUI understanding (83.1), and loses on general (66.0) and mathematics and logical reasoning (68.8). Documents, OCR, and charts are nearly even at 83.9.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-categories-image"><figcaption class="kizi-figure-title">Wins and losses split by vision category</figcaption><img class="kizi-figure-image" src="/figure-assets/70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437.png" alt="Comparison of vision category averages. LFM3-VL-2B wins on visual grounding at 77.3 and GUI understanding at 83.1, and loses on general at 66.0 and mathematics and logical reasoning at 68.8" width="2093" height="1059" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 5: Vision category averages. Comparison from Liquid AI&#39;s common table; categories are simple averages of the benchmarks. Figure from the original source reproduced as is.</figcaption></figure>
+<p>The caveats are also clear. First, turning thinking off drops the average from 71.4 to 62.1, a fall of 9.3 points. In vision too, &quot;thinking for a long time&quot; is a source of performance. Second, agent tasks are weak. The Agentic category value of 42.5 in the table is from the single benchmark MM-ToolSandbox, far behind Gemini 3.5 Flash Lite's 62.4. Third, knowledge is constrained by the size of the language side. On MMMU (val), LFM3-VL-2B scores 55.7, while Qwen3.5-4B scores 74.6 in the common table (77.6 on its own card, under different evaluation conditions).</p>
+<p>LFM3-Omni-2B, which includes audio, has the same structure: on Daily-Omni, video-plus-audio understanding, it scores 70.09, surpassing Qwen2.5-Omni-7B's 61.32, while on MMMU (val) it scores 42.44, inferior on knowledge. Perception and operation can be bought small, but knowledge cannot.</p>
+<h2 id="remaining-walls">The remaining walls</h2>
+<p>The first wall is <strong>code repair in real repositories</strong>. On SWE-bench Verified, against Haiku 4.5's 73.3%, K2 Horizon 3.7B scores 65.6%, Dory2.0-4B (4 loops) 65.5%, and Spark-X2.6-4B 62.8%. Because the evaluation harnesses differ by company, this is not a strict side-by-side comparison, but the direction of the gap is consistent. Even having caught up in general reasoning, they are still behind on work that reads a repository over a long context and makes consistent changes across multiple files.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="swe-wall-image"><figcaption class="kizi-figure-title">Haiku 4.5 is still ahead on SWE-bench Verified</figcaption><img class="kizi-figure-image" src="/figure-assets/4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12.png" alt="Comparison on SWE-bench Verified. Haiku 4.5 at 73.3%, K2 Horizon 3.7B at 65.6%, Dory2.0-4B at 65.5%, Spark-X2.6-4B at 62.8%" width="1990" height="832" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 6: SWE-bench Verified. Developer-published figures for each model; the evaluation harnesses are not identical. For K2, the 65.6 from the main model card was adopted (the GGUF card says 68.6, which conflicts). Figure from the original source reproduced as is.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="swe-wall-bars"><figcaption class="kizi-figure-title">SWE-bench Verified (developer-published figures)</figcaption><div class="kizi-bars" role="img" aria-label="SWE-bench Verified (developer-published figures)"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Haiku 4.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:91.6%"></span></span><span class="kizi-bar-value">73.3 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:82.0%"></span></span><span class="kizi-bar-value">65.6 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Dory2.0-4B (4 loops)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:81.9%"></span></span><span class="kizi-bar-value">65.5 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Spark-X2.6-4B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:78.5%"></span></span><span class="kizi-bar-value">62.8 %</span></div></div><figcaption class="kizi-figure-caption">Because the evaluation harnesses differ by company, this is not a strict side-by-side comparison. The values are also kept in the text.</figcaption></figure>
+<p>The second wall is <strong>knowledge and agent execution</strong>. As the gaps on MMMU and MM-ToolSandbox show, the amount remembered and the ability to use tools and see a task through to the end tend to scale with parameter count and accumulated training and operations.</p>
+<p>The third wall is <strong>long-context memory</strong>. Spark-X2.6-4B's context is 1,048,576 tokens, but in its 9 full-attention layers the KV cache is proportional to context length. Roughly estimating with 4 KV heads, head dimension 256, and BF16 gives <span class="kizi-math" role="math" aria-label="4 \times 256 \times 2 \times 9 \times 2 = 36{,}864"><math><mrow><mn>4</mn><mo>×</mo><mn>256</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>36,864</mn></mrow></math></span> bytes per token, that is, 36KiB, which comes to about 36GiB at 1 million tokens. The sliding-window side caps out at 512 tokens and can be ignored, but &quot;light because it is 4B&quot; and &quot;a 1M context is light&quot; are different claims. The nominal context length and the length that can actually be loaded need to be read separately.</p>
+<p>Fourth are <strong>licenses and operating conditions</strong>. Nanbeige4.3-3B and MiniCPM5-2B are Apache 2.0, Dory2.0-4B is OpenMDW 1.1, and the LFM3 family is under the LFM Open License v1.0 — conditions differ by model. &quot;Open weight&quot; cannot be treated as one lump.</p>
+<h2 id="choosing">Choosing by use case</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Use case</th>
+<th>Candidates</th>
+<th>Reasons and cautions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local reasoning with long thinking</td>
+<td>Nanbeige4.3-3B, K2 Horizon 3.7B</td>
+<td>Above Haiku 4.5 on the general index. But output is long and latency is large</td>
+</tr>
+<tr>
+<td>Adjusting depth under memory constraints</td>
+<td>Dory2.0-4B</td>
+<td>Compute can be chosen by loop count. 4 loops also take about 4 times as long</td>
+</tr>
+<tr>
+<td>Understanding documents, screens, and video</td>
+<td>LFM3-VL-2B</td>
+<td>Strong on grounding and GUI. Drops sharply when thinking is turned off</td>
+</tr>
+<tr>
+<td>Understanding audio plus video</td>
+<td>LFM3-Omni-2B</td>
+<td>Above the 7B class on Daily-Omni. Weak on knowledge</td>
+</tr>
+<tr>
+<td>Computer operation</td>
+<td>Mage-VL-Cowork, Spark-X2.6-4B</td>
+<td>Switching between GUI and code, and strength in tool calling</td>
+</tr>
+<tr>
+<td>Coding in real repositories</td>
+<td>Commercial APIs such as Haiku 4.5</td>
+<td>Still a gap on SWE-bench Verified</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fact-check">What fact-checking corrected</h2>
+<p>The main corrections from the first draft to this article are as follows.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA index version</td>
+<td>Stated explicitly as v5.0.2. From v5.1 onward the absolute values change and cannot be compared directly</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>From 5 to 4.8 (the published v5.0.2 figure)</td>
+</tr>
+<tr>
+<td>K2's SWE-bench</td>
+<td>Adopted the main card's 65.6. Noted because it conflicts with the GGUF card's 68.6</td>
+</tr>
+<tr>
+<td>K2's training volume</td>
+<td>Given a range as &quot;about 22 trillion tokens in scale.&quot; The card breakdown is 22.9 trillion pre-training plus about 1.9 trillion mid-training</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B's total</td>
+<td>Stated explicitly as about 4.54B (language about 4.21B plus vision about 0.33B)</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B's MMMU</td>
+<td>Noted the condition difference: 74.6 in the common-table comparison, 77.6 on its own card</td>
+</tr>
+<tr>
+<td>LFM3-VL's Agentic</td>
+<td>Stated explicitly that 42.5 is the value from the single benchmark MM-ToolSandbox</td>
+</tr>
+<tr>
+<td>MiniCPM's gains</td>
+<td>Stated explicitly that they come from a combined RL + OPD stage, not OPD alone</td>
+</tr>
+<tr>
+<td>Spark3 leak</td>
+<td>Excluded from the evidence in the text as unconfirmed information based on a vLLM PR as of August 2026</td>
+</tr>
+<tr>
+<td>Old SWE figure</td>
+<td>Removed unverified bars and replaced it with only the 4 models that could be confirmed</td>
+</tr>
+<tr>
+<td>Figure language</td>
+<td>All figures localized into Japanese, with numeric labels and condition notes added</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Conclusion</h2>
+<p>The reason small models caught up to Haiku is not a magical architecture. Training volume was multiplied several hundredfold, teacher capabilities were distilled through post-training, and at inference they think for a long time or loop through layers. In other words, only the distributed weights are &quot;small&quot;; the training and inference compute are not small.</p>
+<p>Conversely, where the smallness of the weights matters — local execution, privacy, offline use, and mass distribution — this trade is very favorable. The battleground in 2027 should shift from winning or losing on an index to which is cheaper in &quot;total cost per task,&quot; including output tokens and the KV cache.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Anthropic, Introducing Claude Haiku 4.5 (October 15, 2025). The SWE-bench Verified 73.3% is a 128K thinking budget, averaged over 50 trials.</li>
+<li>Artificial Analysis Intelligence Index v5.0.2 compilation (as of December 2026): <a href="https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2">https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2</a></li>
+<li>Nanbeige4.3-3B model card: <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">https://huggingface.co/Nanbeige/Nanbeige4.3-3B</a></li>
+<li>K2 Horizon 3.7B model card: <a href="https://huggingface.co/IFM/K2-Horizon-3.7B">https://huggingface.co/IFM/K2-Horizon-3.7B</a></li>
+<li>Liquid AI, LFM3-VL-2B model card: <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">https://huggingface.co/LiquidAI/LFM3-VL-2B</a></li>
+<li>Liquid AI, LFM3 Technical Report (arXiv:2612.00514).</li>
+<li>NVIDIA Nemotron Labs, Dory2.0 4B (published December 22, 2026).</li>
+<li>OpenBMB, MiniCPM5-2B model card: <a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></li>
+<li>Microsoft Mage, Mage-VL-Cowork: <a href="https://microsoft.github.io/Mage/cowork/">https://microsoft.github.io/Mage/cowork/</a></li>
+<li>Spark-X2.6-4B technical report and model card (XHToken).</li>
+<li>Hoffmann et al., Training Compute-Optimal Large Language Models (2022). The original source of the Chinchilla rule.</li>
+<li>OrcaRouter, Spark3 Leak (August 2026). Used only to check the background of the unconfirmed leak: <a href="https://www.orcarouter.ai/blog/spark3-leak">https://www.orcarouter.ai/blog/spark3-leak</a></li>
+</ul>
+<p><em>The figures in this article are based on values published as of December 30, 2026. Model cards may be updated, and benchmark values in particular may change upon re-measurement.</em></p>
+</template>
+<template data-article-translation="pt">
+<h2 id="key-points">Pontos principais</h2>
+<ul>
+<li>Em um índice terceirizado de raciocínio geral, surgiram casos de modelos open-weight da classe de 4B superando o Claude Haiku 4.5. No entanto, o número de tokens de saída por tarefa é maior, de modo que não se trata de uma vitória “na mesma velocidade”.</li>
+<li>A primeira razão é o volume de treinamento. Os modelos pequenos não são treinados em pequena escala: os tokens de treinamento por parâmetro chegam a centenas de vezes a referência da lei de Chinchilla.</li>
+<li>A segunda razão é o post-training: há casos em que, mantendo a mesma arquitetura, apenas o aprendizado por reforço e a destilação on-policy elevam a pontuação média em mais de 10 pontos. O design de fazer as camadas entrarem em loop também compra “profundidade” sem aumentar a memória.</li>
+<li>Na vision, o “olho” pode ser comprado por menos de um décimo do total. O que é caro não é o componente que vê, mas o lado da linguagem, que pensa sobre o que foi visto.</li>
+<li>As barreiras que restam são a correção de código em repositórios reais, a quantidade de conhecimento, a execução como agente e o cache KV de contexto longo.</li>
+</ul>
+<p>Baseado nos valores publicados até 30 de dezembro de 2026. Como os benchmarks misturam valores publicados pelos desenvolvedores e avaliações de terceiros, indicamos a fonte e as condições em cada figura e tabela.</p>
+<h2 id="what-happened">O que aconteceu</h2>
+<p>O Claude Haiku 4.5, lançado em outubro de 2025, registrou 73.3% no SWE-bench Verified e estabeleceu o padrão de que “mesmo sendo pequeno, rápido e barato, é possível fazer programação prática”. Como a Anthropic não publica o número de parâmetros, a comparação com o Haiku não é por tamanho, mas como “representante dos pequenos modelos comerciais”.</p>
+<p>No fim de 2026, modelos open-weight da classe de 4B começaram a se alinhar a esse padrão. No Artificial Analysis Intelligence Index v5.0.2 (em dezembro de 2026), o Nanbeige4.3-3B (total de 4.17B) marca 15 (14.89) e o K2 Horizon 3.7B marca 8.0, superando o Haiku 4.5 com pensamento (7.4). Como referência, o MoE MiniCPM5-15B-A2.5B marca 10.9, o LFM3-1.7B marca 6.0 e o Gemma 4 E4B (com pensamento) marca 4.8.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="aa-index-image"><figcaption class="kizi-figure-title">No índice de raciocínio geral, a classe de 4B superou o Haiku 4.5</figcaption><img class="kizi-figure-image" src="/figure-assets/6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c.png" alt="Comparação do Artificial Analysis Intelligence Index v5.0.2. Nanbeige4.3-3B com 14.89, MiniCPM5-15B-A2.5B com 10.9, K2 Horizon 3.7B com 8.0, Haiku 4.5 com 7.4, LFM3-1.7B com 6.0, Gemma 4 E4B com 4.8" width="1991" height="1033" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 1: Artificial Analysis Intelligence Index v5.0.2. Quando a versão do índice muda, os valores absolutos mudam (não é diretamente comparável com a v5.1 em diante). O Nanbeige e o K2 têm saídas grandes por tarefa, de 121k/91k tokens. Figura do material original publicada como está.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="aa-index-bars"><figcaption class="kizi-figure-title">Artificial Analysis Intelligence Index v5.0.2</figcaption><div class="kizi-bars" role="img" aria-label="Artificial Analysis Intelligence Index v5.0.2"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Nanbeige4.3-3B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:93.1%"></span></span><span class="kizi-bar-value">14.89</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">MiniCPM5-15B-A2.5B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:68.1%"></span></span><span class="kizi-bar-value">10.9</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:50.0%"></span></span><span class="kizi-bar-value">8</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Haiku 4.5 (com pensamento)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:46.3%"></span></span><span class="kizi-bar-value">7.4</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">LFM3-1.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:37.5%"></span></span><span class="kizi-bar-value">6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Gemma 4 E4B (com pensamento)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:30.0%"></span></span><span class="kizi-bar-value">4.8</span></div></div><figcaption class="kizi-figure-caption">Índice terceirizado de raciocínio geral. Os valores também estão mantidos no texto. Atenção ao fato de que o Nanbeige e o K2 têm muitos tokens de saída por tarefa.</figcaption></figure>
+<p>Há aqui duas ressalvas importantes.</p>
+<p>A primeira é a <strong>quantidade de tokens de saída</strong>. O Nanbeige4.3-3B produz, em média, 121k tokens por tarefa. Se a geração fosse de 60 tokens por segundo, uma tarefa levaria cerca de 34 minutos. A vitória no índice é uma vitória de “pensar por muito tempo e vencer”, uma vitória que ignora a latência e o custo de geração.</p>
+<p>A segunda é que <strong>o índice geral e as tarefas práticas são coisas diferentes</strong>. Como veremos adiante, no SWE-bench Verified o Haiku 4.5 ainda está à frente. O que foi alcançado é o raciocínio geral, não todas as tarefas práticas.</p>
+<h2 id="not-small">Não são treinados em pequena escala</h2>
+<p>A lei de Chinchilla, de 2022, indicou “cerca de 20 tokens por parâmetro” como referência para minimizar a perda com um volume fixo de computação de treinamento. Esse é o ponto ótimo da eficiência de treinamento, não o ponto ótimo incluindo o custo de inferência. Em um modelo pequeno que, depois de distribuído, fará inferência centenas de milhões de vezes, é mais racional pagar a mais no treinamento para baratear a inferência. É o chamado supertreinamento ótimo para inferência (inference-optimal).</p>
+<p>Os modelos pequenos de 2026 levaram esse supertreinamento a um nível extremo.</p>
+<ul>
+<li><strong>LFM3-1.7B</strong> (Liquid AI, 27 de outubro de 2026): base de 1.73B pré-treinada com 22 trilhões de tokens. Os últimos 3.5 trilhões de tokens foram um mid-training com mais dados de alta qualidade e trajetórias de agente, e o contexto também foi expandido para 256K.</li>
+<li><strong>K2 Horizon 3.7B</strong> (IFM, ligada à MBZUAI): descrito como treinado com um corpus compartilhado da ordem de cerca de 22 trilhões de tokens. O detalhamento no model card é de 22.9 trilhões de tokens de pré-treinamento somados a cerca de 1.9 trilhão de tokens de mid-training, e a notação tem uma margem de variação.</li>
+<li><strong>Dory2.0-4B</strong> (NVIDIA Nemotron Labs, 22 de dezembro de 2026): pré-treinado com 7 trilhões de tokens, usando ainda 50 bilhões de tokens para a expansão de contexto de 8K para 256K.</li>
+</ul>
+<p>Convertendo para valores por parâmetro, o LFM3 tem cerca de 12,717 tokens (cerca de 636 vezes a referência de Chinchilla), o K2 cerca de 5,946 (cerca de 297 vezes) e o Dory2.0, dividindo pelo valor nominal de 4B, 1,750 (cerca de 88 vezes). A razão em relação à referência de 20 tokens é de <span class="kizi-math" role="math" aria-label="12717/20 \approx 636"><math><mrow><mn>12717</mn><mi>/</mi><mn>20</mn><mo>≈</mo><mn>636</mn></mrow></math></span> vezes.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="tokens-per-param-image"><figcaption class="kizi-figure-title">Os tokens de treinamento por parâmetro são centenas de vezes a referência de Chinchilla</figcaption><img class="kizi-figure-image" src="/figure-assets/f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712.png" alt="Gráfico em eixo logarítmico do número de tokens de pré-treinamento por parâmetro. LFM3-1.7B com cerca de 12,717, K2 Horizon 3.7B com cerca de 5,946, Dory2.0-4B com 1,750, e a referência de Chinchilla é de cerca de 20" width="1976" height="913" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 2: Número de tokens de pré-treinamento por parâmetro (eixo logarítmico). Para o Dory2.0, é um cálculo simples que não inclui a computação adicional do loop. Figura do material original publicada como está.</figcaption></figure>
+<p>É claro que não é só o número de tokens que importa. Como nos últimos 3.5 trilhões de tokens do LFM3, é comum o design de, quanto mais avançada a etapa, mais concentrar a qualidade e a composição dos dados (artigos científicos, código em nível de repositório, matemática, trajetórias de chamadas de ferramentas). É uma estrutura em duas etapas: construir a base com quantidade e dar o acabamento com qualidade.</p>
+<h2 id="post-training">O post-training virou o corpo principal</h2>
+<p>O que funcionou depois do volume de treinamento foi o post-training, em especial a combinação de aprendizado por reforço (RL) e destilação on-policy (OPD).</p>
+<p>A OPD é um método em que o modelo professor pontua cada token da “trajetória gerada pelo próprio aluno” e o faz aprender a se aproximar dessa distribuição. Diferentemente da destilação comum, em que se imita a resposta-modelo do professor, é um treino para se recuperar dos estados em que o aluno realmente cai. A Multi-Teacher OPD (MOPD), em que professores de vários domínios são criados em paralelo com RL e destilados de volta para um único aluno, tornou-se a receita padrão de 2026.</p>
+<p>A evidência mais fácil de entender é o Spark. O Spark-X2.6-4B, ligado à iFLYTEK, usa a <strong>mesma arquitetura</strong> da geração anterior X2.5-4B (36 camadas, das quais 27 são de atenção com janela deslizante de 512 tokens e 9 são de atenção total, com contexto de 1,048,576 tokens), e explica-se que a melhoria é apenas do post-training. Como resultado, a média do laboratório subiu de 52.1 para 63.3, o SWE-bench Verified de 41.6 para 62.8, o BFCL-V4 (chamadas de ferramentas) de 65.1 para 71.8 e o GPQA Diamond de 73.7 para 77.1.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="spark-posttraining-image"><figcaption class="kizi-figure-title">O Spark avançou só com post-training, na mesma arquitetura</figcaption><img class="kizi-figure-image" src="/figure-assets/f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0.png" alt="Mudança do Spark-X2.5-4B para o X2.6-4B. Média do laboratório de 52.1 para 63.3, SWE-bench Verified de 41.6 para 62.8, BFCL-V4 de 65.1 para 71.8, GPQA Diamond de 73.7 para 77.1" width="1993" height="1032" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 3: Mudança do Spark-X2.5-4B para o X2.6-4B. A arquitetura é a mesma e os valores são os publicados pelo desenvolvedor. Figura do material original publicada como está.</figcaption></figure>
+<p>O mesmo padrão aparece em outros casos. O Nanbeige4.3-3B foi finalizado com OPD a partir de um professor de 33B, e a etapa final do LFM3-VL-2B também é uma MOPD que destila de volta, para um só modelo, um professor de vision e um modelo de RL do lado do texto. O avanço do MiniCPM5-2B (total de 2.52B, um Transformer dense padrão) também se deve à etapa que combina RL e OPD, sendo um exemplo em que a classe de 2B se aproxima da classe de 4B sem uma arquitetura extravagante.</p>
+<p>Outra mudança é o custo de síntese dos próprios dados de treinamento. O Mage-VL-Cowork da Microsoft (4B, 66.0% no OSWorld-Verified) é um agente híbrido de operação de computador que alterna entre operação de GUI e operação de terminal, e sintetizou 293,806 tarefas para o seu treinamento. Relata-se que o pipeline de geração Mage-CUA-Forge reduziu o custo de geração por tarefa de 0.906 dólar para 0.158 dólar, uma redução de 82.6%. O fato de o material do post-training ter ficado barato é, em si, uma elevação da base dos modelos pequenos.</p>
+<h2 id="loop-depth">Comprar “profundidade” com loops</h2>
+<p>Como forma de aumentar a computação sem aumentar o número de parâmetros, o loop de camadas se consolidou.</p>
+<p>O Nanbeige4.3-3B é um Looped Transformer que passa duas vezes pelos pesos de 22 camadas, funcionando efetivamente como 44 camadas. O total é de 4.17B, mas, excluindo os embeddings, é de cerca de 3B, e o “3B” do nome segue essa contagem. O contexto é de 512K e a licença é Apache 2.0.</p>
+<p>O Dory2.0-4B passa de 1 a 4 vezes por um bloco compartilhado de 24 camadas. Ao elevar o número de loops de 1 para 4, o AIME25 sobe de 74.8 para 94.6, o SWE-bench Verified de 47.1 para 65.5 e a média de 13 benchmarks de 43.3 para 58.6. O interessante é que os tokens de saída diminuem em média 44%. O lugar de pensar se desloca da “saída longa” para o “interior das camadas”. No acabamento usa-se a depth distillation, isto é, uma autodestilação em que o eu de loop profundo ensina o eu de loop raso, e a média do lado de 1 loop também foi elevada de 38.5 para 43.3.</p>
+<p>O preço é a computação de inferência. Quatro loops significam, em geral, quatro vezes a computação de camadas. A memória (os pesos) pode ser comprada mantendo os 4B, mas o tempo não pode ser comprado. Também aqui vale a distinção de que “pequeno” é uma questão de memória, não de velocidade.</p>
+<h2 id="vision-eyes">Na vision, o “olho” é barato</h2>
+<p>O mesmo quadro aparece no multimodal. O detalhamento do LFM3-VL-2B (total de 1.92B) é: modelo de linguagem de 1.73B, vision encoder de 164M e projector de 25M. O “olho” é apenas 8.5% do total. No Qwen3.5-4B também, de um total de cerca de 4.54B, o vision encoder é de cerca de 334M (7.3%), e o lado da linguagem ocupa cerca de 4.21B.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-composition-image"><figcaption class="kizi-figure-title">O “olho” da vision é menos de um décimo do total</figcaption><img class="kizi-figure-image" src="/figure-assets/dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202.png" alt="Proporção da composição de parâmetros dos modelos de vision. O LFM3-VL-2B tem linguagem de 1.73B, vision encoder de 164M e projector de 25M. O Qwen3.5-4B tem linguagem de cerca de 4.21B e vision encoder de cerca de 334M" width="1991" height="728" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 4: Proporção da composição de parâmetros dos modelos de vision. O projector do LFM3-VL-2B é 1.3%. Figura do material original publicada como está.</figcaption></figure>
+<p>O vision encoder do LFM3-VL-2B é de fabricação própria, com 14 camadas (8 camadas de convolução 2D em profundidade com portão + 6 camadas de atenção bidirecional), usa embeddings rotacionais 2D em patches de 16×16 e reúne patches de 2×2 (equivalentes a 32×32 pixels) em um único token de linguagem. Também suporta entrada de vídeo (2fps, de 4 a 768 quadros) e tornou-se o primeiro modelo da família LFM a ler vídeo. A própria família LFM é uma composição de 6 modelos — texto/vision/audio/omni/decision — ramificados a partir da mesma base de 1.73B.</p>
+<p>Na mesma tabela da Liquid AI (62 benchmarks de vision), o LFM3-VL-2B tem média de 71.4, empatando com os 71.7 do Gemma 4 12B e chegando a uma diferença de 2.0 pontos dos 73.4 do Qwen3.5-4B e dos 73.4 do GPT-5.6 Luna. Por categoria, vence em grounding visual (77.3) e compreensão de GUI (83.1), e perde em geral (66.0) e em matemática/raciocínio lógico (68.8). Em documentos/OCR/gráficos, marca 83.9, praticamente empatado.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-categories-image"><figcaption class="kizi-figure-title">Por categoria de vision, vitórias e derrotas se dividem</figcaption><img class="kizi-figure-image" src="/figure-assets/70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437.png" alt="Comparação das médias por categoria de vision. O LFM3-VL-2B vence em grounding visual, com 77.3, e em compreensão de GUI, com 83.1, e perde em geral, com 66.0, e em matemática/raciocínio lógico, com 68.8" width="2093" height="1059" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 5: Médias por categoria de vision. Comparação pela mesma tabela da Liquid AI, e as categorias são médias simples de cada benchmark. Figura do material original publicada como está.</figcaption></figure>
+<p>As ressalvas também são claras. Primeiro, ao desligar o pensamento, a média cai de 71.4 para 62.1, uma queda de 9.3 pontos. Também na vision, “pensar por muito tempo” é a fonte do desempenho. Segundo, a parte de agente é fraca. Os 42.5 da categoria Agentic na tabela são o valor de um único benchmark, o MM-ToolSandbox, ficando muito atrás dos 62.4 do Gemini 3.5 Flash Lite. Terceiro, a quantidade de conhecimento é limitada pelo tamanho do lado da linguagem. No MMMU (val), o LFM3-VL-2B marca 55.7, e o Qwen3.5-4B marca 74.6 na mesma tabela (no seu próprio card, 77.6, com condições de avaliação diferentes).</p>
+<p>O LFM3-Omni-2B, que inclui também áudio, tem o mesmo quadro: no Daily-Omni, de compreensão de vídeo + áudio, marca 70.09, superando os 61.32 do Qwen2.5-Omni-7B, mas, no MMMU (val), marca 42.44, ficando atrás no aspecto do conhecimento. A percepção e a operação podem ser compradas em tamanho pequeno, mas o conhecimento não pode ser comprado.</p>
+<h2 id="remaining-walls">As barreiras que restam</h2>
+<p>A primeira barreira é a <strong>correção de código em repositórios reais</strong>. No SWE-bench Verified, contra os 73.3% do Haiku 4.5, o K2 Horizon 3.7B marca 65.6%, o Dory2.0-4B (4 loops) 65.5% e o Spark-X2.6-4B 62.8%. Como o harness de avaliação difere entre as empresas, não é uma comparação horizontal rigorosa, mas a direção da diferença é consistente. Mesmo alcançando no raciocínio geral, no trabalho de ler um repositório em contexto longo e inserir correções consistentes em vários arquivos, ainda estão atrás.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="swe-wall-image"><figcaption class="kizi-figure-title">No SWE-bench Verified, o Haiku 4.5 ainda está à frente</figcaption><img class="kizi-figure-image" src="/figure-assets/4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12.png" alt="Comparação do SWE-bench Verified. Haiku 4.5 com 73.3%, K2 Horizon 3.7B com 65.6%, Dory2.0-4B com 65.5%, Spark-X2.6-4B com 62.8%" width="1990" height="832" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 6: SWE-bench Verified. Valores publicados por cada desenvolvedor, e o harness de avaliação não é o mesmo. Para o K2, adotamos os 65.6 do model card principal (no card GGUF consta 68.6, o que diverge). Figura do material original publicada como está.</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="swe-wall-bars"><figcaption class="kizi-figure-title">SWE-bench Verified (valores publicados por cada desenvolvedor)</figcaption><div class="kizi-bars" role="img" aria-label="SWE-bench Verified (valores publicados por cada desenvolvedor)"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Haiku 4.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:91.6%"></span></span><span class="kizi-bar-value">73.3 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:82.0%"></span></span><span class="kizi-bar-value">65.6 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Dory2.0-4B (4 loops)</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:81.9%"></span></span><span class="kizi-bar-value">65.5 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Spark-X2.6-4B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:78.5%"></span></span><span class="kizi-bar-value">62.8 %</span></div></div><figcaption class="kizi-figure-caption">Como o harness de avaliação difere entre as empresas, não é uma comparação horizontal rigorosa. Os valores também estão mantidos no texto.</figcaption></figure>
+<p>A segunda barreira é o <strong>conhecimento e a execução como agente</strong>. Como mostram as diferenças no MMMU e no MM-ToolSandbox, a quantidade memorizada e a força de usar ferramentas e levar a tarefa até o fim tendem a ser proporcionais ao número de parâmetros e ao acúmulo de treinamento e operação.</p>
+<p>A terceira barreira é a <strong>memória de contexto longo</strong>. O contexto do Spark-X2.6-4B é de 1,048,576 tokens, mas, nas 9 camadas de atenção total, o cache KV é proporcional ao comprimento do contexto. Calculando aproximadamente com 4 cabeças KV, dimensão de cabeça de 256 e BF16, são <span class="kizi-math" role="math" aria-label="4 \times 256 \times 2 \times 9 \times 2 = 36{,}864"><math><mrow><mn>4</mn><mo>×</mo><mn>256</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>36,864</mn></mrow></math></span> bytes por token, ou seja, 36KiB, e, com 1 milhão de tokens, cerca de 36GiB. O lado da janela deslizante atinge o teto em 512 tokens e pode ser ignorado, mas “ser leve por ser 4B” e “o contexto de 1M ser leve” são assuntos diferentes. É preciso ler separadamente o valor nominal do comprimento de contexto e o comprimento que realmente pode ser carregado.</p>
+<p>A quarta são as <strong>licenças e as condições de operação</strong>. O Nanbeige4.3-3B e o MiniCPM5-2B são Apache 2.0, o Dory2.0-4B é OpenMDW 1.1 e a família LFM3 é LFM Open License v1.0: as condições diferem conforme o modelo. “Open-weight” não pode ser tratado como um bloco único.</p>
+<h2 id="choosing">Como escolher conforme o uso</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Uso</th>
+<th>Candidatos</th>
+<th>Razões e cuidados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raciocínio local fazendo pensar por muito tempo</td>
+<td>Nanbeige4.3-3B, K2 Horizon 3.7B</td>
+<td>Superam o Haiku 4.5 no índice geral. No entanto, a saída é longa e a latência é grande</td>
+</tr>
+<tr>
+<td>Ajustar a profundidade sob restrição de memória</td>
+<td>Dory2.0-4B</td>
+<td>É possível escolher o volume de computação pelo número de loops. Com 4 loops, o tempo também é cerca de 4 vezes maior</td>
+</tr>
+<tr>
+<td>Compreensão de documentos, telas e vídeo</td>
+<td>LFM3-VL-2B</td>
+<td>Forte em grounding e GUI. Cai muito ao desligar o pensamento</td>
+</tr>
+<tr>
+<td>Compreensão de áudio + vídeo</td>
+<td>LFM3-Omni-2B</td>
+<td>Supera a classe de 7B no Daily-Omni. Fraco no aspecto do conhecimento</td>
+</tr>
+<tr>
+<td>Operação de computador</td>
+<td>Mage-VL-Cowork, Spark-X2.6-4B</td>
+<td>Uso alternado de GUI e código, força nas chamadas de ferramentas</td>
+</tr>
+<tr>
+<td>Programação em repositórios reais</td>
+<td>APIs comerciais como o Haiku 4.5</td>
+<td>No SWE-bench Verified ainda há diferença</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fact-check">Pontos corrigidos na verificação de fatos</h2>
+<p>As principais correções do rascunho inicial para este texto são as seguintes.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Conteúdo da correção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versão do índice AA</td>
+<td>Indicada explicitamente como v5.0.2. A partir da v5.1, os valores absolutos mudam e não é possível comparar diretamente</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>De 5 para 4.8 (valor publicado da v5.0.2)</td>
+</tr>
+<tr>
+<td>SWE-bench do K2</td>
+<td>Adotados os 65.6 do card principal. Como diverge dos 68.6 do card GGUF, anotado</td>
+</tr>
+<tr>
+<td>Volume de treinamento do K2</td>
+<td>Deixado com margem como “da ordem de cerca de 22 trilhões de tokens”. O detalhamento do card é de 22.9 trilhões de pré-treinamento + cerca de 1.9 trilhão de mid-training</td>
+</tr>
+<tr>
+<td>Total do Qwen3.5-4B</td>
+<td>Indicado explicitamente como cerca de 4.54B (linguagem de cerca de 4.21B + vision de cerca de 0.33B)</td>
+</tr>
+<tr>
+<td>MMMU do Qwen3.5-4B</td>
+<td>Anotada a diferença de condições: 74.6 na comparação pela mesma tabela e 77.6 no seu próprio card</td>
+</tr>
+<tr>
+<td>Agentic do LFM3-VL</td>
+<td>Indicado explicitamente que os 42.5 são o valor de um único benchmark, o MM-ToolSandbox</td>
+</tr>
+<tr>
+<td>Avanço do MiniCPM</td>
+<td>Indicado explicitamente que é a etapa somada de RL + OPD, e não apenas a OPD</td>
+</tr>
+<tr>
+<td>Vazamento do Spark3</td>
+<td>Por ser informação não confirmada, baseada em um PR do vLLM de agosto de 2026, excluído da base do texto</td>
+</tr>
+<tr>
+<td>Antiga figura do SWE</td>
+<td>Barras não verificadas removidas e substituídas apenas pelos 4 modelos que puderam ser confirmados</td>
+</tr>
+<tr>
+<td>Idioma das figuras</td>
+<td>Todas as figuras foram passadas para japonês, com rótulos numéricos e anotações de condições adicionados</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Conclusão</h2>
+<p>A razão pela qual os modelos pequenos alcançaram o Haiku não é uma arquitetura mágica. Multiplica-se o volume de treinamento por centenas de vezes, destila-se a capacidade do professor no post-training e, na inferência, pensa-se por muito tempo ou fazem-se as camadas girarem. Ou seja, o que é “pequeno” são apenas os pesos distribuídos; a computação de treinamento e de inferência não é pequena.</p>
+<p>Dito de outro modo, nas situações em que a pequenez dos pesos funciona — execução local, privacidade, uso offline, distribuição em massa —, essa troca é extremamente vantajosa. O ponto de disputa de 2027 deve se deslocar, mais do que para a vitória ou derrota no índice, para qual lado é mais barato no “custo total por tarefa”, incluindo os tokens de saída e o cache KV.</p>
+<h2 id="sources">Fontes</h2>
+<ul>
+<li>Anthropic, Introducing Claude Haiku 4.5 (15 de outubro de 2025). Os 73.3% do SWE-bench Verified são com orçamento de pensamento de 128K, média de 50 tentativas.</li>
+<li>Compilação do Artificial Analysis Intelligence Index v5.0.2 (em dezembro de 2026): <a href="https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2">https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2</a></li>
+<li>Model card do Nanbeige4.3-3B: <a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">https://huggingface.co/Nanbeige/Nanbeige4.3-3B</a></li>
+<li>Model card do K2 Horizon 3.7B: <a href="https://huggingface.co/IFM/K2-Horizon-3.7B">https://huggingface.co/IFM/K2-Horizon-3.7B</a></li>
+<li>Liquid AI, model card do LFM3-VL-2B: <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">https://huggingface.co/LiquidAI/LFM3-VL-2B</a></li>
+<li>Liquid AI, LFM3 Technical Report (arXiv:2612.00514).</li>
+<li>NVIDIA Nemotron Labs, Dory2.0 4B (publicado em 22 de dezembro de 2026).</li>
+<li>OpenBMB, model card do MiniCPM5-2B: <a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></li>
+<li>Microsoft Mage, Mage-VL-Cowork: <a href="https://microsoft.github.io/Mage/cowork/">https://microsoft.github.io/Mage/cowork/</a></li>
+<li>Relatório técnico e model card do Spark-X2.6-4B (XHToken).</li>
+<li>Hoffmann et al., Training Compute-Optimal Large Language Models (2022). Fonte original da lei de Chinchilla.</li>
+<li>OrcaRouter, Spark3 Leak (agosto de 2026). Usado apenas para confirmar o contexto do vazamento não confirmado: <a href="https://www.orcarouter.ai/blog/spark3-leak">https://www.orcarouter.ai/blog/spark3-leak</a></li>
+</ul>
+<p><em>Os valores deste texto baseiam-se nos valores publicados até 30 de dezembro de 2026. Os model cards podem ser atualizados e, em especial, os valores de benchmark podem mudar com novas medições.</em></p>
+</template>
+<template data-article-translation="zh-CN">
+<h2 id="key-points">要点</h2>
+<ul>
+<li>在综合推理的第三方指数中，出现了4B级开放权重超过Claude Haiku 4.5的例子。不过，每项任务的输出token较多，并不是“以相同的速度获胜”。</li>
+<li>第一个原因是训练量。小型模型并非以小规模训练，每个参数对应的训练token达到了Chinchilla定律参考值的数百倍。</li>
+<li>第二个原因是post-training：有例子显示，在相同架构下，仅靠强化学习和同策略蒸馏，平均分数就能提高10分以上。让层循环的设计，也能在不增加内存的情况下购买“深度”。</li>
+<li>vision的“眼睛”可以用不到整体1成的参数买到。昂贵的不是观看的部件，而是思考所见内容的语言侧。</li>
+<li>仍然存在的壁垒是真实仓库的代码修复、知识量、智能体执行，以及长上下文的KV缓存。</li>
+</ul>
+<p>本文基于截至2026年12月30日的公开数值。由于基准测试混有开发方公开值和第三方评估，各图、表中都注明了出处和条件。</p>
+<h2 id="what-happened">发生了什么</h2>
+<p>2025年10月登场的Claude Haiku 4.5在SWE-bench Verified中记录了73.3%，确立了“小型、高速、廉价也能做实际编码工作”的基准。由于Anthropic没有公开参数数量，与Haiku的比较不是尺寸比较，而是作为“小型商用模型的代表”进行比较。</p>
+<p>2026年末，开放权重的4B级模型开始与这一基准并列。在Artificial Analysis Intelligence Index v5.0.2（2026年12月时）中，Nanbeige4.3-3B（总量4.17B）为15（14.89），K2 Horizon 3.7B为8.0，超过了带思考的Haiku 4.5（7.4）。作为参考，MoE的MiniCPM5-15B-A2.5B为10.9，LFM3-1.7B为6.0，Gemma 4 E4B（带思考）为4.8。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="aa-index-image"><figcaption class="kizi-figure-title">在综合推理指数上4B级超过了Haiku 4.5</figcaption><img class="kizi-figure-image" src="/figure-assets/6c5fe334ab9ef7140466c6c00b92fe46d915433325ed0e10bf7399366e9c169c.png" alt="Artificial Analysis Intelligence Index v5.0.2的比较。Nanbeige4.3-3B为14.89、MiniCPM5-15B-A2.5B为10.9、K2 Horizon 3.7B为8.0、Haiku 4.5为7.4、LFM3-1.7B为6.0、Gemma 4 E4B为4.8" width="1991" height="1033" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图1：Artificial Analysis Intelligence Index v5.0.2。指数版本变化时绝对值也会变化（不能与v5.1以后直接比较）。Nanbeige和K2每项任务的输出分别为121k／91k token，数量较多。直接刊载原始资料的图。</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="aa-index-bars"><figcaption class="kizi-figure-title">Artificial Analysis Intelligence Index v5.0.2</figcaption><div class="kizi-bars" role="img" aria-label="Artificial Analysis Intelligence Index v5.0.2"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Nanbeige4.3-3B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:93.1%"></span></span><span class="kizi-bar-value">14.89</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">MiniCPM5-15B-A2.5B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:68.1%"></span></span><span class="kizi-bar-value">10.9</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:50.0%"></span></span><span class="kizi-bar-value">8</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Haiku 4.5（带思考）</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:46.3%"></span></span><span class="kizi-bar-value">7.4</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">LFM3-1.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:37.5%"></span></span><span class="kizi-bar-value">6</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Gemma 4 E4B（带思考）</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:30.0%"></span></span><span class="kizi-bar-value">4.8</span></div></div><figcaption class="kizi-figure-caption">综合推理的第三方指数。数值也保留在正文中。注意Nanbeige和K2每项任务的输出token较多。</figcaption></figure>
+<p>这里有两个重要的保留条件。</p>
+<p>第一是<strong>输出token的数量</strong>。Nanbeige4.3-3B每项任务平均输出121k token。假设以每秒60 token生成，一项任务约需34分钟。指数上的胜利是“长时间思考而获胜”，是忽略延迟和生成成本的胜利。</p>
+<p>第二是<strong>综合指数与实际任务是两回事</strong>。如下文所述，在SWE-bench Verified中Haiku 4.5仍然领先。追上的是综合推理，而不是所有实际工作。</p>
+<h2 id="not-small">并非以小规模训练</h2>
+<p>2022年的Chinchilla定律作为在固定训练计算量下使损失最小化的参考，提出了“每个参数约20 token”。这是训练效率的最优点，而不是包含推理成本在内的最优点。对于发布后会被推理数亿次的小型模型来说，即使在训练上多付一些、让推理更便宜，也更合理。这就是所谓的推理最优（inference-optimal）过度训练。</p>
+<p>2026年的小型模型把这种过度训练推进到了极端水平。</p>
+<ul>
+<li><strong>LFM3-1.7B</strong>（Liquid AI，2026年10月27日）：以22兆token预训练1.73B的基础模型。最后的3.5兆token是增加高质量数据和智能体轨迹的mid-training，上下文也扩展到了256K。</li>
+<li><strong>K2 Horizon 3.7B</strong>（MBZUAI旗下的IFM）：据说明，是以约22兆token规模的共享语料库训练的。模型卡上的明细是预训练22.9兆token加上mid-training约1.9兆token，表述存在一定范围。</li>
+<li><strong>Dory2.0-4B</strong>（NVIDIA Nemotron Labs，2026年12月22日）：以7兆token预训练，为从8K到256K的上下文扩展又使用了500亿token。</li>
+</ul>
+<p>换算为每个参数，LFM3约为12,717 token（约为Chinchilla参考值的636倍），K2约为5,946（约297倍），Dory2.0以名义4B相除为1,750（约88倍）。与参考值20 token之比为 <span class="kizi-math" role="math" aria-label="12717/20 \approx 636"><math><mrow><mn>12717</mn><mi>/</mi><mn>20</mn><mo>≈</mo><mn>636</mn></mrow></math></span> 倍。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="tokens-per-param-image"><figcaption class="kizi-figure-title">每个参数的训练token是Chinchilla参考值的数百倍</figcaption><img class="kizi-figure-image" src="/figure-assets/f4479865e26eafa6f8a5aea86d5fb4217544f3afce19740ed352d4a211761712.png" alt="每个参数的预训练token数的对数轴图表。LFM3-1.7B约为12,717、K2 Horizon 3.7B约为5,946、Dory2.0-4B为1,750，Chinchilla参考值约为20" width="1976" height="913" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图2：每个参数的预训练token数（对数轴）。Dory2.0为不含循环带来的额外计算的简单计算。直接刊载原始资料的图。</figcaption></figure>
+<p>当然，起作用的不只是token数量。如LFM3最后的3.5兆token所示，越到后期越向数据质量和构成（科学论文、以仓库为单位的代码、数学、工具调用轨迹）倾斜，是共同的设计。用数量打基础，用质量收尾，这是双重结构。</p>
+<h2 id="post-training">post-training成为了主体</h2>
+<p>继训练量之后起作用的是post-training，尤其是强化学习（RL）与同策略蒸馏（OPD）的组合。</p>
+<p>OPD是一种让教师模型对“学生自身生成的轨迹”的每个token评分，并让学生学习向该分布靠近的方法。与模仿教师示范答案的普通蒸馏不同，它练习的是从学生实际陷入的状态中恢复。并行用RL制作多个领域的教师，再蒸馏回一个学生的Multi-Teacher OPD（MOPD），成为了2026年的标准配方。</p>
+<p>最易懂的证据是Spark。iFLYTEK旗下的Spark-X2.6-4B使用与上一代X2.5-4B<strong>相同的架构</strong>（36层，其中27层为512 token的滑动窗口注意力，9层为全局注意力，上下文1,048,576 token），据说明改进仅来自post-training。结果，实验室平均从52.1升至63.3，SWE-bench Verified从41.6升至62.8，BFCL-V4（工具调用）从65.1升至71.8，GPQA Diamond从73.7升至77.1。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="spark-posttraining-image"><figcaption class="kizi-figure-title">相同架构下仅靠post-training就提升的Spark</figcaption><img class="kizi-figure-image" src="/figure-assets/f0c5c38b8f1a56caa1659f65bc944b0650317dbcdd441cb2dde7638b410a9cd0.png" alt="从Spark-X2.5-4B到X2.6-4B的变化。实验室平均52.1至63.3、SWE-bench Verified 41.6至62.8、BFCL-V4 65.1至71.8、GPQA Diamond 73.7至77.1" width="1993" height="1032" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图3：从Spark-X2.5-4B到X2.6-4B的变化。架构相同，数值为开发方公开值。直接刊载原始资料的图。</figcaption></figure>
+<p>同样的模式也出现在其他模型中。Nanbeige4.3-3B由来自33B教师的OPD收尾，LFM3-VL-2B的最后阶段也是把vision教师和文本侧RL模型蒸馏回一个模型的MOPD。MiniCPM5-2B（总量2.52B，标准的dense Transformer）的提升也来自结合RL与OPD的阶段，成为没有奇特架构、2B级逼近4B级的例子。</p>
+<p>另一个变化是训练数据本身的合成成本。Microsoft的Mage-VL-Cowork（4B，在OSWorld-Verified中为66.0%）是切换GUI操作与终端操作的混合计算机操作智能体，为其训练合成了293,806项任务。据报告，生成流水线Mage-CUA-Forge把每项任务的生成成本从0.906美元降至0.158美元，削减了82.6%。post-training材料变便宜这件事本身，就在抬高小型模型的下限。</p>
+<h2 id="loop-depth">用循环购买“深度”</h2>
+<p>作为不增加参数数量而增加计算的方法，层循环已经确立。</p>
+<p>Nanbeige4.3-3B是让22层的权重通过2次的Looped Transformer，作为有效的44层工作。总量为4.17B，但除去嵌入约为3B，名称中的“3B”是那种计数方式。上下文为512K，许可证为Apache 2.0。</p>
+<p>Dory2.0-4B让共享的24层块通过1〜4次。把循环次数从1提高到4，AIME25从74.8升至94.6，SWE-bench Verified从47.1升至65.5，13个基准的平均从43.3升至58.6。有趣的是，输出token平均减少44%。思考的场所从“长输出”转移到“层内部”。收尾使用depth distillation，即深循环的自己教浅循环的自己的自蒸馏，1次循环侧的平均也从38.5被拉高到43.3。</p>
+<p>代价是推理计算。4次循环大致意味着4倍的层计算。内存（权重）仍可按4B购买，但时间买不到。“小”说的是内存，而不是速度，这一区别在这里也起作用。</p>
+<h2 id="vision-eyes">vision的“眼睛”很便宜</h2>
+<p>多模态中也能看到同样的结构。LFM3-VL-2B（总量1.92B）的明细是语言模型1.73B、vision encoder 164M、projector 25M。“眼睛”只占整体的8.5%。Qwen3.5-4B也在总量约4.54B中，vision encoder约为334M（7.3%），语言侧占约4.21B。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-composition-image"><figcaption class="kizi-figure-title">vision的“眼睛”不到整体的1成</figcaption><img class="kizi-figure-image" src="/figure-assets/dbd61de5a29bb6fd86c75f32ba56cad9b0ad25cad79eeca5f94c26f80096d202.png" alt="vision模型的参数构成比。LFM3-VL-2B为语言1.73B、vision encoder 164M、projector 25M。Qwen3.5-4B为语言约4.21B、vision encoder约334M" width="1991" height="728" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图4：vision模型的参数构成比。LFM3-VL-2B的projector为1.3%。直接刊载原始资料的图。</figcaption></figure>
+<p>LFM3-VL-2B的vision encoder为自研，14层（带门控的深度方向2D卷积8层＋双向注意力6层），在16×16 patch上使用2D旋转嵌入，把2×2 patch（相当于32×32像素）汇总为1个语言token。它还支持视频输入（2fps、4〜768帧），成为LFM系列中第一个能读视频的模型。LFM3家族本身是从同一个1.73B基础分叉出的文本／vision／audio／omni／decision共6个模型的构成。</p>
+<p>在Liquid AI的同一张表（62个vision基准）中，LFM3-VL-2B平均71.4，与Gemma 4 12B的71.7并列，逼近Qwen3.5-4B的73.4和GPT-5.6 Luna的73.4，差距为2.0分。按类别看，它在视觉grounding（77.3）和GUI理解（83.1）上获胜，在一般（66.0）和数学、逻辑推理（68.8）上落败。文档、OCR、图表为83.9，几乎势均力敌。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="vision-categories-image"><figcaption class="kizi-figure-title">按vision类别看胜负分明</figcaption><img class="kizi-figure-image" src="/figure-assets/70556b0a5a979bb7933573c34b0364cee1456aa1c4d18bfab527b1011e801437.png" alt="vision类别平均的比较。LFM3-VL-2B在视觉grounding 77.3和GUI理解83.1上获胜，在一般66.0和数学、逻辑推理68.8上落败" width="2093" height="1059" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图5：vision类别平均。依据Liquid AI同一张表的比较，类别为各基准的简单平均。直接刊载原始资料的图。</figcaption></figure>
+<p>保留条件也很明确。第一，关闭思考后平均从71.4降至62.1，下降9.3分。vision中“长时间思考”也是性能的源泉。第二，智能体系较弱。表中的Agentic类别42.5是单个基准MM-ToolSandbox的值，被Gemini 3.5 Flash Lite的62.4大幅拉开。第三，知识量受语言侧尺寸束缚。MMMU（val）中LFM3-VL-2B为55.7，Qwen3.5-4B在同一张表中为74.6（自家模型卡中为77.6，评估条件不同）。</p>
+<p>包含语音的LFM3-Omni-2B结构也相同：在视频＋语音理解的Daily-Omni中为70.09，超过Qwen2.5-Omni-7B的61.32；另一方面MMMU（val）为42.44，知识方面较差。感知和操作可以小规模买到，但知识买不到。</p>
+<h2 id="remaining-walls">仍然存在的壁垒</h2>
+<p>第一道壁垒是<strong>真实仓库的代码修复</strong>。在SWE-bench Verified中，相对于Haiku 4.5的73.3%，K2 Horizon 3.7B为65.6%，Dory2.0-4B（4次循环）为65.5%，Spark-X2.6-4B为62.8%。由于各公司的评估harness不同，这不是严格的横向比较，但差距的方向一致。即使在综合推理上追上，在长上下文中读取仓库、向多个文件做一致修改的工作上，仍然被领先。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="swe-wall-image"><figcaption class="kizi-figure-title">在SWE-bench Verified中Haiku 4.5仍然领先</figcaption><img class="kizi-figure-image" src="/figure-assets/4e056d0351e6851eb40dda51b587c265b3366b34caf8e2c85f9eeda4e0157e12.png" alt="SWE-bench Verified的比较。Haiku 4.5为73.3%、K2 Horizon 3.7B为65.6%、Dory2.0-4B为65.5%、Spark-X2.6-4B为62.8%" width="1990" height="832" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图6：SWE-bench Verified。各开发方的公开值，评估harness并不相同。K2采用了主体模型卡的65.6（GGUF卡中为68.6，存在出入）。直接刊载原始资料的图。</figcaption></figure>
+<figure class="kizi-figure kizi-figure-bars" data-kizi-figure="bars" data-figure-id="swe-wall-bars"><figcaption class="kizi-figure-title">SWE-bench Verified（各开发方公开值）</figcaption><div class="kizi-bars" role="img" aria-label="SWE-bench Verified（各开发方公开值）"><div class="kizi-bar-row kizi-bar-row-highlight"><span class="kizi-bar-label">Haiku 4.5</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:91.6%"></span></span><span class="kizi-bar-value">73.3 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">K2 Horizon 3.7B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:82.0%"></span></span><span class="kizi-bar-value">65.6 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Dory2.0-4B（4次循环）</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:81.9%"></span></span><span class="kizi-bar-value">65.5 %</span></div><div class="kizi-bar-row"><span class="kizi-bar-label">Spark-X2.6-4B</span><span class="kizi-bar-track"><span class="kizi-bar-fill" style="width:78.5%"></span></span><span class="kizi-bar-value">62.8 %</span></div></div><figcaption class="kizi-figure-caption">由于各公司的评估harness不同，这不是严格的横向比较。数值也保留在正文中。</figcaption></figure>
+<p>第二道壁垒是<strong>知识与智能体执行</strong>。如MMMU和MM-ToolSandbox的差距所示，记住的量，以及使用工具把事情做到底的能力，容易与参数数量和训练、运营的积累成比例。</p>
+<p>第三道壁垒是<strong>长上下文的内存</strong>。Spark-X2.6-4B的上下文为1,048,576 token，但全局注意力的9层，其KV缓存与上下文长度成比例。以4个KV头、头维度256、BF16粗略计算，每个token为 <span class="kizi-math" role="math" aria-label="4 \times 256 \times 2 \times 9 \times 2 = 36{,}864"><math><mrow><mn>4</mn><mo>×</mo><mn>256</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>9</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>36,864</mn></mrow></math></span> 字节，即36KiB，100万token时约为36GiB。滑动窗口侧在512 token处封顶，因此可以忽略，但“因为是4B所以轻”与“1M上下文很轻”是两回事。上下文长度的标称值与实际能装下的长度，需要分开读。</p>
+<p>第四是<strong>许可证与运营条件</strong>。Nanbeige4.3-3B和MiniCPM5-2B为Apache 2.0，Dory2.0-4B为OpenMDW 1.1，LFM3系列为LFM Open License v1.0，条件因模型而异。“开放权重”不能一概而论。</p>
+<h2 id="choosing">按用途选择</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>用途</th>
+<th>候选</th>
+<th>理由与注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在本地让其长时间思考的推理</td>
+<td>Nanbeige4.3-3B、K2 Horizon 3.7B</td>
+<td>综合指数超过Haiku 4.5。不过输出长，延迟大</td>
+</tr>
+<tr>
+<td>在内存约束下调整深度</td>
+<td>Dory2.0-4B</td>
+<td>可用循环次数选择计算量。4次循环时间也约为4倍</td>
+</tr>
+<tr>
+<td>文档、画面、视频的理解</td>
+<td>LFM3-VL-2B</td>
+<td>grounding和GUI强。关闭思考后大幅下降</td>
+</tr>
+<tr>
+<td>语音＋视频的理解</td>
+<td>LFM3-Omni-2B</td>
+<td>Daily-Omni超过7B级。知识方面弱</td>
+</tr>
+<tr>
+<td>计算机操作</td>
+<td>Mage-VL-Cowork、Spark-X2.6-4B</td>
+<td>GUI与代码的区分使用、工具调用的强度</td>
+</tr>
+<tr>
+<td>真实仓库的编码</td>
+<td>Haiku 4.5等商用API</td>
+<td>SWE-bench Verified中仍有差距</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fact-check">事实核查中修正的点</h2>
+<p>从初稿到本稿的主要修正如下。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>项目</th>
+<th>修正内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA指数的版本</td>
+<td>明确标注为v5.0.2。v5.1以后绝对值变化，不能直接比较</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B</td>
+<td>从5改为4.8（v5.0.2的公开值）</td>
+</tr>
+<tr>
+<td>K2的SWE-bench</td>
+<td>采用主体卡的65.6。因与GGUF卡的68.6有出入而加注</td>
+</tr>
+<tr>
+<td>K2的训练量</td>
+<td>写成“约22兆token规模”，留有范围。卡上的明细为预训练22.9兆＋mid-training约1.9兆</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B的总量</td>
+<td>明确标注为约4.54B（语言约4.21B＋vision约0.33B）</td>
+</tr>
+<tr>
+<td>Qwen3.5-4B的MMMU</td>
+<td>注明条件差：同一张表比较中为74.6，自家卡中为77.6</td>
+</tr>
+<tr>
+<td>LFM3-VL的Agentic</td>
+<td>明确标注42.5是单个基准MM-ToolSandbox的值</td>
+</tr>
+<tr>
+<td>MiniCPM的提升</td>
+<td>明确标注不是OPD单独，而是RL＋OPD合计的阶段</td>
+</tr>
+<tr>
+<td>Spark3泄漏</td>
+<td>因是基于2026年8月时vLLM PR的未确认信息，从正文依据中排除</td>
+</tr>
+<tr>
+<td>旧SWE图</td>
+<td>删除未验证的条，替换为仅已确认的4个模型</td>
+</tr>
+<tr>
+<td>图的语言</td>
+<td>把所有图日语化，并追加数值标签和条件注释</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">结论</h2>
+<p>小型模型追上Haiku的原因，不是魔法般的架构。把训练量增至数百倍，用post-training蒸馏教师的能力，在推理时长时间思考，或者让层循环。也就是说，“小”的只是分发的权重，训练和推理的计算并不小。</p>
+<p>反过来说，在权重的“小”起作用的场景，即本地执行、隐私、离线、大量分发中，这笔交易非常有利。2027年的争点，应该会从指数的胜负，转向包含输出token和KV缓存在内的“每项任务的总成本”哪边更便宜。</p>
+<h2 id="sources">来源</h2>
+<ul>
+<li>Anthropic, Introducing Claude Haiku 4.5（2025年10月15日）。SWE-bench Verified 73.3%为128K思考预算、50次尝试平均。</li>
+<li>Artificial Analysis Intelligence Index v5.0.2 汇总（2026年12月时）：<a href="https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2">https://atlas.village.dev/benchmarks/aa-intelligence-index-v5-0-2</a></li>
+<li>Nanbeige4.3-3B 模型卡：<a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B">https://huggingface.co/Nanbeige/Nanbeige4.3-3B</a></li>
+<li>K2 Horizon 3.7B 模型卡：<a href="https://huggingface.co/IFM/K2-Horizon-3.7B">https://huggingface.co/IFM/K2-Horizon-3.7B</a></li>
+<li>Liquid AI, LFM3-VL-2B 模型卡：<a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">https://huggingface.co/LiquidAI/LFM3-VL-2B</a></li>
+<li>Liquid AI, LFM3 Technical Report（arXiv:2612.00514）。</li>
+<li>NVIDIA Nemotron Labs, Dory2.0 4B（2026年12月22日公开）。</li>
+<li>OpenBMB, MiniCPM5-2B 模型卡：<a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></li>
+<li>Microsoft Mage, Mage-VL-Cowork：<a href="https://microsoft.github.io/Mage/cowork/">https://microsoft.github.io/Mage/cowork/</a></li>
+<li>Spark-X2.6-4B 技术报告及模型卡（XHToken）。</li>
+<li>Hoffmann et al., Training Compute-Optimal Large Language Models（2022年）。Chinchilla定律的原典。</li>
+<li>OrcaRouter, Spark3 Leak（2026年8月）。仅用于确认未确认泄漏的经过：<a href="https://www.orcarouter.ai/blog/spark3-leak">https://www.orcarouter.ai/blog/spark3-leak</a></li>
+</ul>
+<p><em>本稿数值基于截至2026年12月30日的公开值。模型卡可能会更新，尤其是基准值可能因重新测量而变化。</em></p>
+</template>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-top"><p class="footer-statement" data-i18n-html="footerStatement"><span>飽くなき</span><em>知の探究</em></p><nav class="footer-links" aria-label="フッターナビゲーション"><a href="/" data-i18n="topPage">トップページ</a><a href="/feed.xml">RSS</a><a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener">Yuki Orita / Studio Rizi ↗</a></nav></div>
+    <div class="footer-bottom"><span>© 2026 kizi</span><span>Independent news / Hiroshima, Japan</span></div>
+  </footer>
+  <script src="/assets/app.js?v=10" defer></script>
+  <script src="/assets/reader.js?v=19" defer></script>
+</body>
+</html>
