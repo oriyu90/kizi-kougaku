@@ -56,6 +56,89 @@
   },
   "articles": [
     {
+      "id": "2026.12.31.2",
+      "date": "2026-12-31",
+      "order": 2,
+      "category": "engineering",
+      "secondaryCategories": [],
+      "title": "声が「返事」から「会話」になった日",
+      "description": "ChatGPTの相槌から銀行・焼肉店の電話受付、医療記録、翻訳、相棒まで、音声AIの実サービスと体験談を紐付け、公表数字の分母と定義をファクトチェックしながら、変わったのが声より「間」である理由を読み解く。",
+      "translations": {
+        "ar": {
+          "title": "اليوم الذي تحوّل فيه الصوت من «رد» إلى «محادثة»",
+          "subtitle": "التحقق من خدمات الذكاء الاصطناعي الصوتي الفعلية وتجاربه",
+          "description": "من إشارات ChatGPT الصوتية إلى استقبال المكالمات في البنوك ومطاعم الياكينيكو، والسجلات الطبية، والترجمة، والرفيق، نربط خدمات الذكاء الاصطناعي الصوتي الفعلية بقصص التجارب، ونتحقق من مقامات الأرقام المعلنة وتعريفاتها، ونقرأ سبب كون ما تغيّر هو «التوقيت بين الأدوار» أكثر من الصوت نفسه."
+        },
+        "de": {
+          "title": "Der Tag, an dem die Stimme von einer „Antwort“ zu einem „Gespräch“ wurde",
+          "subtitle": "Faktencheck zu realen Diensten und Erfahrungen mit Sprach-KI",
+          "description": "Von ChatGPTs Hörersignalen über Telefonannahme bei Banken und Yakiniku-Restaurants, medizinische Dokumentation und Übersetzung bis hin zum Begleiter: Reale Dienste und Erfahrungsberichte zu Sprach-KI werden miteinander verbunden, während Nenner und Definitionen veröffentlichter Zahlen einem Faktencheck unterzogen werden, um zu entschlüsseln, warum sich weniger die Stimme als die „Pause“ verändert hat."
+        },
+        "en": {
+          "title": "The Day Voice Went from “Replying” to “Conversing”",
+          "subtitle": "Fact-checking real voice AI services and experiences",
+          "description": "From ChatGPT's backchannels to phone reception at banks and yakiniku restaurants, medical records, translation, and companions, this article links real voice AI services and experience reports, fact-checks the denominators and definitions of published figures, and unpacks why what changed was “timing,” more than voice."
+        },
+        "pt": {
+          "title": "O dia em que a voz deixou de ser “resposta” e virou “conversa”",
+          "subtitle": "Verificação de fatos dos serviços reais e das experiências com IA de voz",
+          "description": "Das interjeições de escuta do ChatGPT ao atendimento telefônico de bancos e restaurantes de yakiniku, registros médicos, tradução e companheiros, conectamos serviços reais de IA de voz e relatos de experiência e, ao verificar os denominadores e as definições dos números divulgados, interpretamos por que o que mudou foi menos a voz e mais as “pausas”."
+        },
+        "zh-CN": {
+          "title": "声音从“回答”变成“对话”的那一天",
+          "subtitle": "对语音AI的实际服务与体验进行事实核查",
+          "description": "从ChatGPT的附和，到银行、焼肉きんぐ的电话接待、医疗记录、翻译、伙伴，串联语音AI的实际服务与体验谈，在核查公开数字的分母与定义的同时，解读改变的为何与其说是声音，不如说是“间隙”。"
+        }
+      },
+      "readingMinutes": 12,
+      "author": "kizi編集部",
+      "url": "/articles/2026.12.31.2",
+      "figures": [
+        {
+          "name": "use-map.png",
+          "hash": "758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad",
+          "ext": "png",
+          "size": 147941,
+          "contentType": "image/png"
+        },
+        {
+          "name": "timeline.png",
+          "hash": "71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc",
+          "ext": "png",
+          "size": 104548,
+          "contentType": "image/png"
+        },
+        {
+          "name": "generations.png",
+          "hash": "a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b",
+          "ext": "png",
+          "size": 143139,
+          "contentType": "image/png"
+        },
+        {
+          "name": "gap.png",
+          "hash": "91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099",
+          "ext": "png",
+          "size": 103275,
+          "contentType": "image/png"
+        },
+        {
+          "name": "delegation.png",
+          "hash": "a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365",
+          "ext": "png",
+          "size": 128690,
+          "contentType": "image/png"
+        },
+        {
+          "name": "numbers.png",
+          "hash": "e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f",
+          "ext": "png",
+          "size": 171084,
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
       "id": "2026.12.31.1",
       "date": "2026-12-31",
       "order": 1,

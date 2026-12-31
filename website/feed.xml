@@ -5,8 +5,16 @@
     <link>https://kizi-kougaku.pages.dev/</link>
     <description>工学に関わるニュースを、理学や経済とのつながりまで読み解く。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0900</lastBuildDate>
     <atom:link href="https://kizi-kougaku.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>声が「返事」から「会話」になった日</title>
+      <link>https://kizi.pages.dev/articles/2026.12.31.2</link>
+      <guid isPermaLink="true">https://kizi.pages.dev/articles/2026.12.31.2</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0900</pubDate>
+      <category>工学</category>
+      <description>ChatGPTの相槌から銀行・焼肉店の電話受付、医療記録、翻訳、相棒まで、音声AIの実サービスと体験談を紐付け、公表数字の分母と定義をファクトチェックしながら、変わったのが声より「間」である理由を読み解く。</description>
+    </item>
     <item>
       <title>なぜ4BはHaikuに追いついたのか</title>
       <link>https://kizi.pages.dev/articles/2026.12.31.1</link>

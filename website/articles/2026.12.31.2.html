@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>声が「返事」から「会話」になった日 | kizi</title>
+  <meta name="description" content="ChatGPTの相槌から銀行・焼肉店の電話受付、医療記録、翻訳、相棒まで、音声AIの実サービスと体験談を紐付け、公表数字の分母と定義をファクトチェックしながら、変わったのが声より「間」である理由を読み解く。">
+  <meta name="author" content="kizi編集部">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11120f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kizi.pages.dev/articles/2026.12.31.2">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/kizi-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kizi">
+  <link rel="alternate" type="application/rss+xml" title="kizi RSS" href="/feed.xml">
+  <link rel="preload" href="/assets/images/engineering-2026-03.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/assets/styles.css?v=19">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="kizi">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:title" content="声が「返事」から「会話」になった日">
+  <meta property="og:description" content="ChatGPTの相槌から銀行・焼肉店の電話受付、医療記録、翻訳、相棒まで、音声AIの実サービスと体験談を紐付け、公表数字の分母と定義をファクトチェックしながら、変わったのが声より「間」である理由を読み解く。">
+  <meta property="og:url" content="https://kizi.pages.dev/articles/2026.12.31.2">
+  <meta property="og:image" content="https://kizi.pages.dev/assets/images/og/2026.12.31.2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="音声AI活用例マップ。会話の自由度と失敗したときのコストで、診察記録、電話受付、翻訳、日常アシスタント、語学などを置いた模式図">
+  <meta property="article:published_time" content="2026-12-31T12:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-31T12:00:00+09:00">
+  <meta property="article:author" content="kizi編集部">
+  <meta property="article:section" content="工学">
+  <meta property="article:tag" content="音声AI">
+  <meta property="article:tag" content="フルデュプレックス">
+  <meta property="article:tag" content="ChatGPT Voice">
+  <meta property="article:tag" content="Gemini Live">
+  <meta property="article:tag" content="電話AI">
+  <meta property="article:tag" content="ファクトチェック">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="声が「返事」から「会話」になった日">
+  <meta name="twitter:description" content="ChatGPTの相槌から銀行・焼肉店の電話受付、医療記録、翻訳、相棒まで、音声AIの実サービスと体験談を紐付け、公表数字の分母と定義をファクトチェックしながら、変わったのが声より「間」である理由を読み解く。">
+  <meta name="twitter:image" content="https://kizi.pages.dev/assets/images/og/2026.12.31.2.jpg">
+  <meta name="twitter:image:alt" content="音声AI活用例マップ。会話の自由度と失敗したときのコストで、診察記録、電話受付、翻訳、日常アシスタント、語学などを置いた模式図">
+  <script>
+    (() => {
+      const mode = localStorage.getItem('kizi-theme-mode') || 'system';
+      document.documentElement.dataset.theme = mode === 'system'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : mode;
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "headline": "声が「返事」から「会話」になった日",
+        "alternativeHeadline": "音声AIの実サービスと体験をファクトチェックする",
+        "description": "ChatGPTの相槌から銀行・焼肉店の電話受付、医療記録、翻訳、相棒まで、音声AIの実サービスと体験談を紐付け、公表数字の分母と定義をファクトチェックしながら、変わったのが声より「間」である理由を読み解く。",
+        "image": [
+          "https://kizi.pages.dev/assets/images/og/2026.12.31.2.jpg"
+        ],
+        "datePublished": "2026-12-31T12:00:00+09:00",
+        "dateModified": "2026-12-31T12:00:00+09:00",
+        "inLanguage": "ja",
+        "articleSection": [
+          "工学"
+        ],
+        "keywords": [
+          "音声AI",
+          "フルデュプレックス",
+          "ChatGPT Voice",
+          "Gemini Live",
+          "電話AI",
+          "ファクトチェック"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "kizi編集部",
+          "url": "https://kizi.pages.dev/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Yuki Orita",
+          "url": "https://studio-rizi.pages.dev/"
+        },
+        "mainEntityOfPage": "https://kizi.pages.dev/articles/2026.12.31.2"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム",
+            "item": "https://kizi.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "工学",
+            "item": "https://kizi.pages.dev/#engineering"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "声が「返事」から「会話」になった日",
+            "item": "https://kizi.pages.dev/articles/2026.12.31.2"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-body" data-i18n="skipContent">本文へ移動</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="kizi ホーム"><span>kizi<span class="brand-dot">.</span></span><span class="brand-tagline">Read beyond<br>the headline</span></a>
+    <div class="header-actions">
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" data-menu-toggle><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label" data-menu-label>メニュー</span></button>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="メインナビゲーション" data-i18n-aria="mainNavigation" data-main-nav>
+    <a href="/#latest" data-i18n="latestNav">最新記事</a><a href="/#categories" data-i18n="categoriesNav">ジャンル</a>
+    <a href="/?edition=engineering#latest" data-i18n="engineeringKizi">工学kiziに飛ぶ</a>
+    <a href="/?edition=other#latest" data-i18n="otherKizi">非工学kiziに飛ぶ</a>
+    <a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener" data-i18n="creatorNav">つくった人 ↗</a>
+    <a href="/favorites" data-i18n="favorites">お気に入り</a>
+    <a href="/read-later" data-i18n="readLater">あとで読む</a>
+    <button class="nav-settings" type="button" data-settings-open data-i18n="settings">閲覧設定</button>
+  </nav>
+  <div class="nav-backdrop" aria-hidden="true" data-menu-backdrop></div>
+  <div class="article-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <main>
+    <header class="article-hero">
+      <nav class="breadcrumbs" aria-label="パンくずリスト"><a href="/">ホーム</a><span>/</span><a href="/#engineering">工学</a><span>/</span><span aria-current="page">Issue 005</span></nav>
+      <p class="eyebrow">Issue 005 / Deep read</p>
+      <div><a class="tag" href="/#engineering">工学</a></div>
+      <h1 class="article-title">声が「返事」から「会話」になった日</h1>
+      <p class="article-subtitle">音声AIの実サービスと体験をファクトチェックする</p>
+      <div class="article-meta"><time datetime="2026-12-31">2026.12.31</time><span>約12分</span><span>文 / kizi編集部</span><span>最終更新 2026.12.31</span></div>
+      <div class="article-actions"><button class="favorite-button" type="button" aria-pressed="false" data-favorite-toggle data-article-slug="2026.12.31.2" data-article-url="/articles/2026.12.31.2" data-article-title="声が「返事」から「会話」になった日" data-article-date="2026-12-31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-favorite-label>お気に入りに追加</span></button><button class="read-later-button" type="button" aria-pressed="false" data-read-later-toggle data-article-slug="2026.12.31.2" data-article-url="/articles/2026.12.31.2" data-article-title="声が「返事」から「会話」になった日" data-article-date="2026-12-31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8Z"/></svg><span data-read-later-label>あとで読む</span></button></div>
+    </header>
+    <figure class="article-cover">
+      <img src="/assets/images/engineering-2026-03.webp" data-random-image="engineering" width="1672" height="941" alt="構造物と素材の質感を捉えた工学ジャンルのイメージ" fetchpriority="high">
+    </figure>
+    <div class="article-layout">
+      <aside class="article-aside" aria-label="目次">
+        <div class="article-aside-inner">
+          <h2>Contents</h2>
+          <nav class="toc"><a href="#key-points">要点</a><a href="#what-changed">「声」より「間」</a><a href="#use-map">活用例の全体地図</a><a href="#mechanism">仕組みの進化</a><a href="#services">実サービス深掘り</a><a href="#experience-patterns">体験の共通パターン</a><a href="#fact-check">ファクトチェック</a><a href="#risks">リスク</a><a href="#checklist">試し方チェックリスト</a><a href="#conclusion">結論</a></nav>
+        </div>
+      </aside>
+      <article class="article-body" id="article-body" data-article-body>
+<h2 id="key-points">要点</h2>
+<ul>
+<li>音声AIの体験を変えたのは声の自然さだけではなく、いつ話し始め、いつ黙り、どう遮られるかという「間」の制御である。新型のフルデュプレックス（全二重）は聞きながら話し、相槌を打ち、考え込む相手を待つ。</li>
+<li>「話す」と「考える」が分業になった。表の音声モデルが会話を止めず、裏のフロンティアモデルが検索・推論・作業を担うため、雑談の軽さと調べ物の賢さが両立し始めた。</li>
+<li>普及の主戦場は派手な雑談より地味な電話である。銀行・飲食・保険の電話受付、診察の記録、翻訳、視覚支援など、失敗しても取り返しがつき、成果を数えられる場所から広がっている。</li>
+<li>公表数字は分母と定義が事例ごとに違う。SMBCの72%はOlive関連の対象照会が分母で、焼肉きんぐの月約15万件は自動化の対象規模であり完結率ではない。数字はそのまま順位付けできない。</li>
+<li>次に見るべきはデモの自然さより引き継ぎである。「遮れるか。待てるか。分からないと言えるか。人へ繋げるか」が、そのサービスの本当の世代を示す。</li>
+</ul>
+<p>2026年12月31日時点の公開情報に基づく。公式発表、企業公表値、個人の体験談を区別して書き、数字には分母を添える。</p>
+<h2 id="what-changed">変わったのは「声」より「間」</h2>
+<p>音声AIの進化を「声が人間らしくなった」とだけ捉えると、本質を見誤る。実際に体験を変えたのは、<strong>いつ話し始め、いつ黙り、どう遮られるか</strong>という会話の制御だ。</p>
+<p><strong>結論1. 会話の主導権が移った。</strong> 旧型は「あなたが話し終わる→AIが答える」の交代制。新型のフルデュプレックス（全二重）は、聞きながら話し、相槌を打ち、考え込む相手を待つ。OpenAIはGPT-Liveについて「聞きながら話せる」「1秒に何度も、話すか聞くか止まるかを判断する」と説明する。</p>
+<p><strong>結論2. 「話す」と「考える」が分業になった。</strong> 表の音声モデルが会話を止めず、裏のフロンティアモデルが検索・推論・作業を担う。だから雑談の軽さと、調べ物の賢さが両立し始めた。</p>
+<p><strong>結論3. 普及の主戦場は、派手な雑談より地味な電話。</strong> 銀行・飲食・保険の電話受付、診察の記録、翻訳、視覚支援。失敗しても取り返しがつき、成果を数えられる場所から広がっている。</p>
+<p>規模感も変わった。OpenAIによれば、毎週1億5000万人超が音声・音声入力でChatGPTと話す。GoogleはGemini Liveの1日あたり利用者が半年で倍増し、応答が30%以上速くなったと公表した。どちらも自社公表値だが、「音声はニッチ」という前提はもう成り立たない。</p>
+<h2 id="use-map">活用例の全体地図</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="use-map-image"><figcaption class="kizi-figure-title">活用例マップ：自由に話せるほど、失敗の設計が重要になる</figcaption><img class="kizi-figure-image" src="/figure-assets/758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad.png" alt="活用例マップ。横軸は会話の自由度、縦軸は失敗したときのコスト。診察記録Abridge、患者フォローHippocratic、視覚支援Be My Eyes、高齢者ElliQ、電話受付SMBC・焼肉きんぐが上側に、翻訳、ドライブスルー、家のAlexa+、日常アシスタントChatGPT・Gemini、キャラ通話Character.AI、おしゃべりCotomo・Sesameが中ほどに、語学Duolingoが下側に置かれている" width="2193" height="1193" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図1：活用例を「会話の自由度」と「失敗したときのコスト」で置いた模式図。右上ほど設計が難しい。位置は筆者の整理であり、測定値ではない。元資料の図をそのまま掲載。</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>領域</th>
+<th>代表例</th>
+<th>人が感じる価値</th>
+<th>主な失敗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常アシスタント</td>
+<td>ChatGPT Voice（GPT-Live）、Gemini Live</td>
+<td>手が離せない時の相談、壁打ち</td>
+<td>遮る／待てない、声の変化</td>
+</tr>
+<tr>
+<td>電話受付</td>
+<td>SMBC AIオペレーター、焼肉きんぐ、IVRy</td>
+<td>待ち時間なし、24時間</td>
+<td>要件を取り違える、人へ繋がらない</td>
+</tr>
+<tr>
+<td>店舗注文</td>
+<td>Taco Bell、（撤退）McDonald's×IBM</td>
+<td>行列・人手不足の緩和</td>
+<td>騒音、複雑な注文、方言</td>
+</tr>
+<tr>
+<td>医療</td>
+<td>Abridge（記録）、Hippocratic AI（電話フォロー）</td>
+<td>医師が画面でなく患者を見る</td>
+<td>記録ミス、診断への越境</td>
+</tr>
+<tr>
+<td>翻訳</td>
+<td>DeepL Voice、Meta AI眼鏡、Gemini Live Translate</td>
+<td>会議・旅行でその場で通じる</td>
+<td>遅延、固有名詞、話者分離</td>
+</tr>
+<tr>
+<td>学習・支援</td>
+<td>Duolingo Video Call、Be My Eyes</td>
+<td>恥ずかしくない練習相手、即時の視覚説明</td>
+<td>誤った説明を信じる</td>
+</tr>
+<tr>
+<td>相棒</td>
+<td>Cotomo、Character.AI、Sesame、ElliQ</td>
+<td>孤独感の緩和、話し相手</td>
+<td>依存、関係の喪失感</td>
+</tr>
+<tr>
+<td>家</td>
+<td>Alexa+（日本は2026年10月早期アクセス）</td>
+<td>曖昧な言い方で家電・予定を操作</td>
+<td>誤作動、家族の声の区別</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="timeline-image"><figcaption class="kizi-figure-title">2023〜2026年、デモから電話と日常への実装へ</figcaption><img class="kizi-figure-image" src="/figure-assets/71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc.png" alt="音声AIの年表。2023年から2026年までの流れを示し、2024年はデモと実験、2026年は電話と日常への実装が目立つ" width="2192" height="908" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図2：2023〜2026年の流れ。2024年はデモと実験、2026年は電話と日常への実装が目立つ。元資料の図をそのまま掲載。</figcaption></figure>
+<h2 id="mechanism">仕組みの進化：3世代と分業</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="generations-image"><figcaption class="kizi-figure-title">音声AIの3世代：バトンリレーから、重なって話す会話へ</figcaption><img class="kizi-figure-image" src="/figure-assets/a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b.png" alt="音声AIの3世代。第1世代カスケード型は音声認識、LLM、音声合成を順番に処理し情報が落ちて遅い。第2世代ターン型S2Sは音声を直接理解・生成するが交代制で沈黙を交代と誤解する。第3世代フルデュプレックスは聞きながら話し、相槌・割り込み・沈黙を制御し、裏で深く考える" width="2192" height="911" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図3：第1世代カスケード型（認識→LLM→合成）、第2世代ターン型speech-to-speech、第3世代フルデュプレックス。元資料の図をそのまま掲載。</figcaption></figure>
+<p><strong>第1世代</strong>は音声認識で文字にし、LLMが答え、音声合成で読む。賢いモデルを使える代わりに、声の震えや言い淀みは文字化で落ち、処理が直列なので遅い。<strong>第2世代</strong>は音声を直接理解・生成するので速く表情も残るが、まだ交代制で、沈黙を「話し終わり」と誤判定して割り込むことがあった。OpenAI自身が旧方式の弱点としてこの2点を挙げている。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="gap-image"><figcaption class="kizi-figure-title">「間」の重なり方</figcaption><img class="kizi-figure-image" src="/figure-assets/91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099.png" alt="会話の「間」の模式図。フルデュプレックスでは相槌と割り込みが相手の発話に重なる" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図4：「間」の重なり方の模式図。フルデュプレックスでは相槌と割り込みが発話に重なる。模式図であり測定値ではない。元資料の図をそのまま掲載。</figcaption></figure>
+<p><strong>第3世代</strong>は入力と出力を同時に流し続ける。ここで効くのが分業だ。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="delegation-image"><figcaption class="kizi-figure-title">話す担当と考える担当の分業（委任）</figcaption><img class="kizi-figure-image" src="/figure-assets/a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365.png" alt="委任の図。フロントの音声モデルが会話を維持し、検索や深い推論などの重い仕事はバックエンドのモデルへ委任する" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図5：フロントの音声モデルが会話を維持し、重い仕事はバックエンドへ委任（delegation）する。元資料の図をそのまま掲載。</figcaption></figure>
+<p>GPT-Liveは検索や深い推論を裏のモデル（発表時はGPT-5.5系）に委任し、結果が返るまで会話を続ける。Gemini Liveも2026年12月の更新で、話しながら複数タスクを並行処理し、電話を切った後も作業を続けて通知する方向へ進んだ。つまり競争軸は「声の自然さ」から**「話しながら仕事を進める力」**へ移っている。</p>
+<p><strong>用語の注意：</strong> 「リアルタイム」「割り込み可能」と書いてあっても、実際はボタンで止める方式や、文の切れ目でだけ止まる方式がある。Character.AIの通話はタップで割り込む設計で、声で重ねて遮るフルデュプレックスとは違う。SesameのMayaデモは自然さで話題になったが、公開されたCSM自体は「与えられた文を文脈に沿って話す」音声生成モデルで、会話構造そのものはモデル化していないと同社が認めている。体験の自然さと、仕組みの名称は分けて見る必要がある。</p>
+<h2 id="services">実サービス深掘り</h2>
+<h3 id="daily">日常：ChatGPTとGemini、日本語体験のリアル</h3>
+<p>2026年7月のGPT-Live登場後、日本のSNSでは「電話で人と話しているみたい」「間が自然」という驚きが相次いだ。一方で12月には「声が変わった」「Liveモードだけになった」と戸惑う投稿や、日本語の声の聞き取りやすさを比べる投稿も見られる。ここに音声AI特有の問題がある。<strong>声はUIであると同時に人格</strong>なので、モデル更新で声質が変わると、性能向上でも「別人になった」と感じる。</p>
+<p>体験談のパターンは共通している。嬉しいのは、考え込む沈黙を待ってくれること、途中で「ちょっと待って」と遮れること、英会話の練習相手として何度でも付き合うこと。逆に不満は、騒がしい場所で他人の声に反応すること、長く話すと要約がずれていくこと、そして日本語のアクセントや固有名詞の読み。</p>
+<p>Gemini Liveはカメラ・画面共有と組み合わせ、「見せながら話す」のが強みだ。2026年12月16日には、見て・聞いて・同時に話す初のフルデュプレックスモデル「Gemini Live Duplex 1」と、実務向け「Gemini Live 1」が発表されたと報じられている。ただしDuplex 1は開発者向けの提供が中心で、一般ユーザーのGemini Live体験と同一視しない方がいい。</p>
+<h3 id="phone-japan">日本の電話：銀行と焼肉店が示す「地味な本命」</h3>
+<p>三井住友銀行は2026年2月、個人向け総合金融サービスOliveの電話照会に24時間対応のAIオペレーターを導入した。SMBCグループの公表では、<strong>対象照会の72%を人を介さず解決</strong>し、応答品質は有人に劣らない水準とされる。重要なのは分母で、これは銀行の全電話ではなくOlive関連の対象照会だ。</p>
+<p>焼肉きんぐではAI Worker VoiceAgentが全国230店舗で月約15万件の電話対応を自動化したと、提供元のAI Shiftが発表した。順番待ち・翌日以降の予約・問い合わせが対象だ。これも「15万件すべてAIだけで完結」とは書かれていない。<strong>自動化の対象件数と完結率は別物</strong>である。</p>
+<p>それでも方向は明確だ。電話は、相手が画面を見られない、待ち時間がそのまま不満になる、要件が定型化しやすい。音声AIの価値が最も数えやすい場所である。</p>
+<h3 id="stores">店舗：McDonald'sの撤退とTaco Bellの拡大</h3>
+<p>McDonald'sはIBMと進めたドライブスルー音声注文の実験を2024年に終了した。騒音、訛り、複雑なカスタム注文で誤りが目立ち、動画で拡散したことも痛かった。一方Taco Bellは音声AIを数百店舗規模へ広げた。ただし2025年1月の覆面調査40件では約30%で人間が介入したという報告もある。「導入店舗数」と「無人で完結する割合」は分けて読むべき典型例だ。</p>
+<h3 id="medical">医療：「話すAI」より「聞くAI」が先に定着した</h3>
+<p>Abridgeのようなambient（環境）記録は、医師と患者の会話を聞いてカルテ下書きを作る。患者と話す相手がAIに替わるのではなく、<strong>医師が画面から解放される</strong>のが価値だ。Hippocratic AIは逆に、予約・退院後フォロー・検診案内など、診断に踏み込まない電話をAIがかける／受ける。医療では「自由に話せること」より「越えてはいけない線」が設計の中心になる。</p>
+<h3 id="translation">翻訳：会議と眼鏡</h3>
+<p>DeepL Voiceは会議の発言をほぼリアルタイムに字幕・音声翻訳する。Meta AI眼鏡は対面会話の翻訳を耳元で聞かせる。体験の鍵は翻訳精度だけでなく、<strong>誰が話したか、どれだけ遅れるか、自分の声で返るか</strong>だ。遅延が大きいと、正確でも会話のリズムが崩れる。</p>
+<h3 id="learning-support">学習と視覚支援：失敗コストの低い練習、高い支援</h3>
+<p>Duolingo MaxのVideo CallではキャラクターのLilyと学習言語で会話し、前回の話題も覚えている。人相手だと恥ずかしい練習を、何度でもできるのが価値だ。</p>
+<p>Be My Eyesは視覚障害者とボランティアを繋ぐアプリに、2023年からAIの視覚説明（Be My AI）を加えた。2026年12月にはライブ音声モデルと組み合わせ、カメラ映像についてリアルタイムに会話する方向が発表されている。ここでは誤説明が安全に直結するため、「分からないと言えるか」「人へ繋げるか」が自然さより重要になる。</p>
+<h3 id="companion">相棒：Cotomo、Character.AI、ElliQ</h3>
+<p>日本のCotomoは広告なしで100万インストールを突破し、その後200万人超のユーザーと公表された。相槌と間を重視した「おしゃべり」特化で、調べ物より寄り添いが価値だ。Character.AIは好きなキャラと通話できる体験が支持された。</p>
+<p>高齢者向けElliQはニューヨーク州のプログラムで、2026年公表データでは94%が孤独感の軽減、97%がウェルビーイング改善を自己申告した。ただし対照群のある臨床試験ではなく、参加者の自己申告である点、1日あたり対話回数の公表値に41回と48回の揺れがある点は割り引いて読む必要がある。</p>
+<h3 id="home">家：Alexa+日本上陸</h3>
+<p>Alexa+は2026年10月29日に日本で早期アクセスが始まったと報じられ、早期アクセス後はPrime会員は追加料金なし、非会員は月額3,000円とされる。家では「電気消して」式の正確なコマンドより、「映画見る感じにして」のような曖昧な依頼を文脈で解釈できるかが価値になる。逆に、家族の誰の声か、誤作動をどう止めるかが課題だ。</p>
+<h2 id="experience-patterns">体験の共通パターン</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>嬉しい瞬間</th>
+<th>なぜ効くか</th>
+<th>イラッとする瞬間</th>
+<th>設計の論点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>考え込む沈黙を待つ</td>
+<td>急かされない安心感</td>
+<td>少し黙ると話し始める</td>
+<td>沈黙の意味の判定</td>
+</tr>
+<tr>
+<td>「うんうん」と相槌</td>
+<td>聞かれている実感</td>
+<td>相槌が多すぎる／機械的</td>
+<td>頻度とタイミング</td>
+</tr>
+<tr>
+<td>声で遮って訂正できる</td>
+<td>主導権が自分にある</td>
+<td>遮れず最後まで聞かされる</td>
+<td>割り込み検知と停止速度</td>
+</tr>
+<tr>
+<td>調べながら会話が続く</td>
+<td>待ち時間が消える</td>
+<td>裏の結果が会話とずれる</td>
+<td>委任と文脈共有</td>
+</tr>
+<tr>
+<td>声と人格が安定している</td>
+<td>相手として覚えられる</td>
+<td>更新で声が別人になる</td>
+<td>声の同一性は仕様である</td>
+</tr>
+<tr>
+<td>騒音でも自分の声を拾う</td>
+<td>外出先で使える</td>
+<td>他人の声やTVに反応</td>
+<td>話者分離・エコー除去</td>
+</tr>
+</tbody>
+</table></div>
+<p>要するに、音声体験の品質は「賢さ×声の良さ」だけでは決まらない。<strong>間、遮り方、待つ力、声の安定</strong>という、テキストにはなかった評価軸が増えた。</p>
+<h2 id="fact-check">ファクトチェック：数字と主張を検証する</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="numbers-image"><figcaption class="kizi-figure-title">「自動化率」の数字は、そのまま比べられない</figcaption><img class="kizi-figure-image" src="/figure-assets/e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f.png" alt="自動化率関連数値の横棒グラフ。IVRyとユニマットの一次対応の自動化率90%、Klarnaチャットの2025年の担当割合80%、PLAGE先行18店舗の電話応答の自動化78%、SMBC Olive照会のAIのみで完結72%、三井ダイレクト損保の営業時間外の解決率52.7%、Taco Bellで人間が介入した割合30%。分母と定義は事例ごとに違う" width="2194" height="1072" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">図6：各社公表の「自動化」関連数値。IVRy×ユニマット一次対応の自動化率90%、Klarna（チャット）2025年の担当割合80%、PLAGE先行18店舗の電話応答の自動化78%、SMBC Olive照会のAIのみで完結72%、三井ダイレクト損保の営業時間外の解決率52.7%、Taco Bellで人間が介入した割合約30%。分母と定義が違うため、順位付けには使えない。元資料の図をそのまま掲載。</figcaption></figure>
+<p>図6の数値は、IVRy×ユニマットの一次対応の自動化率90%、Klarna（チャット）の2025年の担当割合80%、PLAGE先行18店舗の電話応答の自動化78%、SMBC Olive照会のAIのみで完結72%、三井ダイレクト損保の営業時間外の解決率52.7%、Taco Bellで人間が介入した割合約30%（2025年1月の覆面調査40件。低いほど自動化）である。Taco Bell以外は各社公表値で、定義の違いは下の表を参照。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>主張</th>
+<th>判定</th>
+<th>根拠と読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-Liveは聞きながら話せる</td>
+<td>公式確認</td>
+<td>OpenAI公式がfull-duplexと委任（delegation）を明記。技術記事でもターン検出器を音声経路から外したと説明。</td>
+</tr>
+<tr>
+<td>毎週1.5億人がChatGPTと音声で話す</td>
+<td>企業公表</td>
+<td>OpenAI公表。VoiceとDictation（音声入力）の合算であり、全員が会話モードではない。</td>
+</tr>
+<tr>
+<td>SMBCは電話の72%をAIで解決</td>
+<td>条件つきで正確</td>
+<td>Olive関連の対象照会が分母。銀行全体の電話ではない。期間と数え方の詳細は公表資料で限定的。</td>
+</tr>
+<tr>
+<td>焼肉きんぐ月15万件を自動化</td>
+<td>企業公表</td>
+<td>提供元発表。230店舗・月約15万件は自動化対象の規模で、完結率ではない。</td>
+</tr>
+<tr>
+<td>Klarnaは700人分の仕事をAIが代替</td>
+<td>誤解しやすい</td>
+<td>主にチャット対応の企業推計。音声AIの成果として引用するのは不正確。</td>
+</tr>
+<tr>
+<td>Sesame Mayaはフルデュプレックス</td>
+<td>不正確</td>
+<td>デモ体験は自然だが、公開CSMは音声生成モデルで会話構造は未モデル化と同社が説明。</td>
+</tr>
+<tr>
+<td>Cotomoは200万人</td>
+<td>企業公表</td>
+<td>200万「ユーザー」公表と、100万「インストール」公表は指標が違う。開始時期の表記にも資料間で揺れがある。</td>
+</tr>
+<tr>
+<td>ElliQで94%が孤独軽減</td>
+<td>自己申告</td>
+<td>州プログラム参加者の申告。対照群なし。対話回数の公表値にも揺れ（41回／48回）。</td>
+</tr>
+<tr>
+<td>応答232msで人間並み</td>
+<td>理想値</td>
+<td>GPT-4o発表時の最小値級の話。実体験は回線・端末・混雑で変わる。</td>
+</tr>
+<tr>
+<td>Alexa+日本は月3,000円</td>
+<td>報道ベース</td>
+<td>2026年10月29日早期アクセス開始、Primeは追加料金なしと複数報道。正式料金は公式の最新表示で確認を。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>数字を読む3つの質問：</strong> ①分母は何か（全件か、対象を絞った件数か） ②完結の定義は何か（人へ繋がなかっただけか、解決したか） ③誰の公表か（導入企業か、販売元か、第三者調査か）。この3つで、音声AIの宣伝文句の大半は仕分けできる。</p>
+<h2 id="risks">リスク：声が自然になるほど増える問題</h2>
+<h3 id="fraud">詐欺：「声が本人」ではなくなった</h3>
+<p>米FTCは、短い音声クリップから家族の声を複製し、緊急事態を装う詐欺に注意を呼びかけている。日本でも警視庁が、AIで声や顔を再現して警察官・親族などになりすます電話・ビデオ通話への注意を公表している。対策は技術判定より手順だ。<strong>お金の話が出たら切り、自分が知っている番号へかけ直す。家族の合言葉を決める。</strong></p>
+<h3 id="dependence">依存と関係：相棒AIの光と影</h3>
+<p>Replikaなどの研究では、情緒的支援を感じる一方で愛着が強まる利用者も確認されている。音声はテキストより親密に感じやすい。だからこそ、相棒系サービスでは「いつでも話せる」価値と、現実の人間関係を置き換えない設計の両立が問われる。</p>
+<h3 id="privacy-responsibility">プライバシーと責任</h3>
+<p>音声には内容だけでなく、体調・感情・周囲の人の声まで含まれる。録音の保存期間、学習利用の有無、周囲の人の同意は、利用前に確認したい。また電話受付でAIが誤った案内をした場合、責任は導入企業にある。「AIが言った」では済まない領域ほど、人への引き継ぎと記録が重要になる。</p>
+<h2 id="checklist">試し方と選び方チェックリスト</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>用途</th>
+<th>まず試す候補</th>
+<th>見るポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>壁打ち・英会話</td>
+<td>ChatGPT Voice / Gemini Live</td>
+<td>遮れるか、待つか、日本語の声が安定しているか</td>
+</tr>
+<tr>
+<td>見せながら相談</td>
+<td>Gemini Live（カメラ・画面共有）</td>
+<td>映像の遅延、誤説明時の言い方</td>
+</tr>
+<tr>
+<td>おしゃべり・寄り添い</td>
+<td>Cotomo</td>
+<td>相槌の自然さ、話題の記憶、課金範囲</td>
+</tr>
+<tr>
+<td>キャラと通話</td>
+<td>Character.AI</td>
+<td>割り込み方式（タップか声か）、年齢制限</td>
+</tr>
+<tr>
+<td>家の操作</td>
+<td>Alexa+</td>
+<td>対応機器、家族の声の区別、料金条件</td>
+</tr>
+<tr>
+<td>仕事の電話受付</td>
+<td>IVRy等の電話AI</td>
+<td>完結率の定義、人への引き継ぎ、録音とログ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5分テスト：</strong> ①途中で「ちょっと待って、訂正」と遮る ②10秒考え込んで黙る ③テレビをつけたまま話す ④固有名詞と数字を言う ⑤「分からないことは分からないと言って」と頼んでから知らないことを聞く。この5つで、宣伝文句より多くが分かる。</p>
+<h2 id="conclusion">結論</h2>
+<p>音声AIは、返事をする機械から、会話の流れを担う相手へ変わりつつある。ただし本当に普及を決めるのは、自然な相槌だけではない。調べ物を裏で進める分業、失敗したときに人へ渡す引き継ぎ、声が変わらない安定性、そして数字の正直な公表だ。</p>
+<p>次に新しい音声サービスを見たら、デモの自然さに驚く前にこう聞いてみてほしい。<strong>「遮れるか。待てるか。分からないと言えるか。人へ繋げるか。」</strong> その答えが、そのサービスの本当の世代を示している。</p>
+<h2 id="sources">出典</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-gpt-live/">OpenAI, “Introducing GPT-Live”</a> — OpenAI公式発表</li>
+<li><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI, “How we built a realtime system for responsive voice AI in six months”</a> — OpenAI公式技術記事</li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">Google, “Gemini Live becomes a proactive personal agent”</a> — Google公式ブログ、2026-12-14</li>
+<li><a href="https://www.smfg.co.jp/dx_link/article/7000.html">SMBCグループ DX-link「SMBCグループのAIトランスフォーメーション」</a> — SMBCグループ公表</li>
+<li><a href="https://www.aiworker.jp/case-study/voice_agent">AI Shift / AI Worker導入事例（焼肉きんぐ）</a> — 提供元公表</li>
+<li><a href="https://prtimes.jp/main/html/rd/p/000000022.000123714.html">Starley, Cotomo 200万ユーザー突破（PR TIMES）</a> — 企業公表</li>
+<li>Duolingo Blog, Video Call with Lily / Duolingo Max — Duolingo公式ブログ</li>
+<li>Be My Eyes, GPT-Live-1.2連携発表（2026-12-18） — Be My Eyes発表</li>
+<li>New York State Office for the Aging, ElliQ program data (2026) — ニューヨーク州公表データ</li>
+<li>FTC consumer alert on AI voice cloning scams; 警視庁「巧妙化するサイバー脅威とAIの悪用」 — 公的機関の注意喚起</li>
+<li>SNS上の体験談（Threads / Facebook、2026年7〜12月のGPT-Live・Gemini Live利用投稿）を要約して参照 — 個人の体験談</li>
+</ul>
+<p><em>注：企業公表値は各社の定義に基づく。本記事の図のうち活用例マップと「間」の図は模式図であり、測定データではない。料金・提供範囲は変更されるため、利用前に公式情報を確認してください。</em></p>
+        <div class="article-end"></div>
+      </article>
+    </div>
+    <div class="article-translations" hidden aria-hidden="true">
+<template data-article-translation="ar">
+<h2 id="key-points">النقاط الأساسية</h2>
+<ul>
+<li>ما غيّر تجربة الذكاء الاصطناعي الصوتي ليس طبيعية الصوت وحدها، بل التحكم في «التوقيت بين الأدوار»: متى يبدأ الكلام، ومتى يصمت، وكيف يُقاطَع. فالنوع الجديد كامل الازدواج (full-duplex) يتحدث وهو يستمع، ويقدّم إشارات صوتية تشجيعية، وينتظر الطرف الآخر حين يفكّر.</li>
+<li>أصبح هناك تقسيم عمل بين «الكلام» و«التفكير». فالنموذج الصوتي في الواجهة لا يوقف المحادثة، بينما يتولى النموذج المتقدم في الخلفية البحث والاستدلال والعمل، فبدأت خفة الدردشة تجتمع مع ذكاء البحث والتحقق.</li>
+<li>ساحة الانتشار الرئيسية هي الهاتف المتواضع أكثر من الدردشة المبهرة. فهو ينتشر من أماكن يمكن فيها تدارك الفشل وعدّ النتائج، مثل استقبال المكالمات في البنوك والمطاعم وشركات التأمين، وتسجيل الفحوصات الطبية، والترجمة، والمساعدة البصرية.</li>
+<li>تختلف مقامات الأرقام المعلنة وتعريفاتها من حالة إلى أخرى. فنسبة 72% لدى SMBC مقامها الاستفسارات المستهدفة المتعلقة بـ Olive، ونحو 150 ألف حالة شهريًا لدى Yakiniku King هي حجم النطاق المستهدف للأتمتة وليست نسبة إتمام. ولا يمكن ترتيب الأرقام كما هي.</li>
+<li>ما ينبغي النظر إليه تاليًا هو التسليم أكثر من طبيعية العرض التجريبي. فأسئلة «هل يمكن مقاطعته؟ هل يستطيع الانتظار؟ هل يستطيع القول إنه لا يعرف؟ هل يستطيع التوصيل بإنسان؟» تُظهر الجيل الحقيقي لتلك الخدمة.</li>
+</ul>
+<p>يستند هذا المقال إلى المعلومات العامة المتاحة حتى 31 ديسمبر 2026. ونميّز بين الإعلانات الرسمية والقيم التي تعلنها الشركات وقصص التجارب الشخصية، ونرفق بالأرقام مقاماتها.</p>
+<h2 id="what-changed">ما تغيّر هو «التوقيت بين الأدوار» أكثر من «الصوت»</h2>
+<p>إذا فُهم تطوّر الذكاء الاصطناعي الصوتي على أنه فقط «أصبح الصوت أشبه بالإنسان»، فسنخطئ جوهر الأمر. فما غيّر التجربة فعلًا هو التحكم في المحادثة: <strong>متى يبدأ الكلام، ومتى يصمت، وكيف يُقاطَع</strong>.</p>
+<p><strong>الاستنتاج 1. انتقلت قيادة المحادثة.</strong> كان النوع القديم يقوم على التناوب: «تنتهي أنت من الكلام ← يجيب الذكاء الاصطناعي». أما النوع الجديد كامل الازدواج (full-duplex) فيتحدث وهو يستمع، ويقدّم إشارات صوتية تشجيعية، وينتظر الطرف الآخر حين يفكّر. وتشرح OpenAI أن GPT-Live «يستطيع التحدث وهو يستمع» و«يقرر عدة مرات في الثانية ما إذا كان سيتحدث أو يستمع أو يتوقف».</p>
+<p><strong>الاستنتاج 2. أصبح هناك تقسيم عمل بين «الكلام» و«التفكير».</strong> فالنموذج الصوتي في الواجهة لا يوقف المحادثة، بينما يتولى النموذج المتقدم في الخلفية البحث والاستدلال والعمل. ولهذا بدأت خفة الدردشة تجتمع مع ذكاء البحث والتحقق.</p>
+<p><strong>الاستنتاج 3. ساحة الانتشار الرئيسية هي الهاتف المتواضع أكثر من الدردشة المبهرة.</strong> استقبال المكالمات في البنوك والمطاعم وشركات التأمين، وتسجيل الفحوصات الطبية، والترجمة، والمساعدة البصرية. فهو ينتشر من أماكن يمكن فيها تدارك الفشل وعدّ النتائج.</p>
+<p>وتغيّر الإحساس بالحجم أيضًا. فبحسب OpenAI، يتحدث أكثر من 150 مليون شخص أسبوعيًا مع ChatGPT بالصوت أو الإدخال الصوتي. وأعلنت Google أن عدد مستخدمي Gemini Live يوميًا تضاعف خلال نصف عام، وأن الاستجابة أصبحت أسرع بأكثر من 30%. وكلاهما قيمة تعلنها الشركة نفسها، لكن فرضية «الصوت مجال متخصص ضيق» لم تعد قائمة.</p>
+<h2 id="use-map">خريطة شاملة لأمثلة الاستخدام</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="use-map-image"><figcaption class="kizi-figure-title">خريطة أمثلة الاستخدام: كلما زادت حرية التحدث، زادت أهمية تصميم الفشل</figcaption><img class="kizi-figure-image" src="/figure-assets/758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad.png" alt="خريطة استخدامات: المحور الأفقي حرية المحادثة والعمودي كلفة الفشل. السجلات الطبية ومتابعة المرضى والدعم البصري وكبار السن والهاتف في الأعلى؛ تعلم اللغات في الأسفل." width="2193" height="1193" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 1: خريطة تخطيطية بحسب حرية المحادثة وكلفة الفشل. المواضع ترتيب من الكاتب وليست قياسات. الشكل الأصلي.</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>المجال</th>
+<th>أمثلة تمثيلية</th>
+<th>القيمة التي يشعر بها الإنسان</th>
+<th>الفشل الرئيسي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المساعد اليومي</td>
+<td>ChatGPT Voice (GPT-Live)، Gemini Live</td>
+<td>الاستشارة حين تكون اليدان مشغولتين، وتبادل الأفكار</td>
+<td>المقاطعة / عدم القدرة على الانتظار، تغيّر الصوت</td>
+</tr>
+<tr>
+<td>استقبال المكالمات</td>
+<td>مشغّل SMBC بالذكاء الاصطناعي، Yakiniku King، IVRy</td>
+<td>لا وقت انتظار، على مدار 24 ساعة</td>
+<td>إساءة فهم المطلوب، عدم التوصيل بإنسان</td>
+</tr>
+<tr>
+<td>طلبات المتاجر</td>
+<td>Taco Bell، (انسحاب) McDonald's×IBM</td>
+<td>تخفيف الطوابير ونقص الأيدي العاملة</td>
+<td>الضوضاء، الطلبات المعقدة، اللهجات</td>
+</tr>
+<tr>
+<td>الطب</td>
+<td>Abridge (التسجيل)، Hippocratic AI (المتابعة الهاتفية)</td>
+<td>ينظر الطبيب إلى المريض لا إلى الشاشة</td>
+<td>أخطاء التسجيل، تجاوز الحد إلى التشخيص</td>
+</tr>
+<tr>
+<td>الترجمة</td>
+<td>DeepL Voice، نظارات Meta AI، Gemini Live Translate</td>
+<td>الفهم الفوري في الاجتماعات والسفر</td>
+<td>التأخير، أسماء الأعلام، فصل المتحدثين</td>
+</tr>
+<tr>
+<td>التعلّم والدعم</td>
+<td>Duolingo Video Call، Be My Eyes</td>
+<td>شريك تدريب لا يسبب الإحراج، وصف بصري فوري</td>
+<td>تصديق وصف خاطئ</td>
+</tr>
+<tr>
+<td>الرفيق</td>
+<td>Cotomo، Character.AI، Sesame، ElliQ</td>
+<td>تخفيف الشعور بالوحدة، رفيق للحديث</td>
+<td>الاعتماد، الشعور بفقدان العلاقة</td>
+</tr>
+<tr>
+<td>المنزل</td>
+<td>Alexa+ (اليابان: وصول مبكر في أكتوبر 2026)</td>
+<td>تشغيل الأجهزة المنزلية والمواعيد بصياغات غامضة</td>
+<td>التشغيل الخاطئ، التمييز بين أصوات أفراد العائلة</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="timeline-image"><figcaption class="kizi-figure-title">2023–2026، من العروض التجريبية إلى التطبيق في الهاتف والحياة اليومية</figcaption><img class="kizi-figure-image" src="/figure-assets/71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc.png" alt="الجدول الزمني للذكاء الاصطناعي الصوتي. يوضح مسار 2023 إلى 2026، وفي 2024 برزت العروض التجريبية والتجارب، وفي 2026 برز التطبيق في الهاتف والحياة اليومية" width="2192" height="908" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 2: مسار 2023–2026. في 2024 برزت العروض التجريبية والتجارب، وفي 2026 برز التطبيق في الهاتف والحياة اليومية. نُشر شكل المادة الأصلية كما هو.</figcaption></figure>
+<h2 id="mechanism">تطوّر الآلية: ثلاثة أجيال وتقسيم العمل</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="generations-image"><figcaption class="kizi-figure-title">أجيال الذكاء الاصطناعي الصوتي الثلاثة: من تتابع العصا إلى محادثة متداخلة</figcaption><img class="kizi-figure-image" src="/figure-assets/a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b.png" alt="ثلاثة أجيال: المتسلسل يعالج التعرف وLLM والتوليف بالترتيب؛ والثاني ما زال بالتناوب؛ وfull-duplex يستمع أثناء الكلام ويفكر في الخلفية." width="2192" height="911" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 3: الجيل الأول المتسلسل، والثاني speech-to-speech بالتناوب، والثالث full-duplex. الشكل الأصلي.</figcaption></figure>
+<p><strong>الجيل الأول</strong> يحوّل الكلام إلى نص بالتعرف على الكلام، ويجيب LLM، ويقرأه تركيب الكلام. وفي مقابل القدرة على استخدام نموذج ذكي، تضيع رجفة الصوت والتردد عند التحويل إلى نص، والمعالجة متسلسلة فتكون بطيئة. <strong>الجيل الثاني</strong> يفهم الكلام ويولّده مباشرة فيكون سريعًا وتبقى تعبيراته، لكنه ما زال بنظام التناوب، وكان أحيانًا يفسر الصمت خطأً على أنه «انتهاء الكلام» فيقاطع. وتذكر OpenAI نفسها هاتين النقطتين بوصفهما ضعف الطريقة القديمة.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="gap-image"><figcaption class="kizi-figure-title">كيفية تداخل «التوقيت بين الأدوار»</figcaption><img class="kizi-figure-image" src="/figure-assets/91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099.png" alt="مخطط توضيحي لـ«التوقيت بين الأدوار» في المحادثة. في النمط كامل الازدواج تتداخل الإشارات الصوتية والمقاطعة مع كلام الطرف الآخر" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 4: مخطط توضيحي لكيفية تداخل «التوقيت بين الأدوار». في النمط كامل الازدواج تتداخل الإشارات الصوتية والمقاطعة مع الكلام. وهو مخطط توضيحي وليس قيمًا مقاسة. نُشر شكل المادة الأصلية كما هو.</figcaption></figure>
+<p><strong>الجيل الثالث</strong> يُبقي الإدخال والإخراج متدفقين في الوقت نفسه. وهنا يفيد تقسيم العمل.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="delegation-image"><figcaption class="kizi-figure-title">تقسيم العمل بين مسؤول الكلام ومسؤول التفكير (التفويض)</figcaption><img class="kizi-figure-image" src="/figure-assets/a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365.png" alt="شكل التفويض. النموذج الصوتي في الواجهة يحافظ على المحادثة، ويفوّض العمل الثقيل مثل البحث والاستدلال العميق إلى نموذج الخلفية" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 5: النموذج الصوتي في الواجهة يحافظ على المحادثة، ويفوّض العمل الثقيل إلى الخلفية (delegation). نُشر شكل المادة الأصلية كما هو.</figcaption></figure>
+<p>يفوّض GPT-Live البحث والاستدلال العميق إلى النموذج في الخلفية (عند الإعلان كان من سلسلة GPT-5.5)، ويواصل المحادثة حتى تعود النتيجة. وتقدّم Gemini Live أيضًا في تحديث ديسمبر 2026 نحو معالجة مهام متعددة بالتوازي وهو يتحدث، ومواصلة العمل بعد إنهاء المكالمة ثم الإشعار. أي أن محور المنافسة ينتقل من «طبيعية الصوت» إلى <strong>«القدرة على إنجاز العمل أثناء الكلام»</strong>.</p>
+<p><strong>تنبيه مصطلحي:</strong> حتى لو كُتب «في الوقت الفعلي» أو «قابل للمقاطعة»، فهناك في الواقع طريقة الإيقاف بزر، وطريقة لا تتوقف إلا عند فواصل الجمل. فمكالمة Character.AI مصممة للمقاطعة بالنقر، وتختلف عن النمط كامل الازدواج الذي يقاطع بالصوت المتداخل. واشتهر عرض Maya من Sesame بطبيعته، لكن CSM المنشور نفسه نموذج توليد صوتي «يتحدث بالجملة المعطاة وفق السياق»، وتعترف الشركة بأنه لم يُنمذج بنية المحادثة نفسها. وينبغي النظر إلى طبيعية التجربة واسم الآلية منفصلين.</p>
+<h2 id="services">تعمّق في الخدمات الفعلية</h2>
+<h3 id="daily">الحياة اليومية: ChatGPT وGemini، واقع التجربة اليابانية</h3>
+<p>بعد ظهور GPT-Live في يوليو 2026، توالت على وسائل التواصل الاجتماعي اليابانية دهشات مثل «كأنني أتحدث مع إنسان عبر الهاتف» و«التوقيت طبيعي». وفي المقابل، ظهرت في ديسمبر منشورات حائرة مثل «تغيّر الصوت» و«أصبح وضع Live فقط»، ومنشورات تقارن سهولة سماع الصوت الياباني. وهنا توجد مشكلة خاصة بالذكاء الاصطناعي الصوتي. فـ<strong>الصوت واجهة مستخدم وشخصية في الوقت نفسه</strong>، فإذا تغيّرت نوعية الصوت بتحديث النموذج، شعر المستخدم بأنه «أصبح شخصًا آخر» حتى لو تحسّن الأداء.</p>
+<p>وتتشابه أنماط قصص التجارب. فالمُسعد هو أن ينتظر صمت التفكير، وأن يمكن مقاطعته في المنتصف بقول «انتظر قليلًا»، وأن يرافقك مرارًا شريكًا للتدرب على المحادثة الإنجليزية. وفي المقابل، الشكاوى هي الاستجابة لأصوات الآخرين في الأماكن الصاخبة، وانحراف التلخيص عند الحديث طويلًا، ونطق اللهجة اليابانية وأسماء الأعلام.</p>
+<p>يجمع Gemini Live بين الكاميرا ومشاركة الشاشة، وقوته في «الكلام أثناء الإظهار». ويُقال إنه في 16 ديسمبر 2026 أُعلن عن أول نموذج كامل الازدواج يرى ويسمع ويتحدث في الوقت نفسه «Gemini Live Duplex 1»، وعن «Gemini Live 1» الموجه للعمل العملي. لكن Duplex 1 موجه أساسًا للمطورين، ومن الأفضل عدم مساواته بتجربة Gemini Live للمستخدمين العامين.</p>
+<h3 id="phone-japan">الهاتف الياباني: بنك ومطعم ياكينيكو يُظهران «المرشح الأقوى المتواضع»</h3>
+<p>أدخل بنك Sumitomo Mitsui في فبراير 2026 مشغّلًا بالذكاء الاصطناعي يعمل على مدار 24 ساعة للاستفسارات الهاتفية عن خدمة Olive المالية الشاملة للأفراد. وبحسب إعلان مجموعة SMBC، فقد <strong>حلّ 72% من الاستفسارات المستهدفة دون تدخل إنسان</strong>، ويُقال إن جودة الاستجابة لا تقل عن مستوى المشغّل البشري. والمهم هو المقام؛ فهذا ليس كل مكالمات البنك بل الاستفسارات المستهدفة المتعلقة بـ Olive.</p>
+<p>وفي Yakiniku King، أعلنت AI Shift، الشركة المقدّمة، أن AI Worker VoiceAgent أتمت التعامل الهاتفي بنحو 150 ألف حالة شهريًا في 230 متجرًا على مستوى البلاد. ويستهدف ذلك الانتظار بالترتيب والحجوزات من اليوم التالي فصاعدًا والاستفسارات. ولا يُكتب هنا أيضًا أن «150 ألف حالة كلها اكتملت بالذكاء الاصطناعي وحده». فـ<strong>عدد الحالات المستهدفة للأتمتة ونسبة الإتمام شيئان مختلفان</strong>.</p>
+<p>ومع ذلك فالاتجاه واضح. ففي الهاتف لا يستطيع الطرف الآخر رؤية الشاشة، ويصبح وقت الانتظار نفسه مصدر استياء، ويسهل تنميط المطلوب. وهو المكان الذي يسهل فيه عدّ قيمة الذكاء الاصطناعي الصوتي أكثر من غيره.</p>
+<h3 id="stores">المتاجر: انسحاب McDonald's وتوسّع Taco Bell</h3>
+<p>أنهت McDonald's في 2024 تجربة الطلب الصوتي لخدمة السيارات التي تقدمتها مع IBM. وبرزت الأخطاء بسبب الضوضاء واللهجات والطلبات المخصصة المعقدة، وكان انتشار مقاطع الفيديو مؤلمًا أيضًا. وفي المقابل وسّعت Taco Bell الذكاء الاصطناعي الصوتي إلى مئات المتاجر. لكن هناك أيضًا تقريرًا بأن إنسانًا تدخل في نحو 30% من 40 حالة تحقيق سرية في يناير 2025. وهذا مثال نموذجي ينبغي فيه قراءة «عدد المتاجر المدخلة» و«نسبة الإتمام دون إنسان» منفصلين.</p>
+<h3 id="medical">الطب: ترسّخ «الذكاء الاصطناعي الذي يستمع» قبل «الذكاء الاصطناعي الذي يتحدث»</h3>
+<p>يصنع التسجيل المحيطي (ambient) مثل Abridge مسودة سجل طبي بالاستماع إلى محادثة الطبيب والمريض. والقيمة ليست أن يحل الذكاء الاصطناعي محل الطرف الذي يتحدث مع المريض، بل أن <strong>يتحرر الطبيب من الشاشة</strong>. وفي المقابل يجري Hippocratic AI أو يتلقى مكالمات لا تتدخل في التشخيص، مثل الحجوزات والمتابعة بعد الخروج من المستشفى وإرشادات الفحوصات. وفي الطب يصبح «الخط الذي لا ينبغي تجاوزه» مركز التصميم أكثر من «القدرة على التحدث بحرية».</p>
+<h3 id="translation">الترجمة: الاجتماعات والنظارات</h3>
+<p>يترجم DeepL Voice كلام الاجتماعات ترجمة شبه فورية بالترجمة المرئية والصوت. وتجعل نظارات Meta AI المستخدم يسمع ترجمة المحادثة وجهًا لوجه عند أذنه. ومفتاح التجربة ليس دقة الترجمة فقط، بل <strong>من تحدث، وكم يتأخر، وهل يعود بصوتك نفسه</strong>. فإذا كان التأخير كبيرًا، انهار إيقاع المحادثة حتى لو كانت الترجمة دقيقة.</p>
+<h3 id="learning-support">التعلّم والمساعدة البصرية: تدريب منخفض كلفة الفشل، ودعم عالي الكلفة</h3>
+<p>في Video Call من Duolingo Max تتحدث بلغة التعلّم مع شخصية Lily، وهي تتذكر موضوع المرة السابقة أيضًا. والقيمة هي إمكانية التدرب مرارًا على ما يسبب الإحراج أمام إنسان.</p>
+<p>أضافت Be My Eyes، وهي تطبيق يصل ضعاف البصر بالمتطوعين، وصفًا بصريًا بالذكاء الاصطناعي (Be My AI) منذ 2023. وفي ديسمبر 2026 أُعلن عن اتجاه للجمع مع نموذج صوتي مباشر والتحدث في الوقت الفعلي عن صورة الكاميرا. وهنا يرتبط الوصف الخاطئ مباشرة بالسلامة، فيصبح «هل يستطيع القول إنه لا يعرف» و«هل يستطيع التوصيل بإنسان» أهم من الطبيعية.</p>
+<h3 id="companion">الرفيق: Cotomo وCharacter.AI وElliQ</h3>
+<p>تجاوز Cotomo الياباني مليون تثبيت دون إعلانات، ثم أُعلن عن أكثر من مليوني مستخدم. وهو متخصص في «الدردشة» مع التركيز على الإشارات الصوتية والتوقيت، وقيمته في المرافقة أكثر من البحث. وحظيت Character.AI بدعم تجربة المكالمة مع الشخصية المفضلة.</p>
+<p>وفي برنامج ولاية نيويورك لكبار السن ElliQ، أفاد 94% ذاتيًا بتخفيف الشعور بالوحدة و97% بتحسن الرفاهية في بيانات معلنة عام 2026. لكن ينبغي القراءة مع الحسم لأنها ليست تجربة سريرية بمجموعة ضابطة بل إفادة ذاتية من المشاركين، ولأن القيم المعلنة لعدد المحادثات يوميًا تتأرجح بين 41 و48 مرة.</p>
+<h3 id="home">المنزل: وصول Alexa+ إلى اليابان</h3>
+<p>يُقال إن الوصول المبكر إلى Alexa+ بدأ في اليابان في 29 أكتوبر 2026، وبعد الوصول المبكر لا رسوم إضافية على أعضاء Prime، و3,000 ين شهريًا لغير الأعضاء. وفي المنزل تصبح القيمة في القدرة على تفسير طلب غامض مثل «اجعله كأنني أشاهد فيلمًا» في السياق، أكثر من أمر دقيق بأسلوب «أطفئ النور». وفي المقابل، التحدي هو صوت أي فرد من العائلة هذا، وكيفية إيقاف التشغيل الخاطئ.</p>
+<h2 id="experience-patterns">أنماط مشتركة في التجربة</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>لحظة سعيدة</th>
+<th>لماذا تنجح</th>
+<th>لحظة مزعجة</th>
+<th>نقطة التصميم</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ينتظر صمت التفكير</td>
+<td>شعور بالأمان لعدم الاستعجال</td>
+<td>يبدأ الكلام عند صمت قصير</td>
+<td>الحكم على معنى الصمت</td>
+</tr>
+<tr>
+<td>إشارات صوتية مثل «أها، أها»</td>
+<td>شعور بأنك مسموع</td>
+<td>إشارات كثيرة جدًا / آلية</td>
+<td>التكرار والتوقيت</td>
+</tr>
+<tr>
+<td>يمكن المقاطعة بالصوت للتصحيح</td>
+<td>القيادة بيدك</td>
+<td>لا يمكن المقاطعة وتُجبر على السماع حتى النهاية</td>
+<td>كشف المقاطعة وسرعة الإيقاف</td>
+</tr>
+<tr>
+<td>تستمر المحادثة أثناء البحث</td>
+<td>يختفي وقت الانتظار</td>
+<td>تنحرف نتيجة الخلفية عن المحادثة</td>
+<td>التفويض ومشاركة السياق</td>
+</tr>
+<tr>
+<td>الصوت والشخصية مستقرّان</td>
+<td>يمكن تذكّره طرفًا مقابلًا</td>
+<td>يصبح الصوت شخصًا آخر بالتحديث</td>
+<td>هوية الصوت مواصفة</td>
+</tr>
+<tr>
+<td>يلتقط صوتك حتى في الضوضاء</td>
+<td>يمكن استخدامه خارج المنزل</td>
+<td>يستجيب لأصوات الآخرين أو التلفاز</td>
+<td>فصل المتحدثين وإزالة الصدى</td>
+</tr>
+</tbody>
+</table></div>
+<p>باختصار، لا تُحسم جودة التجربة الصوتية بـ«الذكاء × جودة الصوت» فقط. فقد زادت محاور تقييم لم تكن في النص: <strong>التوقيت، وطريقة المقاطعة، والقدرة على الانتظار، واستقرار الصوت</strong>.</p>
+<h2 id="fact-check">التحقق من الحقائق: التحقق من الأرقام والادعاءات</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="numbers-image"><figcaption class="kizi-figure-title">أرقام «نسبة الأتمتة» لا يمكن مقارنتها كما هي</figcaption><img class="kizi-figure-image" src="/figure-assets/e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f.png" alt="رسم أعمدة: IVRy ‏90%، محادثة Klarna ‏80%، PLAGE ‏78%، SMBC Olive ‏72%، Mitsui Direct ‏52.7%، تدخل Taco Bell ‏30%. التعريفات تختلف." width="2194" height="1072" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">الشكل 6: أرقام الأتمتة: IVRy ‏90%، محادثة Klarna ‏80%، PLAGE ‏78%، SMBC Olive ‏72%، Mitsui Direct ‏52.7%، تدخل الإنسان في Taco Bell نحو 30%. المقامات تختلف؛ لا ترتيب. الشكل الأصلي.</figcaption></figure>
+<p>قيم الشكل 6 هي: نسبة أتمتة الاستجابة الأولية لدى IVRy×Unimat 90%، ونسبة تولي Klarna (الدردشة) في 2025 هي 80%، وأتمتة الاستجابة الهاتفية في 18 متجر PLAGE الرائدة 78%، وإتمام استفسارات SMBC Olive بالذكاء الاصطناعي وحده 72%، ونسبة الحل خارج ساعات العمل لدى Mitsui Direct للتأمين 52.7%، ونسبة تدخل الإنسان لدى Taco Bell نحو 30% (40 حالة تحقيق سرية في يناير 2025. وكلما انخفضت زادت الأتمتة). وباستثناء Taco Bell فهي قيم تعلنها كل شركة، ولاختلاف التعريفات انظر الجدول أدناه.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>الادعاء</th>
+<th>الحكم</th>
+<th>الأساس وكيفية القراءة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>يستطيع GPT-Live التحدث وهو يستمع</td>
+<td>مؤكد رسميًا</td>
+<td>تذكر OpenAI رسميًا full-duplex والتفويض (delegation). ويشرح المقال التقني أيضًا إخراج كاشف الأدوار من المسار الصوتي.</td>
+</tr>
+<tr>
+<td>يتحدث 150 مليون شخص أسبوعيًا مع ChatGPT بالصوت</td>
+<td>إعلان شركة</td>
+<td>إعلان OpenAI. وهو مجموع Voice وDictation (الإدخال الصوتي)، وليس كلهم في وضع المحادثة.</td>
+</tr>
+<tr>
+<td>تحل SMBC نسبة 72% من المكالمات بالذكاء الاصطناعي</td>
+<td>دقيق بشروط</td>
+<td>المقام هو الاستفسارات المستهدفة المتعلقة بـ Olive. وليس كل مكالمات البنك. وتفاصيل الفترة وطريقة العد محدودة في المواد المعلنة.</td>
+</tr>
+<tr>
+<td>أتمتة Yakiniku King 150 ألف حالة شهريًا</td>
+<td>إعلان شركة</td>
+<td>إعلان الشركة المقدّمة. 230 متجرًا ونحو 150 ألف حالة شهريًا هو حجم نطاق الأتمتة وليس نسبة إتمام.</td>
+</tr>
+<tr>
+<td>يحل الذكاء الاصطناعي لدى Klarna محل عمل 700 شخص</td>
+<td>سهل إساءة فهمه</td>
+<td>تقدير شركة يتعلق أساسًا بالتعامل عبر الدردشة. والاستشهاد به بوصفه إنجاز ذكاء اصطناعي صوتي غير دقيق.</td>
+</tr>
+<tr>
+<td>Sesame Maya كامل الازدواج</td>
+<td>غير دقيق</td>
+<td>تجربة العرض طبيعية، لكن CSM المنشور نموذج توليد صوتي وبنية المحادثة غير منمذجة بحسب شرح الشركة.</td>
+</tr>
+<tr>
+<td>Cotomo مليونان</td>
+<td>إعلان شركة</td>
+<td>إعلان مليوني «مستخدم» وإعلان مليون «تثبيت» مؤشران مختلفان. وفي كتابة وقت البدء أيضًا تذبذب بين المواد.</td>
+</tr>
+<tr>
+<td>خفف ElliQ الوحدة لدى 94%</td>
+<td>إفادة ذاتية</td>
+<td>إفادة مشاركين في برنامج الولاية. بلا مجموعة ضابطة. وفي القيم المعلنة لعدد المحادثات تذبذب أيضًا (41 مرة / 48 مرة).</td>
+</tr>
+<tr>
+<td>استجابة 232ms بمستوى الإنسان</td>
+<td>قيمة مثالية</td>
+<td>حديث عن أدنى قيمة عند إعلان GPT-4o. وتتغير التجربة الفعلية بحسب الخط والجهاز والازدحام.</td>
+</tr>
+<tr>
+<td>Alexa+ في اليابان 3,000 ين شهريًا</td>
+<td>قائم على التقارير</td>
+<td>تقارير متعددة عن بدء الوصول المبكر في 29 أكتوبر 2026، ولا رسوم إضافية على Prime. تحقق من الرسوم الرسمية في أحدث عرض رسمي.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ثلاثة أسئلة لقراءة الأرقام:</strong> ① ما المقام (كل الحالات أم عدد مضيّق مستهدف) ② ما تعريف الإتمام (مجرد عدم التوصيل بإنسان أم الحل) ③ إعلان من هذا (الشركة المدخلة أم البائع أم تحقيق طرف ثالث). وبهذه الثلاثة يمكن فرز معظم عبارات دعاية الذكاء الاصطناعي الصوتي.</p>
+<h2 id="risks">المخاطر: مشكلات تزداد كلما أصبح الصوت طبيعيًا</h2>
+<h3 id="fraud">الاحتيال: لم يعد «الصوت هو الشخص نفسه»</h3>
+<p>تحذر FTC الأمريكية من احتيال ينسخ صوت أحد أفراد العائلة من مقطع صوتي قصير ويتظاهر بحالة طارئة. وفي اليابان أيضًا تنشر شرطة العاصمة تحذيرًا بشأن المكالمات الهاتفية ومكالمات الفيديو التي تعيد إنتاج الصوت والوجه بالذكاء الاصطناعي لانتحال صفة ضابط شرطة أو قريب وغيرهما. والتدبير إجراء أكثر منه حكمًا تقنيًا. <strong>إذا ظهر حديث عن المال فأغلق، واتصل برقم تعرفه بنفسك. وحدد كلمة سر عائلية.</strong></p>
+<h3 id="dependence">الاعتماد والعلاقة: نور رفيق الذكاء الاصطناعي وظله</h3>
+<p>في أبحاث مثل Replika، تأكد أيضًا وجود مستخدمين يقوى تعلقهم بينما يشعرون بدعم عاطفي. ويميل الصوت إلى أن يُشعر بقرب أكبر من النص. ولهذا تحديدًا يُسأل في خدمات الرفيق عن الجمع بين قيمة «يمكن التحدث في أي وقت» وتصميم لا يحل محل العلاقات الإنسانية الواقعية.</p>
+<h3 id="privacy-responsibility">الخصوصية والمسؤولية</h3>
+<p>لا يشمل الصوت المحتوى فقط، بل الحالة الصحية والمشاعر وأصوات من حولك أيضًا. وينبغي قبل الاستخدام التحقق من مدة حفظ التسجيل، ووجود استخدام للتعلم من عدمه، وموافقة من حولك. وإذا قدّم الذكاء الاصطناعي في استقبال المكالمات إرشادًا خاطئًا، فالمسؤولية على الشركة المدخلة. وكلما كان المجال لا ينتهي بقول «قال الذكاء الاصطناعي»، زادت أهمية التسليم إلى إنسان والتسجيل.</p>
+<h2 id="checklist">قائمة التحقق للتجربة والاختيار</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>الاستخدام</th>
+<th>المرشح للتجربة أولًا</th>
+<th>نقاط النظر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تبادل الأفكار والمحادثة الإنجليزية</td>
+<td>ChatGPT Voice / Gemini Live</td>
+<td>هل يمكن مقاطعته، هل ينتظر، هل الصوت الياباني مستقر</td>
+</tr>
+<tr>
+<td>الاستشارة أثناء الإظهار</td>
+<td>Gemini Live (الكاميرا ومشاركة الشاشة)</td>
+<td>تأخير الصورة، وطريقة الكلام عند الوصف الخاطئ</td>
+</tr>
+<tr>
+<td>الدردشة والمرافقة</td>
+<td>Cotomo</td>
+<td>طبيعية الإشارات الصوتية، وذاكرة الموضوعات، ونطاق الرسوم</td>
+</tr>
+<tr>
+<td>مكالمة مع شخصية</td>
+<td>Character.AI</td>
+<td>طريقة المقاطعة (النقر أم الصوت)، وقيود السن</td>
+</tr>
+<tr>
+<td>تشغيل المنزل</td>
+<td>Alexa+</td>
+<td>الأجهزة المدعومة، والتمييز بين أصوات العائلة، وشروط الرسوم</td>
+</tr>
+<tr>
+<td>استقبال مكالمات العمل</td>
+<td>ذكاء اصطناعي هاتفي مثل IVRy</td>
+<td>تعريف نسبة الإتمام، والتسليم إلى إنسان، والتسجيل والسجلات</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>اختبار 5 دقائق:</strong> ① قاطع في المنتصف بقول «انتظر قليلًا، تصحيح» ② فكّر 10 ثوانٍ واصمت ③ تحدث والتلفاز يعمل ④ قل أسماء أعلام وأرقامًا ⑤ اطلب «قل إنك لا تعرف ما لا تعرفه» ثم اسأل عما لا يعرفه. وبهذه الخمسة يُعرف أكثر مما في عبارات الدعاية.</p>
+<h2 id="conclusion">الخاتمة</h2>
+<p>يتحول الذكاء الاصطناعي الصوتي من آلة ترد إلى طرف مقابل يحمل تدفق المحادثة. لكن ما يحسم الانتشار فعلًا ليس الإشارات الصوتية الطبيعية وحدها. بل تقسيم العمل الذي يتقدم بالبحث في الخلفية، والتسليم إلى إنسان عند الفشل، واستقرار عدم تغيّر الصوت، والإعلان الصادق عن الأرقام.</p>
+<p>حين ترى خدمة صوتية جديدة تاليًا، قبل أن تدهشك طبيعية العرض اسأل هكذا. <strong>«هل يمكن مقاطعته؟ هل يستطيع الانتظار؟ هل يستطيع القول إنه لا يعرف؟ هل يستطيع التوصيل بإنسان؟»</strong> فتلك الإجابة تُظهر الجيل الحقيقي لتلك الخدمة.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-gpt-live/">OpenAI, “Introducing GPT-Live”</a> — إعلان OpenAI الرسمي</li>
+<li><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI, “How we built a realtime system for responsive voice AI in six months”</a> — مقال OpenAI التقني الرسمي</li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">Google, “Gemini Live becomes a proactive personal agent”</a> — مدونة Google الرسمية، 2026-12-14</li>
+<li><a href="https://www.smfg.co.jp/dx_link/article/7000.html">SMBCグループ DX-link「SMBCグループのAIトランスフォーメーション」</a> — إعلان مجموعة SMBC</li>
+<li><a href="https://www.aiworker.jp/case-study/voice_agent">AI Shift / AI Worker導入事例（焼肉きんぐ）</a> — إعلان الشركة المقدّمة</li>
+<li><a href="https://prtimes.jp/main/html/rd/p/000000022.000123714.html">Starley, Cotomo 200万ユーザー突破（PR TIMES）</a> — إعلان شركة</li>
+<li>Duolingo Blog, Video Call with Lily / Duolingo Max — مدونة Duolingo الرسمية</li>
+<li>Be My Eyes, GPT-Live-1.2連携発表（2026-12-18） — إعلان Be My Eyes</li>
+<li>New York State Office for the Aging, ElliQ program data (2026) — بيانات معلنة من ولاية نيويورك</li>
+<li>FTC consumer alert on AI voice cloning scams; 警視庁「巧妙化するサイバー脅威とAIの悪用」 — تحذير هيئات عامة</li>
+<li>SNS上の体験談（Threads / Facebook、2026年7〜12月のGPT-Live・Gemini Live利用投稿）を要約して参照 — قصص تجارب شخصية</li>
+</ul>
+<p><em>ملاحظة: قيم الشركات المعلنة تستند إلى تعريفات كل شركة. ومن أشكال هذا المقال، خريطة أمثلة الاستخدام وشكل «التوقيت بين الأدوار» مخططان توضيحيان وليسا بيانات مقاسة. وتتغير الرسوم ونطاق التقديم، فتحقق من المعلومات الرسمية قبل الاستخدام.</em></p>
+</template>
+<template data-article-translation="de">
+<h2 id="key-points">Kernpunkte</h2>
+<ul>
+<li>Was die Erfahrung mit Sprach-KI verändert hat, ist nicht nur die Natürlichkeit der Stimme, sondern die Steuerung der „Pausen“: wann sie zu sprechen beginnt, wann sie schweigt und wie sie sich unterbrechen lässt. Der neue Typ des Full-Duplex (Vollduplex) spricht, während er zuhört, gibt Hörersignale und wartet, wenn das Gegenüber nachdenkt.</li>
+<li>„Sprechen“ und „Denken“ wurden arbeitsteilig getrennt. Das Sprachmodell an der Oberfläche unterbricht das Gespräch nicht, während das Frontier-Modell im Hintergrund Suche, Schlussfolgern und Arbeit übernimmt; so beginnen sich die Leichtigkeit eines Plauderns und die Klugheit einer Recherche zu verbinden.</li>
+<li>Das Hauptfeld der Verbreitung ist weniger das spektakuläre Plaudern als das unscheinbare Telefon. Telefonannahme bei Banken, Gastronomie und Versicherungen, Dokumentation von Arztbesuchen, Übersetzung, visuelle Unterstützung und Ähnliches verbreiten sich von Orten aus, an denen ein Fehler wieder gutzumachen ist und Ergebnisse gezählt werden können.</li>
+<li>Veröffentlichte Zahlen unterscheiden sich je nach Fall in Nenner und Definition. Die 72 % der SMBC haben die betroffenen Anfragen rund um Olive als Nenner, und die rund 150.000 Fälle pro Monat bei Yakiniku King sind der Umfang der Automatisierung, nicht die Abschlussquote. Zahlen lassen sich nicht einfach in eine Rangfolge bringen.</li>
+<li>Als Nächstes sollte man weniger auf die Natürlichkeit der Demo als auf die Übergabe achten. „Lässt sie sich unterbrechen? Kann sie warten? Kann sie sagen, dass sie etwas nicht weiß? Kann sie an einen Menschen weiterleiten?“ – das zeigt die wahre Generation eines Dienstes.</li>
+</ul>
+<p>Basierend auf öffentlich zugänglichen Informationen mit Stand vom 31. Dezember 2026. Offizielle Ankündigungen, von Unternehmen veröffentlichte Werte und persönliche Erfahrungsberichte werden unterschieden, und Zahlen werden mit ihrem Nenner angegeben.</p>
+<h2 id="what-changed">Geändert hat sich weniger die „Stimme“ als die „Pause“</h2>
+<p>Wer die Entwicklung der Sprach-KI nur als „Die Stimme ist menschenähnlicher geworden“ begreift, verfehlt den Kern. Was die Erfahrung tatsächlich verändert hat, ist die Steuerung des Gesprächs: <strong>wann sie zu sprechen beginnt, wann sie schweigt und wie sie sich unterbrechen lässt</strong>.</p>
+<p><strong>Fazit 1. Die Kontrolle über das Gespräch hat sich verschoben.</strong> Der alte Typ folgte einem Wechsel: „Du sprichst zu Ende → die KI antwortet“. Der neue Typ des Full-Duplex (Vollduplex) spricht, während er zuhört, gibt Hörersignale und wartet, wenn das Gegenüber nachdenkt. OpenAI erklärt zu GPT-Live, es könne „sprechen, während es zuhört“ und entscheide „mehrmals pro Sekunde, ob es sprechen, zuhören oder anhalten soll“.</p>
+<p><strong>Fazit 2. „Sprechen“ und „Denken“ wurden arbeitsteilig getrennt.</strong> Das Sprachmodell an der Oberfläche unterbricht das Gespräch nicht, während das Frontier-Modell im Hintergrund Suche, Schlussfolgern und Arbeit übernimmt. Deshalb beginnen sich die Leichtigkeit eines Plauderns und die Klugheit einer Recherche zu verbinden.</p>
+<p><strong>Fazit 3. Das Hauptfeld der Verbreitung ist weniger das spektakuläre Plaudern als das unscheinbare Telefon.</strong> Telefonannahme bei Banken, Gastronomie und Versicherungen, Dokumentation von Arztbesuchen, Übersetzung, visuelle Unterstützung. Sie verbreiten sich von Orten aus, an denen ein Fehler wieder gutzumachen ist und Ergebnisse gezählt werden können.</p>
+<p>Auch die Größenordnung hat sich verändert. Laut OpenAI sprechen jede Woche über 150 Millionen Menschen per Stimme oder Spracheingabe mit ChatGPT. Google veröffentlichte, dass die tägliche Nutzerzahl von Gemini Live sich innerhalb eines halben Jahres verdoppelt habe und die Antworten mehr als 30 % schneller geworden seien. Beides sind von den Unternehmen selbst veröffentlichte Werte, aber die Annahme „Sprache ist eine Nische“ gilt nicht mehr.</p>
+<h2 id="use-map">Gesamtkarte der Anwendungsbeispiele</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="use-map-image"><figcaption class="kizi-figure-title">Karte der Anwendungsbeispiele: Je freier man sprechen kann, desto wichtiger wird das Design des Scheiterns</figcaption><img class="kizi-figure-image" src="/figure-assets/758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad.png" alt="Anwendungskarte: horizontale Achse Gesprächsfreiheit, vertikale Achse Fehlerkosten. Medizin, Patientenbetreuung, Sehhilfe, Altenpflege und Telefonannahme oben; Sprachenlernen unten." width="2193" height="1193" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 1: Schematische Karte nach Gesprächsfreiheit und Fehlerkosten. Positionen sind Einordnung des Autors, keine Messwerte. Originalabbildung.</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Repräsentative Beispiele</th>
+<th>Wert, den Menschen spüren</th>
+<th>Hauptfehler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alltagsassistent</td>
+<td>ChatGPT Voice (GPT-Live), Gemini Live</td>
+<td>Beratung, wenn die Hände nicht frei sind, Sparringspartner</td>
+<td>Unterbricht / kann nicht warten, Veränderung der Stimme</td>
+</tr>
+<tr>
+<td>Telefonannahme</td>
+<td>SMBC AI Operator, Yakiniku King, IVRy</td>
+<td>Keine Wartezeit, 24 Stunden</td>
+<td>Verwechselt das Anliegen, verbindet nicht mit einem Menschen</td>
+</tr>
+<tr>
+<td>Bestellung im Geschäft</td>
+<td>Taco Bell, (Rückzug) McDonald's × IBM</td>
+<td>Entlastung bei Warteschlangen und Personalmangel</td>
+<td>Lärm, komplexe Bestellungen, Dialekt</td>
+</tr>
+<tr>
+<td>Medizin</td>
+<td>Abridge (Dokumentation), Hippocratic AI (telefonische Betreuung)</td>
+<td>Der Arzt schaut den Patienten an, nicht den Bildschirm</td>
+<td>Dokumentationsfehler, Überschreiten der Grenze zur Diagnose</td>
+</tr>
+<tr>
+<td>Übersetzung</td>
+<td>DeepL Voice, Meta AI Glasses, Gemini Live Translate</td>
+<td>In Besprechung und auf Reisen sofort verständlich</td>
+<td>Verzögerung, Eigennamen, Sprechertrennung</td>
+</tr>
+<tr>
+<td>Lernen und Unterstützung</td>
+<td>Duolingo Video Call, Be My Eyes</td>
+<td>Übungspartner ohne Scham, sofortige visuelle Beschreibung</td>
+<td>Einer falschen Beschreibung glauben</td>
+</tr>
+<tr>
+<td>Begleiter</td>
+<td>Cotomo, Character.AI, Sesame, ElliQ</td>
+<td>Linderung von Einsamkeit, Gesprächspartner</td>
+<td>Abhängigkeit, Gefühl des Verlusts einer Beziehung</td>
+</tr>
+<tr>
+<td>Zuhause</td>
+<td>Alexa+ (Japan: Early Access im Oktober 2026)</td>
+<td>Haushaltsgeräte und Termine mit vagen Formulierungen steuern</td>
+<td>Fehlfunktion, Unterscheidung der Stimmen der Familie</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="timeline-image"><figcaption class="kizi-figure-title">2023 bis 2026: von der Demo zur Umsetzung in Telefon und Alltag</figcaption><img class="kizi-figure-image" src="/figure-assets/71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc.png" alt="Zeitleiste der Sprach-KI. Sie zeigt den Verlauf von 2023 bis 2026; 2024 standen Demos und Experimente im Vordergrund, 2026 fällt die Umsetzung in Telefon und Alltag auf" width="2192" height="908" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 2: Verlauf von 2023 bis 2026. 2024 standen Demos und Experimente im Vordergrund, 2026 fällt die Umsetzung in Telefon und Alltag auf. Die Abbildung aus dem Ausgangsmaterial wird unverändert gezeigt.</figcaption></figure>
+<h2 id="mechanism">Entwicklung der Funktionsweise: drei Generationen und Arbeitsteilung</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="generations-image"><figcaption class="kizi-figure-title">Drei Generationen der Sprach-KI: vom Staffellauf zum überlappenden Gespräch</figcaption><img class="kizi-figure-image" src="/figure-assets/a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b.png" alt="Drei Generationen: Kaskade verarbeitet Erkennung, LLM und Synthese nacheinander; rundenbasiertes S2S bleibt Wechselrede; Full-Duplex hört beim Sprechen zu und denkt im Hintergrund." width="2192" height="911" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 3: Generation 1 Kaskade, Generation 2 rundenbasiertes Speech-to-Speech, Generation 3 Full-Duplex. Originalabbildung.</figcaption></figure>
+<p>Die <strong>erste Generation</strong> macht aus Sprache per Spracherkennung Text, ein LLM antwortet, und die Sprachsynthese liest vor. Man kann ein kluges Modell nutzen, aber das Zittern der Stimme und Zögern gehen bei der Verschriftlichung verloren, und die Verarbeitung ist seriell und daher langsam. Die <strong>zweite Generation</strong> versteht und erzeugt Sprache direkt, ist daher schnell und bewahrt Ausdruck, folgt aber noch dem Wechsel und unterbrach bisweilen, weil sie Schweigen fälschlich als „Ende des Sprechens“ deutete. OpenAI selbst nennt diese beiden Punkte als Schwächen des alten Verfahrens.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="gap-image"><figcaption class="kizi-figure-title">Wie sich die „Pausen“ überlagern</figcaption><img class="kizi-figure-image" src="/figure-assets/91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099.png" alt="Schema der „Pausen“ im Gespräch. Bei Full-Duplex überlagern sich Hörersignale und Unterbrechungen mit der Äußerung des Gegenübers" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 4: Schematische Darstellung der Überlagerung der „Pausen“. Bei Full-Duplex überlagern sich Hörersignale und Unterbrechungen mit der Äußerung. Es ist ein Schema, keine Messwerte. Die Abbildung aus dem Ausgangsmaterial wird unverändert gezeigt.</figcaption></figure>
+<p>Die <strong>dritte Generation</strong> lässt Ein- und Ausgabe gleichzeitig weiterlaufen. Hier wirkt die Arbeitsteilung.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="delegation-image"><figcaption class="kizi-figure-title">Arbeitsteilung zwischen Sprech- und Denkzuständigkeit (Delegation)</figcaption><img class="kizi-figure-image" src="/figure-assets/a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365.png" alt="Abbildung der Delegation. Das Sprachmodell im Frontend hält das Gespräch aufrecht und delegiert schwere Arbeit wie Suche und tiefes Schlussfolgern an ein Modell im Backend" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 5: Das Sprachmodell im Frontend hält das Gespräch aufrecht und delegiert schwere Arbeit ans Backend (Delegation). Die Abbildung aus dem Ausgangsmaterial wird unverändert gezeigt.</figcaption></figure>
+<p>GPT-Live delegiert Suche und tiefes Schlussfolgern an ein Modell im Hintergrund (bei der Ankündigung die GPT-5.5-Serie) und führt das Gespräch fort, bis das Ergebnis zurückkommt. Auch Gemini Live bewegte sich mit dem Update im Dezember 2026 in die Richtung, während des Sprechens mehrere Aufgaben parallel zu verarbeiten und nach dem Auflegen weiterzuarbeiten und zu benachrichtigen. Mit anderen Worten: Die Wettbewerbsachse verschiebt sich von der „Natürlichkeit der Stimme“ zur <strong>„Fähigkeit, während des Sprechens Arbeit voranzubringen“</strong>.</p>
+<p><strong>Hinweis zu Begriffen:</strong> Auch wenn „Echtzeit“ oder „unterbrechbar“ geschrieben steht, gibt es in Wirklichkeit Verfahren, bei denen man per Knopf anhält, oder Verfahren, die nur an Satzgrenzen anhalten. Der Anruf bei Character.AI ist so gestaltet, dass man per Tippen unterbricht, und unterscheidet sich von Full-Duplex, bei dem man mit der Stimme überlagernd unterbricht. Sesames Maya-Demo wurde wegen ihrer Natürlichkeit zum Thema, aber das veröffentlichte CSM selbst ist ein Modell zur Spracherzeugung, das „einen gegebenen Satz im Kontext spricht“, und die Gesprächsstruktur selbst ist nicht modelliert, wie das Unternehmen einräumt. Die Natürlichkeit der Erfahrung und die Bezeichnung des Mechanismus muss man getrennt betrachten.</p>
+<h2 id="services">Vertiefung realer Dienste</h2>
+<h3 id="daily">Alltag: ChatGPT und Gemini, die Realität der japanischen Erfahrung</h3>
+<p>Nach dem Erscheinen von GPT-Live im Juli 2026 folgten in japanischen sozialen Medien Überraschungsreaktionen wie „Es ist, als spräche man am Telefon mit einem Menschen“ und „Die Pausen sind natürlich“. Andererseits sieht man im Dezember auch Beiträge der Verunsicherung wie „Die Stimme hat sich verändert“ und „Es gibt nur noch den Live-Modus“ sowie Beiträge, die die Verständlichkeit der japanischen Stimme vergleichen. Hier liegt ein sprach-KI-spezifisches Problem. <strong>Die Stimme ist zugleich UI und Persönlichkeit</strong>; ändert sich die Stimmqualität durch ein Modell-Update, fühlt es sich selbst bei Leistungssteigerung an wie „eine andere Person geworden“.</p>
+<p>Die Muster der Erfahrungsberichte sind gemeinsam. Erfreulich ist, dass sie das nachdenkliche Schweigen abwartet, dass man sie mittendrin mit „Moment mal“ unterbrechen kann und dass sie als Übungspartner für englische Konversation immer wieder mitmacht. Unzufriedenheit betrifft umgekehrt, dass sie an lauten Orten auf die Stimmen anderer reagiert, dass die Zusammenfassung bei langem Sprechen abdriftet, sowie Akzent und Lesung von Eigennamen im Japanischen.</p>
+<p>Gemini Live kombiniert Kamera und Bildschirmfreigabe, und „Sprechen, während man etwas zeigt“ ist seine Stärke. Es wird berichtet, dass am 16. Dezember 2026 das erste Full-Duplex-Modell „Gemini Live Duplex 1“, das sieht, hört und gleichzeitig spricht, sowie „Gemini Live 1“ für praktische Arbeit angekündigt wurden. Duplex 1 wird jedoch hauptsächlich für Entwickler bereitgestellt, und man sollte es besser nicht mit der Gemini-Live-Erfahrung allgemeiner Nutzer gleichsetzen.</p>
+<h3 id="phone-japan">Japanisches Telefon: Bank und Yakiniku-Restaurant zeigen den „unscheinbaren Favoriten“</h3>
+<p>Die Sumitomo Mitsui Banking Corporation führte im Februar 2026 für telefonische Anfragen zum umfassenden Finanzdienst Olive für Privatkunden einen rund um die Uhr verfügbaren AI Operator ein. Nach der Veröffentlichung der SMBC Group <strong>löst er 72 % der betroffenen Anfragen ohne menschliches Zutun</strong>, und die Antwortqualität soll nicht hinter der menschlichen zurückstehen. Wichtig ist der Nenner: Das sind nicht alle Telefonate der Bank, sondern die betroffenen Anfragen rund um Olive.</p>
+<p>Bei Yakiniku King automatisierte AI Worker VoiceAgent in 230 Geschäften landesweit rund 150.000 Telefonfälle pro Monat, wie der Anbieter AI Shift ankündigte. Betroffen sind Wartelisten, Reservierungen ab dem nächsten Tag und Anfragen. Auch hier steht nicht geschrieben, dass „alle 150.000 Fälle allein von der KI abgeschlossen wurden“. <strong>Die Zahl der Automatisierungsfälle und die Abschlussquote sind verschiedene Dinge</strong>.</p>
+<p>Dennoch ist die Richtung klar. Beim Telefon kann das Gegenüber keinen Bildschirm sehen, Wartezeit wird unmittelbar zu Unzufriedenheit, und Anliegen lassen sich leicht standardisieren. Es ist der Ort, an dem sich der Wert von Sprach-KI am leichtesten zählen lässt.</p>
+<h3 id="stores">Geschäfte: Rückzug von McDonald's und Ausweitung von Taco Bell</h3>
+<p>McDonald's beendete 2024 das mit IBM vorangetriebene Experiment zur Sprachbestellung im Drive-through. Fehler durch Lärm, Akzente und komplexe individuelle Bestellungen fielen auf, und dass sie sich per Video verbreiteten, war ebenfalls schmerzhaft. Taco Bell hingegen weitete Sprach-KI auf mehrere Hundert Geschäfte aus. Allerdings gibt es auch einen Bericht, wonach bei 40 verdeckten Untersuchungen im Januar 2025 in rund 30 % ein Mensch eingriff. Es ist ein typisches Beispiel dafür, dass man „Zahl der eingeführten Geschäfte“ und „Anteil, der ohne Menschen abgeschlossen wird“ getrennt lesen sollte.</p>
+<h3 id="medical">Medizin: „Zuhörende KI“ setzte sich vor „sprechender KI“ durch</h3>
+<p>Ambient-Dokumentation (Umgebungsdokumentation) wie Abridge hört das Gespräch zwischen Arzt und Patient und erstellt einen Entwurf der Krankenakte. Der Wert liegt nicht darin, dass der Gesprächspartner des Patienten durch KI ersetzt wird, sondern darin, dass <strong>der Arzt vom Bildschirm befreit wird</strong>. Hippocratic AI umgekehrt führt oder entgegennimmt Telefonate, die nicht in die Diagnose eingreifen, etwa Termine, Betreuung nach Entlassung und Hinweise auf Vorsorgeuntersuchungen. In der Medizin wird weniger „frei sprechen zu können“ als „die Linie, die nicht überschritten werden darf“ zum Zentrum des Designs.</p>
+<h3 id="translation">Übersetzung: Besprechung und Brille</h3>
+<p>DeepL Voice übersetzt Äußerungen in Besprechungen nahezu in Echtzeit als Untertitel und Sprache. Meta AI Glasses lassen einen die Übersetzung eines Gesprächs von Angesicht zu Angesicht am Ohr hören. Der Schlüssel der Erfahrung ist nicht nur die Übersetzungsgenauigkeit, sondern <strong>wer gesprochen hat, wie groß die Verzögerung ist und ob es mit der eigenen Stimme zurückkommt</strong>. Ist die Verzögerung groß, bricht der Rhythmus des Gesprächs selbst bei Genauigkeit zusammen.</p>
+<h3 id="learning-support">Lernen und visuelle Unterstützung: Übung mit niedrigen Fehlerkosten, Unterstützung mit hohen</h3>
+<p>Im Video Call von Duolingo Max spricht man mit der Figur Lily in der Lernsprache, und sie erinnert sich auch an das vorige Thema. Der Wert liegt darin, Übung, die gegenüber Menschen peinlich wäre, immer wieder machen zu können.</p>
+<p>Be My Eyes, eine App, die sehbehinderte Menschen mit Freiwilligen verbindet, fügte 2023 eine visuelle Beschreibung durch KI (Be My AI) hinzu. Im Dezember 2026 wurde die Richtung angekündigt, sie mit einem Live-Sprachmodell zu kombinieren und in Echtzeit über das Kamerabild zu sprechen. Hier hängt eine falsche Beschreibung unmittelbar mit Sicherheit zusammen, daher werden „Kann sie sagen, dass sie etwas nicht weiß?“ und „Kann sie an einen Menschen weiterleiten?“ wichtiger als Natürlichkeit.</p>
+<h3 id="companion">Begleiter: Cotomo, Character.AI, ElliQ</h3>
+<p>Das japanische Cotomo überschritt ohne Werbung 1 Million Installationen und wurde später mit über 2 Millionen Nutzern veröffentlicht. Es ist auf „Plaudern“ spezialisiert, das Hörersignale und Pausen betont; Wert ist eher Beistand als Recherche. Character.AI wurde für die Erfahrung unterstützt, mit einer Lieblingsfigur telefonieren zu können.</p>
+<p>ElliQ für ältere Menschen gab in einem Programm des Bundesstaates New York in 2026 veröffentlichten Daten an, dass 94 % eine Linderung des Einsamkeitsgefühls und 97 % eine Verbesserung des Wohlbefindens selbst berichteten. Allerdings ist es keine klinische Studie mit Kontrollgruppe, sondern Selbstauskunft der Teilnehmenden, und die veröffentlichten Werte zur Zahl der Dialoge pro Tag schwanken zwischen 41 und 48; das muss man mit Abschlag lesen.</p>
+<h3 id="home">Zuhause: Alexa+ landet in Japan</h3>
+<p>Es wird berichtet, dass Alexa+ am 29. Oktober 2026 in Japan in den Early Access startete; nach dem Early Access soll es für Prime-Mitglieder ohne Zusatzgebühr und für Nichtmitglieder für 3.000 Yen pro Monat sein. Zuhause wird weniger der genaue Befehl im Stil „Licht aus“ zum Wert als die Fähigkeit, eine vage Bitte wie „Mach es wie für einen Film“ im Kontext zu interpretieren. Umgekehrt sind die Fragen, wessen Stimme in der Familie es ist und wie man Fehlfunktionen stoppt, die Aufgaben.</p>
+<h2 id="experience-patterns">Gemeinsame Muster der Erfahrung</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Erfreulicher Moment</th>
+<th>Warum er wirkt</th>
+<th>Ärgerlicher Moment</th>
+<th>Designfrage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wartet das nachdenkliche Schweigen ab</td>
+<td>Beruhigung, nicht gedrängt zu werden</td>
+<td>Beginnt zu sprechen, wenn man kurz schweigt</td>
+<td>Deutung der Bedeutung des Schweigens</td>
+</tr>
+<tr>
+<td>Hörersignale wie „mhm, mhm“</td>
+<td>Gefühl, gehört zu werden</td>
+<td>Zu viele Hörersignale / mechanisch</td>
+<td>Häufigkeit und Timing</td>
+</tr>
+<tr>
+<td>Man kann mit der Stimme unterbrechen und korrigieren</td>
+<td>Die Kontrolle liegt bei einem selbst</td>
+<td>Lässt sich nicht unterbrechen, man muss bis zum Ende hören</td>
+<td>Erkennung der Unterbrechung und Anhaltegeschwindigkeit</td>
+</tr>
+<tr>
+<td>Während der Recherche geht das Gespräch weiter</td>
+<td>Wartezeit verschwindet</td>
+<td>Das Ergebnis im Hintergrund driftet vom Gespräch ab</td>
+<td>Delegation und gemeinsamer Kontext</td>
+</tr>
+<tr>
+<td>Stimme und Persönlichkeit sind stabil</td>
+<td>Man kann sie sich als Gegenüber merken</td>
+<td>Durch ein Update wird die Stimme zu einer anderen Person</td>
+<td>Identität der Stimme ist Spezifikation</td>
+</tr>
+<tr>
+<td>Greift die eigene Stimme auch bei Lärm auf</td>
+<td>Unterwegs nutzbar</td>
+<td>Reagiert auf Stimmen anderer oder TV</td>
+<td>Sprechertrennung und Echoentfernung</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kurz gesagt entscheidet sich die Qualität der Spracherfahrung nicht allein durch „Klugheit × Güte der Stimme“. Es kamen Bewertungsachsen hinzu, die es bei Text nicht gab: <strong>Pause, Art der Unterbrechung, Fähigkeit zu warten, Stabilität der Stimme</strong>.</p>
+<h2 id="fact-check">Faktencheck: Zahlen und Behauptungen prüfen</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="numbers-image"><figcaption class="kizi-figure-title">Zahlen zur „Automatisierungsrate“ lassen sich nicht einfach vergleichen</figcaption><img class="kizi-figure-image" src="/figure-assets/e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f.png" alt="Balkendiagramm: IVRy 90 %, Klarna-Chat 80 %, PLAGE 78 %, SMBC Olive 72 %, Mitsui Direct 52,7 %, Taco Bell Eingreifen 30 %. Definitionen unterscheiden sich." width="2194" height="1072" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Abbildung 6: Automatisierungswerte: IVRy 90 %, Klarna-Chat 80 %, PLAGE 78 %, SMBC Olive 72 %, Mitsui Direct 52,7 %, Taco Bell menschliches Eingreifen ca. 30 %. Nenner differieren; keine Rangfolge. Originalabbildung.</figcaption></figure>
+<p>Die Werte in Abbildung 6 sind: Automatisierungsrate der Erstbearbeitung bei IVRy × Unimat 90 %, Anteil von Klarna (Chat) im Jahr 2025 80 %, Automatisierung der Telefonantwort in 18 vorangehenden PLAGE-Geschäften 78 %, Abschluss allein durch KI bei Olive-Anfragen der SMBC 72 %, Lösungsrate außerhalb der Geschäftszeiten bei Mitsui Direct General Insurance 52,7 %, Anteil menschlicher Eingriffe bei Taco Bell rund 30 % (40 verdeckte Untersuchungen im Januar 2025. Je niedriger, desto mehr Automatisierung). Außer Taco Bell sind es von den Unternehmen veröffentlichte Werte; zu den Unterschieden der Definitionen siehe die Tabelle unten.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Behauptung</th>
+<th>Urteil</th>
+<th>Grundlage und Lesart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-Live kann sprechen, während es zuhört</td>
+<td>Offiziell bestätigt</td>
+<td>OpenAI gibt offiziell Full-Duplex und Delegation (delegation) an. Auch in einem technischen Artikel wird erklärt, dass der Turn-Detektor aus dem Sprachpfad entfernt wurde.</td>
+</tr>
+<tr>
+<td>Jede Woche sprechen 150 Millionen Menschen per Stimme mit ChatGPT</td>
+<td>Unternehmensangabe</td>
+<td>Von OpenAI veröffentlicht. Es ist die Summe aus Voice und Dictation (Spracheingabe), und nicht alle sind im Gesprächsmodus.</td>
+</tr>
+<tr>
+<td>SMBC löst 72 % der Telefonate mit KI</td>
+<td>Unter Bedingungen korrekt</td>
+<td>Die betroffenen Anfragen rund um Olive sind der Nenner. Es sind nicht alle Telefonate der Bank. Details zu Zeitraum und Zählweise sind in den veröffentlichten Unterlagen begrenzt.</td>
+</tr>
+<tr>
+<td>Yakiniku King automatisiert 150.000 Fälle pro Monat</td>
+<td>Unternehmensangabe</td>
+<td>Ankündigung des Anbieters. 230 Geschäfte und rund 150.000 Fälle pro Monat sind der Umfang der Automatisierung, keine Abschlussquote.</td>
+</tr>
+<tr>
+<td>Bei Klarna ersetzt KI die Arbeit von 700 Menschen</td>
+<td>Leicht misszuverstehen</td>
+<td>Hauptsächlich eine Unternehmensschätzung zur Chat-Bearbeitung. Es als Ergebnis von Sprach-KI zu zitieren ist ungenau.</td>
+</tr>
+<tr>
+<td>Sesame Maya ist Full-Duplex</td>
+<td>Ungenau</td>
+<td>Die Demo-Erfahrung ist natürlich, aber das veröffentlichte CSM ist ein Modell zur Spracherzeugung, und die Gesprächsstruktur ist nicht modelliert, wie das Unternehmen erklärt.</td>
+</tr>
+<tr>
+<td>Cotomo hat 2 Millionen Menschen</td>
+<td>Unternehmensangabe</td>
+<td>Die Veröffentlichung von 2 Millionen „Nutzern“ und die von 1 Million „Installationen“ sind verschiedene Kennzahlen. Auch die Angabe zum Startzeitpunkt schwankt zwischen Unterlagen.</td>
+</tr>
+<tr>
+<td>Bei ElliQ linderte sich bei 94 % die Einsamkeit</td>
+<td>Selbstauskunft</td>
+<td>Angaben der Teilnehmenden eines staatlichen Programms. Keine Kontrollgruppe. Auch die veröffentlichten Werte zur Zahl der Dialoge schwanken (41 / 48).</td>
+</tr>
+<tr>
+<td>Mit 232 ms Antwort auf menschlichem Niveau</td>
+<td>Idealwert</td>
+<td>Es geht um einen Wert in der Größenordnung des Minimums bei der Ankündigung von GPT-4o. Die reale Erfahrung verändert sich mit Leitung, Gerät und Auslastung.</td>
+</tr>
+<tr>
+<td>Alexa+ Japan kostet 3.000 Yen pro Monat</td>
+<td>Berichtsbasiert</td>
+<td>Mehrere Berichte über Start des Early Access am 29. Oktober 2026 und keine Zusatzgebühr für Prime. Die offizielle Gebühr sollte man in der neuesten offiziellen Anzeige prüfen.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Drei Fragen zum Lesen von Zahlen:</strong> ① Was ist der Nenner (alle Fälle oder eine eingegrenzte Zahl betroffener Fälle)? ② Was ist die Definition des Abschlusses (nur nicht an einen Menschen weitergeleitet oder gelöst)? ③ Wessen Veröffentlichung ist es (einführendes Unternehmen, Verkäufer oder Drittuntersuchung)? Mit diesen drei lassen sich die meisten Werbesprüche zu Sprach-KI sortieren.</p>
+<h2 id="risks">Risiken: Probleme, die mit natürlicher werdender Stimme zunehmen</h2>
+<h3 id="fraud">Betrug: „Die Stimme ist die Person selbst“ gilt nicht mehr</h3>
+<p>Die US-amerikanische FTC warnt vor Betrug, bei dem aus einem kurzen Audioclip die Stimme eines Familienmitglieds kopiert und eine Notsituation vorgetäuscht wird. Auch in Japan veröffentlicht die Metropolitan Police Department Warnungen vor Telefon- und Videoanrufen, bei denen Stimme und Gesicht mit KI reproduziert werden und sich jemand als Polizist, Verwandter oder Ähnliches ausgibt. Die Gegenmaßnahme ist weniger technische Beurteilung als Verfahren. <strong>Kommt Geld zur Sprache, auflegen und die Nummer zurückrufen, die man selbst kennt. Ein Familien-Codewort festlegen.</strong></p>
+<h3 id="dependence">Abhängigkeit und Beziehung: Licht und Schatten der Begleiter-KI</h3>
+<p>In Studien zu Replika und Ähnlichem wurde bestätigt, dass manche Nutzer emotionale Unterstützung spüren, während sich zugleich die Bindung verstärkt. Sprache fühlt sich leichter intim an als Text. Gerade deshalb wird bei Begleiterdiensten gefragt, ob sich der Wert „jederzeit sprechen zu können“ mit einem Design verbinden lässt, das reale menschliche Beziehungen nicht ersetzt.</p>
+<h3 id="privacy-responsibility">Datenschutz und Verantwortung</h3>
+<p>Sprache enthält nicht nur den Inhalt, sondern auch körperliche Verfassung, Emotionen und die Stimmen umstehender Menschen. Aufbewahrungsdauer der Aufzeichnung, ob sie zum Lernen genutzt wird und die Einwilligung umstehender Menschen sollte man vor der Nutzung prüfen. Gibt die KI bei der Telefonannahme außerdem eine falsche Auskunft, liegt die Verantwortung beim einführenden Unternehmen. Je mehr ein Bereich nicht mit „Die KI hat es gesagt“ erledigt ist, desto wichtiger werden Übergabe an Menschen und Dokumentation.</p>
+<h2 id="checklist">Checkliste zum Ausprobieren und Auswählen</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Zuerst auszuprobierender Kandidat</th>
+<th>Worauf zu achten ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sparring und englische Konversation</td>
+<td>ChatGPT Voice / Gemini Live</td>
+<td>Lässt sie sich unterbrechen, wartet sie, ist die japanische Stimme stabil?</td>
+</tr>
+<tr>
+<td>Beratung, während man etwas zeigt</td>
+<td>Gemini Live (Kamera, Bildschirmfreigabe)</td>
+<td>Verzögerung des Bildes, Formulierung bei falscher Beschreibung</td>
+</tr>
+<tr>
+<td>Plaudern und Beistand</td>
+<td>Cotomo</td>
+<td>Natürlichkeit der Hörersignale, Erinnerung an Themen, Umfang der Kosten</td>
+</tr>
+<tr>
+<td>Anruf mit einer Figur</td>
+<td>Character.AI</td>
+<td>Art der Unterbrechung (Tippen oder Stimme), Altersbeschränkung</td>
+</tr>
+<tr>
+<td>Steuerung zu Hause</td>
+<td>Alexa+</td>
+<td>Unterstützte Geräte, Unterscheidung der Stimmen der Familie, Gebührenbedingungen</td>
+</tr>
+<tr>
+<td>Telefonannahme bei der Arbeit</td>
+<td>Telefon-KI wie IVRy</td>
+<td>Definition der Abschlussquote, Übergabe an Menschen, Aufzeichnung und Protokolle</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5-Minuten-Test:</strong> ① Mittendrin mit „Moment mal, Korrektur“ unterbrechen ② 10 Sekunden nachdenklich schweigen ③ Sprechen, während der Fernseher läuft ④ Eigennamen und Zahlen sagen ⑤ „Sag bitte, dass du etwas nicht weißt, wenn du es nicht weißt“ bitten und dann etwas Unbekanntes fragen. Mit diesen fünf erfährt man mehr als aus Werbesprüchen.</p>
+<h2 id="conclusion">Fazit</h2>
+<p>Sprach-KI verändert sich von einer Maschine, die antwortet, zu einem Gegenüber, das den Fluss des Gesprächs trägt. Was die Verbreitung wirklich entscheidet, sind jedoch nicht nur natürliche Hörersignale. Es sind die Arbeitsteilung, die Recherche im Hintergrund voranbringt, die Übergabe an Menschen bei einem Fehler, die Stabilität einer sich nicht verändernden Stimme und die ehrliche Veröffentlichung von Zahlen.</p>
+<p>Wenn du als Nächstes einen neuen Sprachdienst siehst, frage vor dem Staunen über die Natürlichkeit der Demo Folgendes. <strong>„Lässt sie sich unterbrechen? Kann sie warten? Kann sie sagen, dass sie etwas nicht weiß? Kann sie an einen Menschen weiterleiten?“</strong> Die Antwort zeigt die wahre Generation dieses Dienstes.</p>
+<h2 id="sources">Quellen</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-gpt-live/">OpenAI, “Introducing GPT-Live”</a> — Offizielle Ankündigung von OpenAI</li>
+<li><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI, “How we built a realtime system for responsive voice AI in six months”</a> — Offizieller technischer Artikel von OpenAI</li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">Google, “Gemini Live becomes a proactive personal agent”</a> — Offizieller Google-Blog, 2026-12-14</li>
+<li><a href="https://www.smfg.co.jp/dx_link/article/7000.html">SMBC Group DX-link „SMBCグループのAIトランスフォーメーション“</a> — Veröffentlichung der SMBC Group</li>
+<li><a href="https://www.aiworker.jp/case-study/voice_agent">AI Shift / AI Worker Einführungsbeispiel (Yakiniku King)</a> — Veröffentlichung des Anbieters</li>
+<li><a href="https://prtimes.jp/main/html/rd/p/000000022.000123714.html">Starley, Cotomo überschreitet 2 Millionen Nutzer (PR TIMES)</a> — Unternehmensangabe</li>
+<li>Duolingo Blog, Video Call with Lily / Duolingo Max — Offizieller Duolingo-Blog</li>
+<li>Be My Eyes, Ankündigung der GPT-Live-1.2-Anbindung (2026-12-18) — Ankündigung von Be My Eyes</li>
+<li>New York State Office for the Aging, ElliQ program data (2026) — Veröffentlichte Daten des Bundesstaates New York</li>
+<li>FTC consumer alert on AI voice cloning scams; Metropolitan Police Department „巧妙化するサイバー脅威とAIの悪用“ — Warnungen öffentlicher Stellen</li>
+<li>Erfahrungsberichte in sozialen Medien (Threads / Facebook, Beiträge zur Nutzung von GPT-Live und Gemini Live von Juli bis Dezember 2026) zusammengefasst referenziert — Persönliche Erfahrungsberichte</li>
+</ul>
+<p><em>Hinweis: Von Unternehmen veröffentlichte Werte beruhen auf den Definitionen der jeweiligen Unternehmen. Von den Abbildungen dieses Artikels sind die Karte der Anwendungsbeispiele und die Abbildung der „Pausen“ Schemata und keine Messdaten. Gebühren und Bereitstellungsumfang ändern sich; bitte vor der Nutzung offizielle Informationen prüfen.</em></p>
+</template>
+<template data-article-translation="en">
+<h2 id="key-points">Key Points</h2>
+<ul>
+<li>What changed the voice AI experience was not only how natural the voice sounds, but the control of &quot;timing&quot; — when to start speaking, when to stay silent, and how to be interrupted. The new full-duplex systems listen while they speak, offer backchannels, and wait for a partner who is thinking.</li>
+<li>&quot;Speaking&quot; and &quot;thinking&quot; have become a division of labor. The voice model in front keeps the conversation going while a frontier model behind it handles search, reasoning, and work, so the lightness of small talk and the intelligence of research are beginning to coexist.</li>
+<li>The main battleground for adoption is not flashy small talk but mundane phone calls. It is spreading from places where failure can be recovered from and results can be counted: phone reception for banks, restaurants, and insurers, medical record-keeping, translation, and visual assistance.</li>
+<li>Published figures differ in denominator and definition from case to case. SMBC's 72% uses eligible Olive-related inquiries as its denominator, and Yakiniku King's roughly 150,000 cases a month is the scale targeted for automation, not a completion rate. The numbers cannot simply be ranked against each other.</li>
+<li>What to look at next is handoff, more than demo naturalness. &quot;Can you interrupt it? Can it wait? Can it say it doesn't know? Can it connect you to a person?&quot; — that shows a service's true generation.</li>
+</ul>
+<p>Based on publicly available information as of December 31, 2026. Official announcements, company-published figures, and personal experience reports are distinguished, and numbers are given with their denominators.</p>
+<h2 id="what-changed">What Changed Was &quot;Timing,&quot; More Than &quot;Voice&quot;</h2>
+<p>If you understand the evolution of voice AI only as &quot;the voice became more human-like,&quot; you will miss the essence. What actually changed the experience is conversational control: <strong>when to start speaking, when to stay silent, and how to be interrupted</strong>.</p>
+<p><strong>Conclusion 1. Control of the conversation has shifted.</strong> The old type was turn-based: &quot;you finish speaking → the AI answers.&quot; The new full-duplex type listens while it speaks, offers backchannels, and waits for a partner who is thinking. OpenAI describes GPT-Live as able to &quot;speak while listening&quot; and as deciding &quot;multiple times per second whether to speak, listen, or stop.&quot;</p>
+<p><strong>Conclusion 2. &quot;Speaking&quot; and &quot;thinking&quot; have become a division of labor.</strong> The voice model in front does not stop the conversation, while the frontier model behind it handles search, reasoning, and work. That is why the lightness of small talk and the intelligence of research are beginning to coexist.</p>
+<p><strong>Conclusion 3. The main battleground for adoption is mundane phone calls, not flashy small talk.</strong> Phone reception for banks, restaurants, and insurers, medical record-keeping, translation, and visual assistance. It is spreading from places where failure can be recovered from and results can be counted.</p>
+<p>The sense of scale has also changed. According to OpenAI, more than 150 million people speak with ChatGPT by voice or voice input every week. Google has announced that Gemini Live's daily users doubled in half a year and that responses became more than 30% faster. Both are company-published figures, but the premise that &quot;voice is niche&quot; no longer holds.</p>
+<h2 id="use-map">A Map of Use Cases</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="use-map-image"><figcaption class="kizi-figure-title">Use-case map: the freer the conversation, the more important failure design becomes</figcaption><img class="kizi-figure-image" src="/figure-assets/758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad.png" alt="Use-case map: horizontal axis conversational freedom, vertical axis cost of failure. Medical records, patient follow-up, visual support, elderly care and phone reception are high; language learning is low." width="2193" height="1193" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 1: Schematic map by conversational freedom and cost of failure. Positions are the author&#39;s arrangement, not measurements. Original figure.</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Domain</th>
+<th>Representative examples</th>
+<th>Value people feel</th>
+<th>Main failures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everyday assistant</td>
+<td>ChatGPT Voice (GPT-Live), Gemini Live</td>
+<td>Advice when your hands are full, a sounding board</td>
+<td>Interrupting / inability to wait, voice changes</td>
+</tr>
+<tr>
+<td>Phone reception</td>
+<td>SMBC AI Operator, Yakiniku King, IVRy</td>
+<td>No waiting time, 24 hours</td>
+<td>Misunderstanding the request, not connecting to a person</td>
+</tr>
+<tr>
+<td>Store ordering</td>
+<td>Taco Bell, (withdrawn) McDonald's × IBM</td>
+<td>Easing lines and labor shortages</td>
+<td>Noise, complex orders, dialects</td>
+</tr>
+<tr>
+<td>Healthcare</td>
+<td>Abridge (records), Hippocratic AI (phone follow-up)</td>
+<td>Doctors look at patients, not screens</td>
+<td>Record errors, crossing into diagnosis</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>DeepL Voice, Meta AI glasses, Gemini Live Translate</td>
+<td>Being understood on the spot in meetings and travel</td>
+<td>Latency, proper nouns, speaker separation</td>
+</tr>
+<tr>
+<td>Learning and assistance</td>
+<td>Duolingo Video Call, Be My Eyes</td>
+<td>A practice partner you don't feel embarrassed with, immediate visual description</td>
+<td>Believing a wrong description</td>
+</tr>
+<tr>
+<td>Companion</td>
+<td>Cotomo, Character.AI, Sesame, ElliQ</td>
+<td>Relief from loneliness, someone to talk to</td>
+<td>Dependence, a sense of loss in the relationship</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>Alexa+ (early access in Japan in October 2026)</td>
+<td>Operating appliances and schedules with vague phrasing</td>
+<td>Malfunction, distinguishing family members' voices</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="timeline-image"><figcaption class="kizi-figure-title">2023–2026, from demos to implementation in phone calls and everyday life</figcaption><img class="kizi-figure-image" src="/figure-assets/71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc.png" alt="A timeline of voice AI. It shows the flow from 2023 to 2026, with 2024 being demos and experiments and 2026 standing out for implementation in phone calls and everyday life" width="2192" height="908" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 2: The flow from 2023 to 2026. 2024 was demos and experiments; 2026 stands out for implementation in phone calls and everyday life. Figure from the source material reproduced as is.</figcaption></figure>
+<h2 id="mechanism">How the Mechanism Evolved: Three Generations and a Division of Labor</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="generations-image"><figcaption class="kizi-figure-title">Three generations of voice AI: from a baton relay to overlapping conversation</figcaption><img class="kizi-figure-image" src="/figure-assets/a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b.png" alt="Three generations: cascade processes recognition, LLM and synthesis in order; turn-based S2S is still turn-taking; full-duplex listens while speaking and thinks in the background." width="2192" height="911" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 3: Generation 1 cascade, generation 2 turn-based speech-to-speech, generation 3 full-duplex. Original figure.</figcaption></figure>
+<p>The <strong>first generation</strong> turns speech into text with speech recognition, the LLM answers, and speech synthesis reads it aloud. In exchange for being able to use a smart model, tremors in the voice and hesitations are lost in transcription, and processing is serial, so it is slow. The <strong>second generation</strong> directly understands and generates speech, so it is fast and expression remains, but it is still turn-based and sometimes misjudged silence as &quot;finished speaking&quot; and interrupted. OpenAI itself cites these two points as weaknesses of the old approach.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="gap-image"><figcaption class="kizi-figure-title">How &#39;timing&#39; overlaps</figcaption><img class="kizi-figure-image" src="/figure-assets/91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099.png" alt="A schematic of conversational &#39;timing.&#39; In full-duplex, backchannels and interruptions overlap with the partner&#39;s speech" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 4: A schematic of how &#39;timing&#39; overlaps. In full-duplex, backchannels and interruptions overlap with speech. This is a schematic, not measured values. Figure from the source material reproduced as is.</figcaption></figure>
+<p>The <strong>third generation</strong> keeps input and output flowing simultaneously. This is where the division of labor works.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="delegation-image"><figcaption class="kizi-figure-title">Division of labor between the one who speaks and the one who thinks (delegation)</figcaption><img class="kizi-figure-image" src="/figure-assets/a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365.png" alt="A diagram of delegation. The front-end voice model maintains the conversation, and heavy work such as search and deep reasoning is delegated to a back-end model" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 5: The front-end voice model maintains the conversation, and heavy work is delegated to the back end (delegation). Figure from the source material reproduced as is.</figcaption></figure>
+<p>GPT-Live delegates search and deep reasoning to a model behind it (the GPT-5.5 family at the time of announcement) and continues the conversation until the result returns. Gemini Live, too, with its December 2026 update, moved toward processing multiple tasks in parallel while speaking, and continuing work and sending notifications after the call ends. In other words, the axis of competition is shifting from &quot;naturalness of voice&quot; to <strong>&quot;the ability to get work done while speaking.&quot;</strong></p>
+<p><strong>A note on terminology:</strong> Even when something is described as &quot;real-time&quot; or &quot;interruptible,&quot; in reality there are methods that stop with a button, and methods that stop only at sentence boundaries. Character.AI calls are designed to be interrupted by tapping, which differs from full-duplex, where you interrupt by overlapping with your voice. Sesame's Maya demo drew attention for its naturalness, but the published CSM itself is a speech generation model that &quot;speaks a given sentence in line with context,&quot; and the company acknowledges that it does not model conversational structure itself. The naturalness of the experience and the name of the mechanism need to be viewed separately.</p>
+<h2 id="services">Deep Dive into Real Services</h2>
+<h3 id="daily">Everyday: ChatGPT and Gemini, the Reality of the Japanese-Language Experience</h3>
+<p>After GPT-Live appeared in July 2026, Japanese social media saw a succession of surprised reactions: &quot;It's like talking to a person on the phone&quot; and &quot;The timing is natural.&quot; On the other hand, in December there were also posts expressing bewilderment — &quot;The voice changed,&quot; &quot;It became Live mode only&quot; — and posts comparing how easy Japanese voices are to understand. Here lies a problem unique to voice AI. <strong>Voice is both UI and personality</strong>, so when voice quality changes with a model update, even if performance improves, it feels like &quot;it became a different person.&quot;</p>
+<p>The patterns in experience reports are common. What makes people happy is that it waits through a thoughtful silence, that you can interrupt midway with &quot;wait a moment,&quot; and that it will keep you company again and again as an English conversation practice partner. Conversely, complaints include reacting to other people's voices in noisy places, summaries drifting as you talk for a long time, and Japanese accents and readings of proper nouns.</p>
+<p>Gemini Live combines with camera and screen sharing, and its strength is &quot;speaking while showing.&quot; On December 16, 2026, it was reported that the first full-duplex model that sees, listens, and speaks simultaneously, &quot;Gemini Live Duplex 1,&quot; and a practical-use &quot;Gemini Live 1&quot; were announced. However, Duplex 1 is centered on provision to developers, and it is better not to equate it with the Gemini Live experience for general users.</p>
+<h3 id="phone-japan">Japanese Phone Calls: What a Bank and a Yakiniku Restaurant Show About the &quot;Mundane Favorite&quot;</h3>
+<p>In February 2026, Sumitomo Mitsui Banking Corporation introduced a 24-hour AI operator for phone inquiries about Olive, its comprehensive financial service for individuals. According to SMBC Group's announcement, it <strong>resolved 72% of eligible inquiries without human involvement</strong>, and response quality is said to be at a level not inferior to human operators. What matters is the denominator: this is not all of the bank's phone calls, but eligible Olive-related inquiries.</p>
+<p>At Yakiniku King, AI Worker VoiceAgent automated phone handling of roughly 150,000 cases a month across 230 stores nationwide, according to an announcement by its provider, AI Shift. The targets are waiting-list requests, reservations for the next day or later, and inquiries. This, too, is not written as &quot;all 150,000 cases completed by AI alone.&quot; <strong>The number of cases targeted for automation and the completion rate are different things.</strong></p>
+<p>Even so, the direction is clear. On the phone, the other party cannot see a screen, waiting time becomes dissatisfaction as is, and requests are easily standardized. It is the place where the value of voice AI is easiest to count.</p>
+<h3 id="stores">Stores: McDonald's Withdrawal and Taco Bell's Expansion</h3>
+<p>McDonald's ended its drive-thru voice ordering experiment with IBM in 2024. Errors stood out with noise, accents, and complex custom orders, and it also hurt that videos spread. Taco Bell, on the other hand, expanded voice AI to a scale of hundreds of stores. However, there is also a report that in a mystery-shopper survey of 40 cases in January 2025, a human intervened in about 30%. This is a typical example where &quot;number of stores introduced&quot; and &quot;proportion completed without a human&quot; should be read separately.</p>
+<h3 id="medical">Healthcare: &quot;Listening AI&quot; Took Hold Before &quot;Speaking AI&quot;</h3>
+<p>Ambient recording such as Abridge listens to conversations between doctors and patients and creates draft medical records. The value is not that the person the patient talks to is replaced by AI, but that <strong>doctors are freed from the screen</strong>. Hippocratic AI, conversely, has AI make and receive phone calls that do not step into diagnosis, such as appointments, post-discharge follow-up, and screening guidance. In healthcare, &quot;lines that must not be crossed&quot; become the center of design, more than &quot;being able to speak freely.&quot;</p>
+<h3 id="translation">Translation: Meetings and Glasses</h3>
+<p>DeepL Voice translates meeting speech into subtitles and voice almost in real time. Meta AI glasses let you hear translation of face-to-face conversation at your ear. The key to the experience is not only translation accuracy, but <strong>who spoke, how much it lags, and whether it returns in your own voice</strong>. If latency is large, even if it is accurate, the rhythm of conversation collapses.</p>
+<h3 id="learning-support">Learning and Visual Assistance: Low-Cost Practice, High-Cost Assistance</h3>
+<p>In Duolingo Max's Video Call, you converse in the language you are learning with the character Lily, and it also remembers previous topics. The value is that you can do practice that would feel embarrassing with a person, as many times as you like.</p>
+<p>Be My Eyes, an app connecting visually impaired people with volunteers, added AI visual description (Be My AI) from 2023. In December 2026, a direction combining it with a live voice model to converse in real time about camera footage was announced. Here, misdescription is directly tied to safety, so &quot;can it say it doesn't know&quot; and &quot;can it connect to a person&quot; become more important than naturalness.</p>
+<h3 id="companion">Companions: Cotomo, Character.AI, ElliQ</h3>
+<p>Japan's Cotomo surpassed 1 million installs without advertising, and was later announced as having more than 2 million users. It specializes in &quot;chatting,&quot; emphasizing backchannels and timing, and its value is companionship rather than research. Character.AI was supported for the experience of being able to call a favorite character.</p>
+<p>ElliQ for older adults, in a New York State program, in data published in 2026, 94% self-reported reduced loneliness and 97% self-reported improved well-being. However, it is not a clinical trial with a control group but participants' self-reports, and there is variation in the published figure for number of dialogues per day, 41 and 48, so it needs to be read with a discount.</p>
+<h3 id="home">Home: Alexa+ Arrives in Japan</h3>
+<p>Alexa+ reportedly began early access in Japan on October 29, 2026, and after early access, Prime members pay no additional fee and non-members pay ¥3,000 a month. At home, the value is less exact commands of the &quot;turn off the lights&quot; type and more whether vague requests like &quot;make it feel like watching a movie&quot; can be interpreted in context. Conversely, whose voice in the family it is and how to stop malfunctions are challenges.</p>
+<h2 id="experience-patterns">Common Patterns in Experience</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Happy moment</th>
+<th>Why it works</th>
+<th>Irritating moment</th>
+<th>Design issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It waits through a thoughtful silence</td>
+<td>Reassurance of not being rushed</td>
+<td>It starts speaking after a brief silence</td>
+<td>Judging the meaning of silence</td>
+</tr>
+<tr>
+<td>Backchannels like &quot;uh-huh, uh-huh&quot;</td>
+<td>A feeling of being listened to</td>
+<td>Too many backchannels / mechanical</td>
+<td>Frequency and timing</td>
+</tr>
+<tr>
+<td>You can interrupt and correct by voice</td>
+<td>You have control</td>
+<td>You cannot interrupt and must listen to the end</td>
+<td>Interruption detection and stopping speed</td>
+</tr>
+<tr>
+<td>Conversation continues while it researches</td>
+<td>Waiting time disappears</td>
+<td>The background result drifts from the conversation</td>
+<td>Delegation and context sharing</td>
+</tr>
+<tr>
+<td>Voice and personality are stable</td>
+<td>You can remember it as a partner</td>
+<td>An update makes the voice a different person</td>
+<td>Voice identity is a specification</td>
+</tr>
+<tr>
+<td>It picks up your voice even in noise</td>
+<td>Usable when out</td>
+<td>It reacts to other people's voices and TV</td>
+<td>Speaker separation and echo cancellation</td>
+</tr>
+</tbody>
+</table></div>
+<p>In short, voice experience quality is not determined by &quot;intelligence × good voice&quot; alone. New evaluation axes that did not exist in text have been added: <strong>timing, how to interrupt, the ability to wait, and voice stability</strong>.</p>
+<h2 id="fact-check">Fact Check: Verifying Numbers and Claims</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="numbers-image"><figcaption class="kizi-figure-title">The numbers for &#39;automation rate&#39; cannot be compared as they are</figcaption><img class="kizi-figure-image" src="/figure-assets/e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f.png" alt="Bar chart: IVRy 90%, Klarna chat 80%, PLAGE 78%, SMBC Olive 72%, Mitsui Direct 52.7%, Taco Bell human intervention 30%. Definitions differ by case." width="2194" height="1072" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figure 6: Automation figures: IVRy 90%, Klarna chat 80%, PLAGE 78%, SMBC Olive 72%, Mitsui Direct 52.7%, Taco Bell human intervention about 30%. Denominators differ; do not rank. Original figure.</figcaption></figure>
+<p>The figures in Figure 6 are IVRy × Unimat's first-response automation rate of 90%, Klarna (chat)'s share handled in 2025 of 80%, PLAGE's first 18 stores' phone response automation of 78%, SMBC Olive inquiries completed by AI alone of 72%, Mitsui Direct General Insurance's out-of-hours resolution rate of 52.7%, and the proportion where a human intervened at Taco Bell of about 30% (40 mystery-shopper cases in January 2025; lower means more automation). Except for Taco Bell, these are figures published by each company; see the table below for differences in definition.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Claim</th>
+<th>Verdict</th>
+<th>Basis and how to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-Live can speak while listening</td>
+<td>Officially confirmed</td>
+<td>OpenAI's official materials explicitly state full-duplex and delegation. A technical article also explains that the turn detector was removed from the voice path.</td>
+</tr>
+<tr>
+<td>150 million people speak with ChatGPT by voice every week</td>
+<td>Company-published</td>
+<td>Published by OpenAI. It is the sum of Voice and Dictation (voice input), and not everyone is in conversation mode.</td>
+</tr>
+<tr>
+<td>SMBC resolves 72% of phone calls with AI</td>
+<td>Accurate with conditions</td>
+<td>Eligible Olive-related inquiries are the denominator. It is not the bank's phone calls as a whole. Details of the period and counting method are limited in the published materials.</td>
+</tr>
+<tr>
+<td>Yakiniku King automates 150,000 cases a month</td>
+<td>Company-published</td>
+<td>Announced by the provider. 230 stores and roughly 150,000 cases a month is the scale targeted for automation, not a completion rate.</td>
+</tr>
+<tr>
+<td>At Klarna, AI replaces the work of 700 people</td>
+<td>Easy to misunderstand</td>
+<td>A company estimate mainly for chat support. Citing it as a voice AI achievement is inaccurate.</td>
+</tr>
+<tr>
+<td>Sesame Maya is full-duplex</td>
+<td>Inaccurate</td>
+<td>The demo experience is natural, but the published CSM is a speech generation model and conversational structure is not modeled, as the company explains.</td>
+</tr>
+<tr>
+<td>Cotomo has 2 million people</td>
+<td>Company-published</td>
+<td>The announcement of 2 million &quot;users&quot; and the announcement of 1 million &quot;installs&quot; are different indicators. There is also variation between materials in how the start period is described.</td>
+</tr>
+<tr>
+<td>With ElliQ, 94% had reduced loneliness</td>
+<td>Self-reported</td>
+<td>Reports by state program participants. No control group. There is also variation in the published dialogue count (41 / 48).</td>
+</tr>
+<tr>
+<td>Response in 232ms, on par with humans</td>
+<td>Ideal value</td>
+<td>A story of the minimum-class value at the time of the GPT-4o announcement. The real experience varies with connection, device, and congestion.</td>
+</tr>
+<tr>
+<td>Alexa+ in Japan is ¥3,000 a month</td>
+<td>Based on reporting</td>
+<td>Early access began October 29, 2026, and multiple reports say Prime has no additional fee. Check the official latest display for formal pricing.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three questions for reading numbers:</strong> ① What is the denominator (all cases, or a narrowed set of eligible cases)? ② What is the definition of completion (merely not connecting to a person, or actually resolving it)? ③ Who published it (the adopting company, the vendor, or a third-party survey)? With these three, most voice AI advertising phrases can be sorted out.</p>
+<h2 id="risks">Risks: Problems That Grow as Voice Becomes More Natural</h2>
+<h3 id="fraud">Fraud: &quot;The Voice Is the Person&quot; Is No Longer True</h3>
+<p>The U.S. FTC is warning about fraud that clones a family member's voice from a short audio clip and pretends there is an emergency. In Japan, too, the Metropolitan Police Department has published warnings about phone and video calls impersonating police officers, relatives, and others by reproducing voice and face with AI. The countermeasure is procedure, more than technical judgment. <strong>If money comes up, hang up and call back a number you know. Decide on a family code word.</strong></p>
+<h3 id="dependence">Dependence and Relationships: The Light and Shadow of Companion AI</h3>
+<p>In research on Replika and others, some users feel emotional support while their attachment also grows stronger. Voice tends to feel more intimate than text. That is precisely why, for companion services, balancing the value of &quot;being able to talk anytime&quot; with design that does not replace real human relationships is in question.</p>
+<h3 id="privacy-responsibility">Privacy and Responsibility</h3>
+<p>Voice contains not only content but also physical condition, emotions, and the voices of people nearby. You will want to check before use how long recordings are kept, whether they are used for training, and the consent of people nearby. Also, if AI gives wrong guidance in phone reception, responsibility lies with the adopting company. The more an area cannot be settled with &quot;the AI said it,&quot; the more important handoff to a person and records become.</p>
+<h2 id="checklist">Checklist for Trying and Choosing</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Candidate to try first</th>
+<th>Points to look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sounding board / English conversation</td>
+<td>ChatGPT Voice / Gemini Live</td>
+<td>Can you interrupt it, does it wait, is the Japanese voice stable</td>
+</tr>
+<tr>
+<td>Consulting while showing</td>
+<td>Gemini Live (camera / screen sharing)</td>
+<td>Video latency, how it speaks when it misdescribes</td>
+</tr>
+<tr>
+<td>Chatting / companionship</td>
+<td>Cotomo</td>
+<td>Naturalness of backchannels, memory of topics, scope of charges</td>
+</tr>
+<tr>
+<td>Calling a character</td>
+<td>Character.AI</td>
+<td>Interruption method (tap or voice), age restrictions</td>
+</tr>
+<tr>
+<td>Home operation</td>
+<td>Alexa+</td>
+<td>Supported devices, distinguishing family voices, pricing conditions</td>
+</tr>
+<tr>
+<td>Work phone reception</td>
+<td>Phone AI such as IVRy</td>
+<td>Definition of completion rate, handoff to a person, recordings and logs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The 5-minute test:</strong> ① Interrupt midway with &quot;wait a moment, correction&quot; ② Think for 10 seconds in silence ③ Speak with the TV on ④ Say proper nouns and numbers ⑤ Ask it to &quot;say you don't know what you don't know,&quot; then ask something it doesn't know. With these five, you will learn more than from advertising phrases.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Voice AI is changing from a machine that replies to a partner that carries the flow of conversation. However, what truly decides adoption is not natural backchannels alone. It is the division of labor that advances research in the background, handoff to a person when it fails, stability so the voice does not change, and honest publication of numbers.</p>
+<p>Next time you see a new voice service, before being surprised by the naturalness of the demo, try asking this. <strong>&quot;Can I interrupt it? Can it wait? Can it say it doesn't know? Can it connect me to a person?&quot;</strong> The answers show that service's true generation.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-gpt-live/">OpenAI, “Introducing GPT-Live”</a> — OpenAI official announcement</li>
+<li><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI, “How we built a realtime system for responsive voice AI in six months”</a> — OpenAI official technical article</li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">Google, “Gemini Live becomes a proactive personal agent”</a> — Google official blog, 2026-12-14</li>
+<li><a href="https://www.smfg.co.jp/dx_link/article/7000.html">SMBC Group DX-link “SMBC Group's AI Transformation”</a> — SMBC Group publication</li>
+<li><a href="https://www.aiworker.jp/case-study/voice_agent">AI Shift / AI Worker case study (Yakiniku King)</a> — Provider publication</li>
+<li><a href="https://prtimes.jp/main/html/rd/p/000000022.000123714.html">Starley, Cotomo surpasses 2 million users (PR TIMES)</a> — Company publication</li>
+<li>Duolingo Blog, Video Call with Lily / Duolingo Max — Duolingo official blog</li>
+<li>Be My Eyes, GPT-Live-1.2 integration announcement (2026-12-18) — Be My Eyes announcement</li>
+<li>New York State Office for the Aging, ElliQ program data (2026) — New York State published data</li>
+<li>FTC consumer alert on AI voice cloning scams; Metropolitan Police Department “Increasingly sophisticated cyber threats and misuse of AI” — Warnings from public institutions</li>
+<li>Experience reports on social media (Threads / Facebook, posts by GPT-Live and Gemini Live users from July to December 2026) summarized and referenced — Personal experience reports</li>
+</ul>
+<p><em>Note: Company-published figures are based on each company's definitions. Among this article's figures, the use-case map and the &quot;timing&quot; figure are schematics, not measured data. Pricing and scope of provision change, so please check official information before use.</em></p>
+</template>
+<template data-article-translation="pt">
+<h2 id="key-points">Pontos principais</h2>
+<ul>
+<li>O que mudou a experiência com IA de voz não foi apenas a naturalidade da voz, mas o controle das “pausas”: quando começar a falar, quando ficar em silêncio e como ser interrompido. O novo modelo full-duplex (bidirecional simultâneo) fala enquanto ouve, faz interjeições de escuta e espera enquanto o interlocutor pensa.</li>
+<li>“Falar” e “pensar” passaram a ser tarefas divididas. O modelo de voz em primeiro plano não interrompe a conversa, enquanto o modelo de fronteira nos bastidores cuida de buscas, raciocínio e tarefas; assim, a leveza da conversa informal e a inteligência para pesquisar começam a coexistir.</li>
+<li>O principal campo de difusão não é a conversa informal chamativa, mas o telefone discreto. Está se expandindo a partir de lugares como atendimento telefônico em bancos, restaurantes e seguradoras, registros de consultas, tradução e apoio visual, onde é possível se recuperar de falhas e contar os resultados.</li>
+<li>Os números divulgados têm denominadores e definições diferentes em cada caso. Os 72% do SMBC têm como denominador as consultas-alvo relacionadas ao Olive, e os cerca de 150 mil atendimentos mensais do Yakiniku King representam a escala-alvo da automação, não a taxa de conclusão. Os números não podem ser classificados diretamente.</li>
+<li>O que se deve observar a seguir é menos a naturalidade da demonstração e mais a transferência. “Pode ser interrompido? Pode esperar? Pode dizer que não sabe? Pode transferir para uma pessoa?” Isso indica a verdadeira geração do serviço.</li>
+</ul>
+<p>Baseado em informações públicas disponíveis em 31 de dezembro de 2026. Escrevemos distinguindo anúncios oficiais, valores divulgados por empresas e relatos pessoais de experiência, e acompanhamos os números de seus denominadores.</p>
+<h2 id="what-changed">O que mudou foi menos a “voz” e mais as “pausas”</h2>
+<p>Se entendermos a evolução da IA de voz apenas como “a voz ficou mais parecida com a humana”, perderemos o essencial. O que realmente mudou a experiência foi o controle da conversa: <strong>quando começar a falar, quando ficar em silêncio e como ser interrompido</strong>.</p>
+<p><strong>Conclusão 1. O controle da conversa mudou de mãos.</strong> O modelo antigo era um sistema de alternância: “você termina de falar → a IA responde”. O novo modelo full-duplex (bidirecional simultâneo) fala enquanto ouve, faz interjeições de escuta e espera enquanto o interlocutor pensa. A OpenAI explica sobre o GPT-Live que ele “pode falar enquanto ouve” e “decide várias vezes por segundo se deve falar, ouvir ou parar”.</p>
+<p><strong>Conclusão 2. “Falar” e “pensar” passaram a ser tarefas divididas.</strong> O modelo de voz em primeiro plano não interrompe a conversa, enquanto o modelo de fronteira nos bastidores cuida de buscas, raciocínio e tarefas. Por isso, a leveza da conversa informal e a inteligência para pesquisar começam a coexistir.</p>
+<p><strong>Conclusão 3. O principal campo de difusão não é a conversa informal chamativa, mas o telefone discreto.</strong> Atendimento telefônico em bancos, restaurantes e seguradoras, registros de consultas, tradução e apoio visual. Está se expandindo a partir de lugares onde é possível se recuperar de falhas e contar os resultados.</p>
+<p>A escala também mudou. Segundo a OpenAI, mais de 150 milhões de pessoas por semana falam com o ChatGPT por voz ou entrada de voz. O Google divulgou que o número diário de usuários do Gemini Live dobrou em seis meses e que as respostas ficaram mais de 30% mais rápidas. Ambos são valores divulgados pelas próprias empresas, mas a premissa de que “a voz é um nicho” já não se sustenta.</p>
+<h2 id="use-map">Mapa geral dos exemplos de uso</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="use-map-image"><figcaption class="kizi-figure-title">Mapa de exemplos de uso: quanto mais livre a conversa, mais importante é o desenho das falhas</figcaption><img class="kizi-figure-image" src="/figure-assets/758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad.png" alt="Mapa de usos: eixo horizontal liberdade de conversa, vertical custo da falha. Registros médicos, acompanhamento, apoio visual, idosos e telefonia no topo; idiomas embaixo." width="2193" height="1193" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 1: Mapa esquemático por liberdade de conversa e custo da falha. As posições são organização do autor, não medições. Figura original.</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Área</th>
+<th>Exemplos representativos</th>
+<th>Valor percebido pelas pessoas</th>
+<th>Principais falhas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assistente cotidiano</td>
+<td>ChatGPT Voice (GPT-Live), Gemini Live</td>
+<td>Consultas quando as mãos estão ocupadas, troca de ideias</td>
+<td>Interromper / não conseguir esperar, mudança da voz</td>
+</tr>
+<tr>
+<td>Atendimento telefônico</td>
+<td>SMBC AI Operator, Yakiniku King, IVRy</td>
+<td>Sem tempo de espera, 24 horas</td>
+<td>Entender errado a solicitação, não transferir para uma pessoa</td>
+</tr>
+<tr>
+<td>Pedidos em lojas</td>
+<td>Taco Bell, (retirado) McDonald's × IBM</td>
+<td>Alívio de filas e escassez de mão de obra</td>
+<td>Ruído, pedidos complexos, dialetos</td>
+</tr>
+<tr>
+<td>Saúde</td>
+<td>Abridge (registro), Hippocratic AI (acompanhamento por telefone)</td>
+<td>O médico olha para o paciente, não para a tela</td>
+<td>Erros de registro, invasão do diagnóstico</td>
+</tr>
+<tr>
+<td>Tradução</td>
+<td>DeepL Voice, óculos Meta AI, Gemini Live Translate</td>
+<td>Entender-se na hora em reuniões e viagens</td>
+<td>Atraso, nomes próprios, separação de falantes</td>
+</tr>
+<tr>
+<td>Aprendizado e apoio</td>
+<td>Duolingo Video Call, Be My Eyes</td>
+<td>Parceiro de prática sem constrangimento, descrição visual imediata</td>
+<td>Acreditar em uma explicação errada</td>
+</tr>
+<tr>
+<td>Companheiro</td>
+<td>Cotomo, Character.AI, Sesame, ElliQ</td>
+<td>Alívio da solidão, alguém com quem conversar</td>
+<td>Dependência, sensação de perda da relação</td>
+</tr>
+<tr>
+<td>Casa</td>
+<td>Alexa+ (no Japão, acesso antecipado em outubro de 2026)</td>
+<td>Controlar eletrodomésticos e compromissos com expressões vagas</td>
+<td>Funcionamento incorreto, distinção das vozes da família</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="timeline-image"><figcaption class="kizi-figure-title">2023–2026, das demonstrações à implementação no telefone e no cotidiano</figcaption><img class="kizi-figure-image" src="/figure-assets/71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc.png" alt="Linha do tempo da IA de voz. Mostra o fluxo de 2023 a 2026; em 2024, demonstrações e experimentos, e em 2026 destaca-se a implementação no telefone e no cotidiano" width="2192" height="908" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 2: Fluxo de 2023 a 2026. Em 2024, demonstrações e experimentos; em 2026, destaca-se a implementação no telefone e no cotidiano. Figura do material original reproduzida como está.</figcaption></figure>
+<h2 id="mechanism">Evolução do mecanismo: três gerações e divisão de tarefas</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="generations-image"><figcaption class="kizi-figure-title">As três gerações da IA de voz: do revezamento à conversa sobreposta</figcaption><img class="kizi-figure-image" src="/figure-assets/a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b.png" alt="Três gerações: cascata processa reconhecimento, LLM e síntese em ordem; S2S por turnos ainda alterna; full-duplex ouve enquanto fala e pensa nos bastidores." width="2192" height="911" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 3: 1ª geração em cascata, 2ª speech-to-speech por turnos, 3ª full-duplex. Figura original.</figcaption></figure>
+<p>Na <strong>primeira geração</strong>, o reconhecimento de voz converte a fala em texto, o LLM responde e a síntese de voz lê a resposta. Embora possa usar modelos inteligentes, tremores da voz e hesitações se perdem na transcrição, e o processamento em série é lento. A <strong>segunda geração</strong> entende e gera voz diretamente, por isso é rápida e preserva expressões, mas ainda funciona por alternância e às vezes interpretava o silêncio como “fim da fala” e interrompia. A própria OpenAI aponta esses dois pontos como fraquezas do método antigo.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="gap-image"><figcaption class="kizi-figure-title">Como as “pausas” se sobrepõem</figcaption><img class="kizi-figure-image" src="/figure-assets/91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099.png" alt="Diagrama esquemático das “pausas” da conversa. No full-duplex, interjeições de escuta e interrupções se sobrepõem à fala do interlocutor" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 4: Diagrama esquemático de como as “pausas” se sobrepõem. No full-duplex, interjeições de escuta e interrupções se sobrepõem à fala. É um diagrama esquemático, não valores medidos. Figura do material original reproduzida como está.</figcaption></figure>
+<p>A <strong>terceira geração</strong> mantém entrada e saída fluindo ao mesmo tempo. É aqui que a divisão de tarefas faz efeito.</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="delegation-image"><figcaption class="kizi-figure-title">Divisão de tarefas entre quem fala e quem pensa (delegação)</figcaption><img class="kizi-figure-image" src="/figure-assets/a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365.png" alt="Diagrama da delegação. O modelo de voz frontal mantém a conversa e delega trabalhos pesados, como buscas e raciocínio profundo, ao modelo de back-end" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 5: O modelo de voz frontal mantém a conversa e delega o trabalho pesado ao back-end (delegation). Figura do material original reproduzida como está.</figcaption></figure>
+<p>O GPT-Live delega buscas e raciocínio profundo a um modelo nos bastidores (na época do anúncio, da linha GPT-5.5) e continua a conversa até o resultado voltar. O Gemini Live também, com a atualização de dezembro de 2026, avançou na direção de processar várias tarefas em paralelo enquanto fala e de continuar trabalhando e notificar mesmo depois de desligar a chamada. Ou seja, o eixo da competição está se deslocando da “naturalidade da voz” para a <strong>“capacidade de fazer o trabalho avançar enquanto fala”</strong>.</p>
+<p><strong>Atenção aos termos:</strong> mesmo quando se escreve “tempo real” ou “pode ser interrompido”, na prática há métodos em que se para com um botão ou apenas nas pausas entre frases. A chamada do Character.AI é desenhada para interrupção por toque, diferente do full-duplex, em que se interrompe sobrepondo a voz. A demonstração Maya, da Sesame, chamou atenção pela naturalidade, mas a própria empresa reconhece que o CSM publicado é um modelo de geração de voz que “fala uma frase dada conforme o contexto” e não modela a estrutura da conversa em si. É preciso ver separadamente a naturalidade da experiência e o nome do mecanismo.</p>
+<h2 id="services">Análise aprofundada de serviços reais</h2>
+<h3 id="daily">Cotidiano: ChatGPT e Gemini, a realidade da experiência em japonês</h3>
+<p>Após o surgimento do GPT-Live em julho de 2026, multiplicaram-se nas redes sociais japonesas expressões de surpresa como “parece falar com uma pessoa ao telefone” e “as pausas são naturais”. Por outro lado, em dezembro também se veem publicações de perplexidade, como “a voz mudou” e “só restou o modo Live”, além de publicações comparando a facilidade de ouvir a voz em japonês. Aqui há um problema peculiar da IA de voz. <strong>A voz é ao mesmo tempo interface e personalidade</strong>; por isso, quando a qualidade da voz muda com uma atualização do modelo, mesmo que o desempenho melhore, a sensação é de que “virou outra pessoa”.</p>
+<p>Os padrões dos relatos de experiência são comuns. O que agrada é esperar o silêncio de quem está pensando, poder interromper no meio com “espera um pouco” e acompanhar quantas vezes for preciso como parceiro de prática de conversação em inglês. Por outro lado, as insatisfações são reagir à voz de outras pessoas em lugares barulhentos, o resumo ir se desviando ao falar por muito tempo, e o sotaque em japonês e a leitura de nomes próprios.</p>
+<p>O Gemini Live combina câmera e compartilhamento de tela, e seu ponto forte é “falar mostrando”. Foi noticiado que, em 16 de dezembro de 2026, foram anunciados o primeiro modelo full-duplex que vê, ouve e fala ao mesmo tempo, “Gemini Live Duplex 1”, e o “Gemini Live 1”, voltado ao trabalho prático. No entanto, o Duplex 1 é oferecido principalmente a desenvolvedores, e é melhor não o equiparar à experiência do Gemini Live dos usuários em geral.</p>
+<h3 id="phone-japan">Telefone no Japão: o “favorito discreto” mostrado por um banco e um restaurante de yakiniku</h3>
+<p>O Sumitomo Mitsui Banking Corporation introduziu, em fevereiro de 2026, um operador de IA com atendimento 24 horas para consultas telefônicas do serviço financeiro abrangente para pessoas físicas Olive. Segundo a divulgação do grupo SMBC, <strong>72% das consultas-alvo foram resolvidas sem intervenção humana</strong>, e a qualidade das respostas estaria em nível não inferior ao atendimento humano. O importante é o denominador: não são todas as ligações do banco, mas as consultas-alvo relacionadas ao Olive.</p>
+<p>No Yakiniku King, a fornecedora AI Shift anunciou que o AI Worker VoiceAgent automatizou cerca de 150 mil atendimentos telefônicos por mês em 230 lojas em todo o país. Os alvos são lista de espera, reservas para o dia seguinte ou depois e consultas. Também aqui não se escreve que “todos os 150 mil foram concluídos apenas pela IA”. <strong>O número de casos-alvo da automação e a taxa de conclusão são coisas diferentes</strong>.</p>
+<p>Mesmo assim, a direção é clara. No telefone, o interlocutor não pode ver a tela, o tempo de espera vira diretamente insatisfação e as solicitações são fáceis de padronizar. É o lugar onde o valor da IA de voz é mais fácil de contar.</p>
+<h3 id="stores">Lojas: a retirada do McDonald's e a expansão do Taco Bell</h3>
+<p>O McDonald's encerrou em 2024 o experimento de pedidos por voz em drive-thru conduzido com a IBM. Erros se destacaram com ruído, sotaques e pedidos personalizados complexos, e a disseminação em vídeos também foi dolorosa. Por outro lado, o Taco Bell expandiu a IA de voz para uma escala de centenas de lojas. No entanto, também há um relatório de que, em 40 investigações disfarçadas em janeiro de 2025, houve intervenção humana em cerca de 30% dos casos. É um exemplo típico em que se deve ler separadamente o “número de lojas que adotaram” e a “proporção concluída sem humanos”.</p>
+<h3 id="medical">Saúde: a “IA que ouve” se estabeleceu antes da “IA que fala”</h3>
+<p>O registro ambient (ambiental), como o da Abridge, ouve a conversa entre médico e paciente e cria um rascunho do prontuário. Não é que o interlocutor do paciente seja substituído pela IA; o valor é que <strong>o médico é libertado da tela</strong>. A Hippocratic AI, ao contrário, faz e recebe ligações que não invadem o diagnóstico, como agendamentos, acompanhamento após a alta e orientações sobre exames. Na saúde, mais do que “poder falar livremente”, o centro do desenho é “a linha que não se deve cruzar”.</p>
+<h3 id="translation">Tradução: reuniões e óculos</h3>
+<p>O DeepL Voice traduz falas de reuniões quase em tempo real, com legendas e voz. Os óculos Meta AI fazem ouvir no ouvido a tradução de conversas presenciais. A chave da experiência não é apenas a precisão da tradução, mas <strong>quem falou, quanto atrasa e se retorna com a própria voz</strong>. Se o atraso for grande, mesmo sendo preciso, o ritmo da conversa se quebra.</p>
+<h3 id="learning-support">Aprendizado e apoio visual: prática de baixo custo de falha, apoio de alto custo</h3>
+<p>No Video Call do Duolingo Max, conversa-se com a personagem Lily no idioma que se está aprendendo, e ela também se lembra dos assuntos anteriores. O valor é poder fazer quantas vezes quiser uma prática que seria constrangedora com uma pessoa.</p>
+<p>O Be My Eyes, aplicativo que conecta pessoas com deficiência visual a voluntários, acrescentou desde 2023 a descrição visual por IA (Be My AI). Em dezembro de 2026, foi anunciada a direção de combiná-lo com um modelo de voz ao vivo para conversar em tempo real sobre as imagens da câmera. Aqui, uma descrição errada se liga diretamente à segurança; por isso, “poder dizer que não sabe” e “poder transferir para uma pessoa” tornam-se mais importantes do que a naturalidade.</p>
+<h3 id="companion">Companheiros: Cotomo, Character.AI, ElliQ</h3>
+<p>O Cotomo, do Japão, ultrapassou 1 milhão de instalações sem publicidade e depois foi divulgado como tendo mais de 2 milhões de usuários. É especializado em “conversa informal”, valorizando interjeições de escuta e pausas, e seu valor está mais em acompanhar do que em pesquisar. O Character.AI recebeu apoio pela experiência de poder ligar para um personagem favorito.</p>
+<p>O ElliQ, voltado a idosos, em um programa do estado de Nova York, segundo dados divulgados em 2026, teve 94% relatando alívio da solidão e 97% relatando melhora do bem-estar, por autodeclaração. No entanto, é preciso ler com desconto o fato de não ser um ensaio clínico com grupo de controle, mas autodeclaração dos participantes, e de haver oscilação nos valores divulgados do número diário de diálogos, entre 41 e 48 vezes.</p>
+<h3 id="home">Casa: a chegada do Alexa+ ao Japão</h3>
+<p>Foi noticiado que o Alexa+ iniciou o acesso antecipado no Japão em 29 de outubro de 2026 e que, após o acesso antecipado, membros Prime não pagam taxa adicional, enquanto não membros pagam 3.000 ienes por mês. Em casa, mais do que comandos precisos do tipo “apague a luz”, o valor está em poder interpretar pelo contexto pedidos vagos como “deixe como se eu fosse ver um filme”. Por outro lado, os desafios são de quem da família é a voz e como parar funcionamentos incorretos.</p>
+<h2 id="experience-patterns">Padrões comuns da experiência</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Momento agradável</th>
+<th>Por que funciona</th>
+<th>Momento irritante</th>
+<th>Ponto de desenho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espera o silêncio de quem está pensando</td>
+<td>Sensação de segurança por não ser apressado</td>
+<td>Começa a falar ao ficar um pouco em silêncio</td>
+<td>Julgamento do significado do silêncio</td>
+</tr>
+<tr>
+<td>Interjeições de escuta como “aham, aham”</td>
+<td>Sensação de estar sendo ouvido</td>
+<td>Interjeições demais / mecânicas</td>
+<td>Frequência e momento</td>
+</tr>
+<tr>
+<td>Pode interromper com a voz e corrigir</td>
+<td>O controle está consigo</td>
+<td>Não pode interromper e é obrigado a ouvir até o fim</td>
+<td>Detecção de interrupção e velocidade de parada</td>
+</tr>
+<tr>
+<td>A conversa continua enquanto pesquisa</td>
+<td>O tempo de espera desaparece</td>
+<td>O resultado dos bastidores se desvia da conversa</td>
+<td>Delegação e compartilhamento de contexto</td>
+</tr>
+<tr>
+<td>Voz e personalidade estáveis</td>
+<td>Pode ser lembrado como interlocutor</td>
+<td>Com a atualização, a voz vira outra pessoa</td>
+<td>A identidade da voz é uma especificação</td>
+</tr>
+<tr>
+<td>Capta a própria voz mesmo com ruído</td>
+<td>Pode ser usado fora de casa</td>
+<td>Reage à voz de outras pessoas ou à TV</td>
+<td>Separação de falantes e remoção de eco</td>
+</tr>
+</tbody>
+</table></div>
+<p>Em suma, a qualidade da experiência de voz não é decidida apenas por “inteligência × boa voz”. Aumentaram eixos de avaliação que não existiam no texto: <strong>pausas, forma de interromper, capacidade de esperar e estabilidade da voz</strong>.</p>
+<h2 id="fact-check">Verificação de fatos: verificar números e afirmações</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="numbers-image"><figcaption class="kizi-figure-title">Os números de “taxa de automação” não podem ser comparados diretamente</figcaption><img class="kizi-figure-image" src="/figure-assets/e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f.png" alt="Gráfico de barras: IVRy 90%, chat Klarna 80%, PLAGE 78%, SMBC Olive 72%, Mitsui Direct 52,7%, intervenção Taco Bell 30%. Definições diferem por caso." width="2194" height="1072" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">Figura 6: Automação: IVRy 90%, chat Klarna 80%, PLAGE 78%, SMBC Olive 72%, Mitsui Direct 52,7%, intervenção humana Taco Bell cerca de 30%. Denominadores diferem; não ranquear. Figura original.</figcaption></figure>
+<p>Os números da Figura 6 são: taxa de automação do atendimento primário IVRy × Unimat de 90%, proporção atendida pelo Klarna (chat) em 2025 de 80%, automação do atendimento telefônico nas 18 lojas pioneiras PLAGE de 78%, conclusão apenas por IA nas consultas Olive do SMBC de 72%, taxa de resolução fora do horário comercial da Mitsui Direct General Insurance de 52,7% e proporção de intervenção humana no Taco Bell de cerca de 30% (40 investigações disfarçadas em janeiro de 2025; quanto menor, maior a automação). Exceto o Taco Bell, são valores divulgados por cada empresa; para as diferenças de definição, veja a tabela abaixo.</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Afirmação</th>
+<th>Julgamento</th>
+<th>Base e forma de ler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O GPT-Live pode falar enquanto ouve</td>
+<td>Confirmado oficialmente</td>
+<td>A OpenAI declara oficialmente full-duplex e delegação (delegation). Em artigo técnico, também explica que removeu o detector de turnos do caminho de voz.</td>
+</tr>
+<tr>
+<td>150 milhões de pessoas por semana falam com o ChatGPT por voz</td>
+<td>Divulgação da empresa</td>
+<td>Divulgação da OpenAI. É a soma de Voice e Dictation (entrada de voz), e nem todos estão no modo de conversa.</td>
+</tr>
+<tr>
+<td>O SMBC resolve 72% das ligações com IA</td>
+<td>Correto com condições</td>
+<td>O denominador são as consultas-alvo relacionadas ao Olive. Não são todas as ligações do banco. Detalhes do período e da forma de contar são limitados nos materiais divulgados.</td>
+</tr>
+<tr>
+<td>Yakiniku King automatiza 150 mil casos por mês</td>
+<td>Divulgação da empresa</td>
+<td>Anúncio da fornecedora. 230 lojas e cerca de 150 mil casos por mês são a escala-alvo da automação, não a taxa de conclusão.</td>
+</tr>
+<tr>
+<td>O Klarna substitui o trabalho de 700 pessoas com IA</td>
+<td>Fácil de entender mal</td>
+<td>Estimativa da empresa principalmente sobre atendimento por chat. Citá-lo como resultado da IA de voz é impreciso.</td>
+</tr>
+<tr>
+<td>O Sesame Maya é full-duplex</td>
+<td>Impreciso</td>
+<td>A experiência da demonstração é natural, mas a empresa explica que o CSM publicado é um modelo de geração de voz e a estrutura da conversa não está modelada.</td>
+</tr>
+<tr>
+<td>Cotomo tem 2 milhões de pessoas</td>
+<td>Divulgação da empresa</td>
+<td>A divulgação de 2 milhões de “usuários” e a de 1 milhão de “instalações” são indicadores diferentes. Também há oscilação entre materiais na indicação da época de início.</td>
+</tr>
+<tr>
+<td>Com o ElliQ, 94% tiveram alívio da solidão</td>
+<td>Autodeclaração</td>
+<td>Declaração dos participantes do programa estadual. Sem grupo de controle. Também há oscilação nos valores divulgados do número de diálogos (41 / 48 vezes).</td>
+</tr>
+<tr>
+<td>Resposta em 232 ms, nível humano</td>
+<td>Valor ideal</td>
+<td>É uma história de valor mínimo na época do anúncio do GPT-4o. A experiência real varia conforme linha, aparelho e congestionamento.</td>
+</tr>
+<tr>
+<td>Alexa+ no Japão custa 3.000 ienes por mês</td>
+<td>Baseado em notícias</td>
+<td>Várias notícias sobre o início do acesso antecipado em 29 de outubro de 2026 e ausência de taxa adicional para Prime. Confira o preço oficial na exibição mais recente.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Três perguntas para ler os números:</strong> ① Qual é o denominador (todos os casos ou casos com alvo restrito)? ② Qual é a definição de conclusão (apenas não transferir para uma pessoa ou resolver)? ③ Quem divulgou (empresa que adotou, fornecedora ou pesquisa de terceiros)? Com essas três, é possível classificar a maior parte dos slogans da IA de voz.</p>
+<h2 id="risks">Riscos: problemas que aumentam quanto mais natural a voz fica</h2>
+<h3 id="fraud">Fraude: a voz deixou de ser “a própria pessoa”</h3>
+<p>A FTC dos Estados Unidos alerta para fraudes em que a voz de um familiar é clonada a partir de um clipe de voz curto e se simula uma emergência. No Japão, a Polícia Metropolitana também divulga alertas sobre ligações telefônicas e videochamadas em que IA reproduz voz e rosto para se passar por policial, parente etc. A contramedida é menos o julgamento técnico e mais o procedimento. <strong>Se surgir conversa sobre dinheiro, desligue e ligue de volta para um número que você conhece. Defina uma palavra-código da família.</strong></p>
+<h3 id="dependence">Dependência e relação: luz e sombra da IA companheira</h3>
+<p>Em pesquisas sobre o Replika e outros, confirma-se que, ao mesmo tempo em que sentem apoio emocional, há usuários cujo apego se fortalece. A voz tende a parecer mais íntima do que o texto. Justamente por isso, nos serviços de companheiro, questiona-se a coexistência entre o valor de “poder falar a qualquer momento” e um desenho que não substitua as relações humanas reais.</p>
+<h3 id="privacy-responsibility">Privacidade e responsabilidade</h3>
+<p>A voz contém não apenas o conteúdo, mas também condição física, emoções e vozes de pessoas ao redor. Antes de usar, vale confirmar período de armazenamento das gravações, se há uso para aprendizado e consentimento das pessoas ao redor. Além disso, se a IA der uma orientação errada no atendimento telefônico, a responsabilidade é da empresa que a adotou. Quanto mais for uma área em que não basta dizer “a IA disse”, mais importantes se tornam a transferência para uma pessoa e os registros.</p>
+<h2 id="checklist">Lista de verificação para testar e escolher</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>Uso</th>
+<th>Candidatos para testar primeiro</th>
+<th>Pontos a observar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Troca de ideias e conversação em inglês</td>
+<td>ChatGPT Voice / Gemini Live</td>
+<td>Pode ser interrompido, espera, a voz em japonês é estável</td>
+</tr>
+<tr>
+<td>Consultar mostrando</td>
+<td>Gemini Live (câmera e compartilhamento de tela)</td>
+<td>Atraso do vídeo, forma de falar quando explica errado</td>
+</tr>
+<tr>
+<td>Conversa informal e acompanhamento</td>
+<td>Cotomo</td>
+<td>Naturalidade das interjeições, memória dos assuntos, alcance da cobrança</td>
+</tr>
+<tr>
+<td>Ligar para um personagem</td>
+<td>Character.AI</td>
+<td>Método de interrupção (toque ou voz), restrição de idade</td>
+</tr>
+<tr>
+<td>Controle da casa</td>
+<td>Alexa+</td>
+<td>Aparelhos compatíveis, distinção das vozes da família, condições de preço</td>
+</tr>
+<tr>
+<td>Atendimento telefônico de trabalho</td>
+<td>IA telefônica como IVRy</td>
+<td>Definição da taxa de conclusão, transferência para uma pessoa, gravação e registros</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Teste de 5 minutos:</strong> ① Interrompa no meio dizendo “espera um pouco, correção” ② Fique em silêncio pensando por 10 segundos ③ Fale com a televisão ligada ④ Diga nomes próprios e números ⑤ Peça “diga que não sabe o que não sabe” e depois pergunte algo desconhecido. Com esses cinco, descobre-se mais do que com slogans.</p>
+<h2 id="conclusion">Conclusão</h2>
+<p>A IA de voz está mudando de uma máquina que responde para um interlocutor que sustenta o fluxo da conversa. No entanto, o que realmente decidirá sua difusão não são apenas interjeições naturais. São a divisão de tarefas que avança pesquisas nos bastidores, a transferência para uma pessoa quando há falha, a estabilidade de a voz não mudar e a divulgação honesta dos números.</p>
+<p>Da próxima vez que vir um novo serviço de voz, antes de se surpreender com a naturalidade da demonstração, tente perguntar o seguinte. <strong>“Pode ser interrompido? Pode esperar? Pode dizer que não sabe? Pode transferir para uma pessoa?”</strong> A resposta mostra a verdadeira geração desse serviço.</p>
+<h2 id="sources">Fontes</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-gpt-live/">OpenAI, “Introducing GPT-Live”</a> — Anúncio oficial da OpenAI</li>
+<li><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI, “How we built a realtime system for responsive voice AI in six months”</a> — Artigo técnico oficial da OpenAI</li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">Google, “Gemini Live becomes a proactive personal agent”</a> — Blog oficial do Google, 2026-12-14</li>
+<li><a href="https://www.smfg.co.jp/dx_link/article/7000.html">SMBC Group DX-link “Transformação por IA do grupo SMBC”</a> — Divulgação do grupo SMBC</li>
+<li><a href="https://www.aiworker.jp/case-study/voice_agent">AI Shift / Caso de adoção do AI Worker (Yakiniku King)</a> — Divulgação da fornecedora</li>
+<li><a href="https://prtimes.jp/main/html/rd/p/000000022.000123714.html">Starley, Cotomo ultrapassa 2 milhões de usuários (PR TIMES)</a> — Divulgação da empresa</li>
+<li>Duolingo Blog, Video Call with Lily / Duolingo Max — Blog oficial do Duolingo</li>
+<li>Be My Eyes, anúncio de integração com GPT-Live-1.2 (2026-12-18) — Anúncio da Be My Eyes</li>
+<li>New York State Office for the Aging, ElliQ program data (2026) — Dados divulgados pelo estado de Nova York</li>
+<li>FTC consumer alert on AI voice cloning scams; Polícia Metropolitana “Ameaças cibernéticas cada vez mais sofisticadas e uso indevido de IA” — Alerta de órgãos públicos</li>
+<li>Relatos de experiência em redes sociais (Threads / Facebook, publicações de uso do GPT-Live e do Gemini Live de julho a dezembro de 2026) resumidos e consultados — Relatos pessoais de experiência</li>
+</ul>
+<p><em>Nota: Os valores divulgados por empresas baseiam-se nas definições de cada empresa. Entre as figuras deste artigo, o mapa de exemplos de uso e a figura das “pausas” são diagramas esquemáticos, não dados medidos. Preços e alcance da oferta mudam; confirme as informações oficiais antes de usar.</em></p>
+</template>
+<template data-article-translation="zh-CN">
+<h2 id="key-points">要点</h2>
+<ul>
+<li>改变语音AI体验的，不只是声音的自然程度，还包括何时开始说话、何时沉默、如何被打断这种“间隙”的控制。新型全双工（full-duplex）能边听边说、附和对方，并等待正在思考的对方。</li>
+<li>“说话”和“思考”已经分工。表层的语音模型不让对话停顿，背后的前沿模型负责搜索、推理和作业，因此闲聊的轻快与查资料的聪明开始能够兼得。</li>
+<li>普及的主战场与其说是华丽的闲聊，不如说是朴素的电话。银行、餐饮、保险的电话接待，诊疗记录，翻译，视觉支援等，正从即使失败也能挽回、且成果可以计量的地方扩散开来。</li>
+<li>公开数字的分母和定义因案例而异。SMBC的72%，分母是Olive相关的目标咨询；焼肉きんぐ每月约15万件是自动化的对象规模，而不是完成率。数字不能直接拿来排名。</li>
+<li>接下来应关注的，与其说是演示的自然程度，不如说是交接。“能否打断。能否等待。能否说不知道。能否转接给人”，这显示了该服务真正的世代。</li>
+</ul>
+<p>本文基于截至2026年12月31日的公开信息。文中区分官方发布、企业公开数值和个人体验谈，并为数字附上分母。</p>
+<h2 id="what-changed">改变的与其说是“声音”，不如说是“间隙”</h2>
+<p>如果只把语音AI的进化理解为“声音变得更像人了”，就会误判本质。真正改变体验的，是<strong>何时开始说话、何时沉默、如何被打断</strong>这种对话控制。</p>
+<p><strong>结论1. 对话的主导权转移了。</strong> 旧型是“你说完→AI回答”的轮流制。新型全双工（full-duplex）能边听边说、附和对方，并等待正在思考的对方。OpenAI就GPT-Live说明称，它“能边听边说”，并“在1秒内多次判断是说话、倾听还是停止”。</p>
+<p><strong>结论2. “说话”和“思考”已经分工。</strong> 表层的语音模型不让对话停顿，背后的前沿模型负责搜索、推理和作业。因此，闲聊的轻快与查资料的聪明开始能够兼得。</p>
+<p><strong>结论3. 普及的主战场，与其说是华丽的闲聊，不如说是朴素的电话。</strong> 银行、餐饮、保险的电话接待，诊疗记录，翻译，视觉支援。正从即使失败也能挽回、且成果可以计量的地方扩散开来。</p>
+<p>规模感也变了。据OpenAI称，每周有超过1亿5000万人通过语音、语音输入与ChatGPT交谈。Google公布称，Gemini Live的1日用户数在半年内翻了一番，响应速度提高了30%以上。两者都是自家公开数值，但“语音是小众”这一前提已经不成立了。</p>
+<h2 id="use-map">应用案例全景图</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="use-map-image"><figcaption class="kizi-figure-title">应用案例地图：越能自由交谈，失败的设计越重要</figcaption><img class="kizi-figure-image" src="/figure-assets/758a58d28b5a4650cd63cc4f01c094c0e4101507430553b5b31bcafb04ac09ad.png" alt="应用案例地图。横轴是对话自由度，纵轴是失败时的成本。诊疗记录Abridge、患者跟进Hippocratic、视觉支援Be My Eyes、老年人ElliQ、电话接待SMBC・焼肉きんぐ位于上部，翻译、得来速、家中的Alexa+、日常助手ChatGPT・Gemini、角色通话Character.AI、闲聊Cotomo・Sesame位于中部，语言学习Duolingo位于下部" width="2193" height="1193" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图1：将应用案例按“对话自由度”和“失败时的成本”放置的示意图。越靠右上，设计越难。位置是作者的整理，并非测量值。原样刊载原始资料的图。</figcaption></figure>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>领域</th>
+<th>代表案例</th>
+<th>人感受到的价值</th>
+<th>主要失败</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常助手</td>
+<td>ChatGPT Voice（GPT-Live）、Gemini Live</td>
+<td>脱不开手时的咨询、陪练讨论</td>
+<td>打断／无法等待、声音变化</td>
+</tr>
+<tr>
+<td>电话接待</td>
+<td>SMBC AI接线员、焼肉きんぐ、IVRy</td>
+<td>无需等待、24小时</td>
+<td>误解需求、无法转接给人</td>
+</tr>
+<tr>
+<td>店铺点单</td>
+<td>Taco Bell、（已撤退）McDonald's×IBM</td>
+<td>缓解排队与人手不足</td>
+<td>噪音、复杂订单、方言</td>
+</tr>
+<tr>
+<td>医疗</td>
+<td>Abridge（记录）、Hippocratic AI（电话跟进）</td>
+<td>医生看患者而非屏幕</td>
+<td>记录错误、越界到诊断</td>
+</tr>
+<tr>
+<td>翻译</td>
+<td>DeepL Voice、Meta AI眼镜、Gemini Live Translate</td>
+<td>在会议・旅行中当场沟通</td>
+<td>延迟、专有名词、说话人分离</td>
+</tr>
+<tr>
+<td>学习・支援</td>
+<td>Duolingo Video Call、Be My Eyes</td>
+<td>不尴尬的练习伙伴、即时视觉说明</td>
+<td>相信错误的说明</td>
+</tr>
+<tr>
+<td>伙伴</td>
+<td>Cotomo、Character.AI、Sesame、ElliQ</td>
+<td>缓解孤独感、聊天伙伴</td>
+<td>依赖、关系丧失感</td>
+</tr>
+<tr>
+<td>家</td>
+<td>Alexa+（日本于2026年10月早期访问）</td>
+<td>用模糊的说法操作家电・日程</td>
+<td>误动作、区分家人声音</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="timeline-image"><figcaption class="kizi-figure-title">2023〜2026年，从演示到电话与日常的落地</figcaption><img class="kizi-figure-image" src="/figure-assets/71ce1cdbc176267c3ef3999a86ea34b8a6ca965c75aeb96d1db470d3b9e4adfc.png" alt="语音AI年表。展示2023年至2026年的脉络，2024年是演示与实验，2026年是电话与日常的落地引人注目" width="2192" height="908" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图2：2023〜2026年的脉络。2024年是演示与实验，2026年是电话与日常的落地引人注目。原样刊载原始资料的图。</figcaption></figure>
+<h2 id="mechanism">机制的进化：3个世代与分工</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="generations-image"><figcaption class="kizi-figure-title">语音AI的3个世代：从接力棒到重叠交谈的对话</figcaption><img class="kizi-figure-image" src="/figure-assets/a3760573ca40442250baf803cea4d01e4ebd4f3594a378009092ecdb24bc6f6b.png" alt="语音AI的3个世代。第1世代级联型依次处理语音识别、LLM、语音合成，信息会丢失且缓慢。第2世代轮次型S2S直接理解・生成语音，但采用轮流制，会把沉默误解为轮次交替。第3世代全双工边听边说，控制附和・打断・沉默，并在背后深入思考" width="2192" height="911" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图3：第1世代级联型（识别→LLM→合成）、第2世代轮次型speech-to-speech、第3世代全双工。原样刊载原始资料的图。</figcaption></figure>
+<p><strong>第1世代</strong>通过语音识别转为文字，由LLM回答，再用语音合成朗读。虽然能使用聪明的模型，但声音的颤抖和迟疑会在文字化时丢失，且处理是串行的，所以缓慢。<strong>第2世代</strong>直接理解・生成语音，因此速度快、表情也能保留，但仍是轮流制，有时会把沉默误判为“说完了”而插话。OpenAI自己也指出了旧方式的这2点弱点。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="gap-image"><figcaption class="kizi-figure-title">“间隙”的重叠方式</figcaption><img class="kizi-figure-image" src="/figure-assets/91a31e8ec871c72cd8bd2cca2349400cfb84136376d857160db0e39c244c7099.png" alt="对话“间隙”的示意图。在全双工中，附和与打断会与对方的发言重叠" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图4：“间隙”重叠方式的示意图。在全双工中，附和与打断会与发言重叠。这是示意图，并非测量值。原样刊载原始资料的图。</figcaption></figure>
+<p><strong>第3世代</strong>同时持续流动输入与输出。在这里起作用的是分工。</p>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="delegation-image"><figcaption class="kizi-figure-title">负责说话与负责思考的分工（委任）</figcaption><img class="kizi-figure-image" src="/figure-assets/a70565ff6efc72e5f377dbd97620ae230de5912233c576ccf815308f9becb365.png" alt="委任图。前端语音模型维持对话，搜索和深入推理等繁重工作委任给后端模型" width="2192" height="951" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图5：前端语音模型维持对话，繁重工作委任（delegation）给后端。原样刊载原始资料的图。</figcaption></figure>
+<p>GPT-Live将搜索和深入推理委任给背后的模型（发布时为GPT-5.5系列），在结果返回之前继续对话。Gemini Live也在2026年12月的更新中，朝着边说话边并行处理多个任务、挂断电话后仍继续作业并通知的方向发展。也就是说，竞争轴正从“声音的自然程度”转向**“边说话边推进工作的能力”**。</p>
+<p><strong>术语注意：</strong> 即使写着“实时”“可打断”，实际上也有用按钮停止的方式，或只在句子停顿处停止的方式。Character.AI的通话是点击打断的设计，与用声音重叠打断的全双工不同。Sesame的Maya演示因自然程度成为话题，但公开的CSM本身是“沿着上下文说出给定句子”的语音生成模型，该公司承认并未对对话结构本身建模。体验的自然程度与机制的名称，需要分开看。</p>
+<h2 id="services">实际服务深挖</h2>
+<h3 id="daily">日常：ChatGPT与Gemini，日语体验的真实情况</h3>
+<p>2026年7月GPT-Live登场后，日本的SNS上接连出现“像在电话里和人说话一样”“间隙很自然”的惊叹。另一方面，12月也出现了“声音变了”“只剩下Live模式了”等困惑的帖子，以及比较日语声音易听程度的帖子。这里有语音AI特有的问题。<strong>声音既是UI，也是人格</strong>，因此模型更新导致音质改变时，即使性能提升，也会感觉“变成了另一个人”。</p>
+<p>体验谈的模式是共通的。令人高兴的是，它会等待思考中的沉默、能在中途说“等一下”打断它、能作为英语会话练习伙伴无数次陪练。相反，不满在于：在嘈杂场所会对他人的声音作出反应、长时间交谈后摘要会逐渐偏离，以及日语的口音和专有名词的读法。</p>
+<p>Gemini Live结合摄像头・屏幕共享，强项是“边展示边说话”。据报道，2026年12月16日发布了首个能看・听・同时说话的全双工模型“Gemini Live Duplex 1”，以及面向实务的“Gemini Live 1”。不过Duplex 1以面向开发者的提供为主，最好不要与一般用户的Gemini Live体验等同视之。</p>
+<h3 id="phone-japan">日本的电话：银行与烤肉店展示的“朴素的本命”</h3>
+<p>三井住友银行于2026年2月，在面向个人的综合金融服务Olive的电话咨询中引入了24小时应对的AI接线员。据SMBC集团公布，<strong>目标咨询的72%无需经人解决</strong>，响应品质达到不逊于人工的水平。重要的是分母，这不是银行的全部电话，而是Olive相关的目标咨询。</p>
+<p>在焼肉きんぐ，AI Worker VoiceAgent在全国230家店铺每月将约15万件电话应对自动化，提供方AI Shift如此发布。对象包括排队等位・次日以后的预约・咨询。这也没有写成“15万件全部仅靠AI完成”。<strong>自动化的对象件数与完成率是两回事</strong>。</p>
+<p>即便如此，方向是明确的。电话中，对方看不到屏幕，等待时间直接成为不满，需求也容易定型化。这是语音AI的价值最容易计量的地方。</p>
+<h3 id="stores">店铺：McDonald's的撤退与Taco Bell的扩张</h3>
+<p>McDonald's于2024年结束了与IBM推进的得来速语音点单实验。噪音、口音、复杂的定制订单导致错误引人注目，视频扩散也造成了打击。另一方面，Taco Bell将语音AI扩展到数百家店铺规模。不过也有报告称，在2025年1月的40件暗访调查中，约30%有人介入。这是应该把“引入店铺数”与“无人完成的比例”分开阅读的典型案例。</p>
+<h3 id="medical">医疗：“说话的AI”之前，“倾听的AI”先扎根</h3>
+<p>Abridge这类ambient（环境）记录，会听取医生与患者的对话，制作病历草稿。不是与患者交谈的对方换成AI，而是<strong>医生从屏幕中解放出来</strong>，这才是价值。Hippocratic AI则相反，由AI拨打／接听预约・出院后跟进・体检通知等不涉足诊断的电话。在医疗中，比起“能自由交谈”，“不可逾越的界线”才是设计的中心。</p>
+<h3 id="translation">翻译：会议与眼镜</h3>
+<p>DeepL Voice几乎实时地将会议发言字幕・语音翻译。Meta AI眼镜让人在耳边听到面对面交谈的翻译。体验的关键不仅是翻译精度，还包括<strong>谁说了话、延迟多少、是否以自己的声音返回</strong>。延迟大时，即使准确，对话节奏也会崩坏。</p>
+<h3 id="learning-support">学习与视觉支援：失败成本低的练习，高的支援</h3>
+<p>在Duolingo Max的Video Call中，可以用学习语言与角色Lily交谈，她还记得上次的话题。价值在于能无数次进行面对真人时会尴尬的练习。</p>
+<p>Be My Eyes在连接视障者与志愿者的应用中，自2023年起加入了AI视觉说明（Be My AI）。2026年12月公布了与实时语音模型结合、就摄像头影像实时交谈的方向。在这里，错误说明直接关系到安全，因此“能否说不知道”“能否转接给人”比自然程度更重要。</p>
+<h3 id="companion">伙伴：Cotomo、Character.AI、ElliQ</h3>
+<p>日本的Cotomo在无广告的情况下突破100万次安装，其后公布用户超过200万人。它专注于重视附和与间隙的“闲聊”，价值在于陪伴而非查资料。Character.AI能与喜欢的角色通话的体验受到支持。</p>
+<p>面向老年人的ElliQ在纽约州的项目中，据2026年公布数据，94%自我报告孤独感减轻，97%自我报告幸福感改善。不过这不是有对照组的临床试验，而是参与者的自我报告；每1日对话次数的公布值在41次与48次之间摇摆，这一点也需要打折阅读。</p>
+<h3 id="home">家：Alexa+登陆日本</h3>
+<p>据报道，Alexa+于2026年10月29日在日本开始早期访问，早期访问后Prime会员无需额外费用，非会员每月3,000日元。在家中，比起“关灯”式的准确命令，能否结合上下文理解“弄成看电影的感觉”这类模糊请求才是价值。相反，如何区分家人中谁的声音、如何停止误动作是课题。</p>
+<h2 id="experience-patterns">体验的共通模式</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>令人高兴的瞬间</th>
+<th>为何有效</th>
+<th>令人恼火的瞬间</th>
+<th>设计论点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等待思考中的沉默</td>
+<td>不被催促的安心感</td>
+<td>稍一沉默就开始说话</td>
+<td>沉默含义的判定</td>
+</tr>
+<tr>
+<td>“嗯嗯”附和</td>
+<td>被倾听的实感</td>
+<td>附和太多／机械</td>
+<td>频率与时机</td>
+</tr>
+<tr>
+<td>能用声音打断并订正</td>
+<td>主导权在自己手里</td>
+<td>无法打断，被迫听到底</td>
+<td>打断检测与停止速度</td>
+</tr>
+<tr>
+<td>边查边继续对话</td>
+<td>等待时间消失</td>
+<td>背后的结果与对话偏离</td>
+<td>委任与上下文共享</td>
+</tr>
+<tr>
+<td>声音与人格稳定</td>
+<td>能作为对方被记住</td>
+<td>更新后声音变成另一个人</td>
+<td>声音的同一性是规格</td>
+</tr>
+<tr>
+<td>噪音中也能拾取自己的声音</td>
+<td>能在外出时使用</td>
+<td>对他人的声音或TV作出反应</td>
+<td>说话人分离・回声消除</td>
+</tr>
+</tbody>
+</table></div>
+<p>总之，语音体验的品质不只由“聪明×声音好”决定。<strong>间隙、打断方式、等待能力、声音稳定</strong>这些文本中没有的评价轴增加了。</p>
+<h2 id="fact-check">事实核查：验证数字与主张</h2>
+<figure class="kizi-figure kizi-figure-image" data-kizi-figure="image" data-figure-id="numbers-image"><figcaption class="kizi-figure-title">“自动化率”的数字，不能直接比较</figcaption><img class="kizi-figure-image" src="/figure-assets/e615b09fb00277f470418ab8e9412d250fb3ab9315b937046b80fea933b5859f.png" alt="自动化率相关数值的横向柱状图。IVRy与ユニマット一次应对的自动化率90%、Klarna聊天2025年的承担比例80%、PLAGE先行18家店铺电话应答的自动化78%、SMBC Olive咨询仅靠AI完成72%、三井ダイレクト損保营业时间外的解决率52.7%、Taco Bell有人介入的比例30%。分母与定义因案例而异" width="2194" height="1072" loading="lazy" decoding="async"><figcaption class="kizi-figure-caption">图6：各公司公布的“自动化”相关数值。IVRy×ユニマット一次应对的自动化率90%、Klarna（聊天）2025年的承担比例80%、PLAGE先行18家店铺电话应答的自动化78%、SMBC Olive咨询仅靠AI完成72%、三井ダイレクト損保营业时间外的解决率52.7%、Taco Bell有人介入的比例约30%。由于分母与定义不同，不能用于排名。原样刊载原始资料的图。</figcaption></figure>
+<p>图6的数值是：IVRy×ユニマット一次应对的自动化率90%、Klarna（聊天）2025年的承担比例80%、PLAGE先行18家店铺电话应答的自动化78%、SMBC Olive咨询仅靠AI完成72%、三井ダイレクト損保营业时间外的解决率52.7%、Taco Bell有人介入的比例约30%（2025年1月的40件暗访调查。越低越自动化）。Taco Bell以外均为各公司公布值，定义差异请参照下表。</p>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>主张</th>
+<th>判定</th>
+<th>依据与读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-Live能边听边说</td>
+<td>官方确认</td>
+<td>OpenAI官方明记full-duplex与委任（delegation）。技术文章也说明将轮次检测器移出语音路径。</td>
+</tr>
+<tr>
+<td>每周1.5亿人用语音与ChatGPT交谈</td>
+<td>企业公布</td>
+<td>OpenAI公布。是Voice与Dictation（语音输入）的合计，并非所有人都是对话模式。</td>
+</tr>
+<tr>
+<td>SMBC用AI解决了电话的72%</td>
+<td>有条件地准确</td>
+<td>分母是Olive相关的目标咨询。不是银行整体的电话。期间与计数方法的细节在公布资料中有限。</td>
+</tr>
+<tr>
+<td>焼肉きんぐ每月15万件自动化</td>
+<td>企业公布</td>
+<td>提供方发布。230家店铺・每月约15万件是自动化对象的规模，不是完成率。</td>
+</tr>
+<tr>
+<td>Klarna的AI替代了700人的工作</td>
+<td>容易误解</td>
+<td>主要是聊天应对的企业估算。将其引用为语音AI的成果不准确。</td>
+</tr>
+<tr>
+<td>Sesame Maya是全双工</td>
+<td>不准确</td>
+<td>演示体验自然，但公开的CSM是语音生成模型，该公司说明对话结构尚未建模。</td>
+</tr>
+<tr>
+<td>Cotomo有200万人</td>
+<td>企业公布</td>
+<td>200万“用户”公布与100万“安装”公布指标不同。开始时期的表述在资料间也有摇摆。</td>
+</tr>
+<tr>
+<td>ElliQ使94%的人孤独减轻</td>
+<td>自我报告</td>
+<td>州项目参与者的报告。无对照组。对话次数的公布值也有摇摆（41次／48次）。</td>
+</tr>
+<tr>
+<td>响应232ms达到人类水平</td>
+<td>理想值</td>
+<td>GPT-4o发布时的最小值级别说法。实际体验因线路・终端・拥堵而变。</td>
+</tr>
+<tr>
+<td>Alexa+日本每月3,000日元</td>
+<td>基于报道</td>
+<td>多家报道称2026年10月29日开始早期访问，Prime无需额外费用。正式价格请以官方最新显示确认。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>阅读数字的3个问题：</strong> ①分母是什么（全部件数，还是缩小对象后的件数） ②完成的定义是什么（只是没有转接给人，还是已解决） ③是谁公布的（引入企业、销售方，还是第三方调查）。靠这3点，就能分辨语音AI宣传话术的大部分。</p>
+<h2 id="risks">风险：声音越自然，问题越多</h2>
+<h3 id="fraud">诈骗：“声音是本人”已不再成立</h3>
+<p>美国FTC提醒注意从短音频片段复制家人声音、伪装紧急情况的诈骗。日本警视厅也公布了注意AI再现声音和面孔、冒充警察・亲属等进行电话・视频通话的提醒。对策与其说是技术判定，不如说是程序。<strong>一谈到钱就挂断，拨回自己知道的号码。约定家人的暗号。</strong></p>
+<h3 id="dependence">依赖与关系：伙伴AI的光与影</h3>
+<p>Replika等研究确认，有些用户在感受到情感支援的同时，依恋也会增强。语音比文本更容易感到亲密。正因如此，伙伴类服务被要求兼顾“随时能聊”的价值与不替代现实人际关系的设计。</p>
+<h3 id="privacy-responsibility">隐私与责任</h3>
+<p>语音中不仅有内容，还包含身体状况・情绪・周围人的声音。录音保存期间、是否用于学习、周围人的同意，希望在利用前确认。此外，电话接待中AI给出错误指引时，责任在引入企业。越是不能以“AI说的”了事的领域，向人的交接与记录越重要。</p>
+<h2 id="checklist">试用与选择清单</h2>
+<div class="table-wrap" role="region" tabindex="0"><table class="data-table">
+<thead>
+<tr>
+<th>用途</th>
+<th>先试的候选</th>
+<th>关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>陪练讨论・英语会话</td>
+<td>ChatGPT Voice / Gemini Live</td>
+<td>能否打断、能否等待、日语声音是否稳定</td>
+</tr>
+<tr>
+<td>边展示边咨询</td>
+<td>Gemini Live（摄像头・屏幕共享）</td>
+<td>影像延迟、错误说明时的说法</td>
+</tr>
+<tr>
+<td>闲聊・陪伴</td>
+<td>Cotomo</td>
+<td>附和的自然程度、话题记忆、收费范围</td>
+</tr>
+<tr>
+<td>与角色通话</td>
+<td>Character.AI</td>
+<td>打断方式（点击还是声音）、年龄限制</td>
+</tr>
+<tr>
+<td>家的操作</td>
+<td>Alexa+</td>
+<td>对应设备、区分家人声音、价格条件</td>
+</tr>
+<tr>
+<td>工作电话接待</td>
+<td>IVRy等电话AI</td>
+<td>完成率的定义、向人的交接、录音与日志</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5分钟测试：</strong> ①中途说“等一下，订正”打断 ②思考10秒保持沉默 ③开着电视说话 ④说专有名词和数字 ⑤先拜托“不知道的就说不知道”，再问不知道的事。靠这5点，能比宣传话术了解更多。</p>
+<h2 id="conclusion">结论</h2>
+<p>语音AI正从做出回答的机器，变成承担对话流程的对方。不过，真正决定普及的，不只是自然的附和。还有在背后推进查资料的分工、失败时交给人的交接、声音不变的稳定性，以及数字的诚实公布。</p>
+<p>下次看到新的语音服务时，在惊叹演示的自然程度之前，请这样问。<strong>“能否打断。能否等待。能否说不知道。能否转接给人。”</strong> 其答案显示了该服务真正的世代。</p>
+<h2 id="sources">出处</h2>
+<ul>
+<li><a href="https://openai.com/index/introducing-gpt-live/">OpenAI, “Introducing GPT-Live”</a> — OpenAI官方发布</li>
+<li><a href="https://openai.com/index/continuous-voice-interaction-with-gpt-live/">OpenAI, “How we built a realtime system for responsive voice AI in six months”</a> — OpenAI官方技术文章</li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/">Google, “Gemini Live becomes a proactive personal agent”</a> — Google官方博客、2026-12-14</li>
+<li><a href="https://www.smfg.co.jp/dx_link/article/7000.html">SMBC集团 DX-link「SMBCグループのAIトランスフォーメーション」</a> — SMBC集团公布</li>
+<li><a href="https://www.aiworker.jp/case-study/voice_agent">AI Shift / AI Worker引入案例（焼肉きんぐ）</a> — 提供方公布</li>
+<li><a href="https://prtimes.jp/main/html/rd/p/000000022.000123714.html">Starley, Cotomo 200万用户突破（PR TIMES）</a> — 企业公布</li>
+<li>Duolingo Blog, Video Call with Lily / Duolingo Max — Duolingo官方博客</li>
+<li>Be My Eyes, GPT-Live-1.2連携発表（2026-12-18） — Be My Eyes发布</li>
+<li>New York State Office for the Aging, ElliQ program data (2026) — 纽约州公布数据</li>
+<li>FTC consumer alert on AI voice cloning scams; 警视厅「巧妙化するサイバー脅威とAIの悪用」 — 公共机构的提醒</li>
+<li>总结参照SNS上的体验谈（Threads / Facebook、2026年7〜12月的GPT-Live・Gemini Live利用帖子） — 个人体验谈</li>
+</ul>
+<p><em>注：企业公布值基于各公司的定义。本文的图中，应用案例地图与“间隙”图是示意图，并非测量数据。价格・提供范围会变更，利用前请确认官方信息。</em></p>
+</template>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-top"><p class="footer-statement" data-i18n-html="footerStatement"><span>飽くなき</span><em>知の探究</em></p><nav class="footer-links" aria-label="フッターナビゲーション"><a href="/" data-i18n="topPage">トップページ</a><a href="/feed.xml">RSS</a><a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener">Yuki Orita / Studio Rizi ↗</a></nav></div>
+    <div class="footer-bottom"><span>© 2026 kizi</span><span>Independent news / Hiroshima, Japan</span></div>
+  </footer>
+  <script src="/assets/app.js?v=10" defer></script>
+  <script src="/assets/reader.js?v=19" defer></script>
+</body>
+</html>
