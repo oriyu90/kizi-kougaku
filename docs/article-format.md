@@ -1,6 +1,6 @@
 # kizi 記事形式（正本）
 
-最終改訂: 2026-12-31
+最終改訂: 2027-01-03
 
 この文書は、kiziの記事を「記事更新」フロー（ファイルを受け取り、記事として整えて公開する作業）で作成・更新・公開するための共通契約である。`kizi`、`kizi-kougaku`、`kizi-other` の3リポジトリで同一内容を維持する。
 
@@ -197,7 +197,8 @@ p
 - 文書・レイアウト要素: `section` / `article` / `box`（div）/ `inline`（span）/ `p` / `h1`〜`h6`（`h1` は記事H1と重複させないため `h2` として描画）/ `strong` 等の強調 / `code` / `pre` / `blockquote` / リスト / 表 / `hr` / `br` / `label` / `input` / `output` / `button` / `select` / `option` / `textarea` / `details` / `summary` / `figure` / `figcaption`。
 - 図形要素: `canvas`（SVG座標空間、`viewBox` 必須）/ `group` / `rect` / `circle` / `ellipse` / `line` / `polyline` / `polygon` / `path` / `text` / `tspan` / `defs` / `linear-gradient` / `radial-gradient` / `stop` / `pattern` / `clip-path` / `mask` / `title` / `desc`。SVG属性は公開仕様の許可リスト内だけを使い、`fill` 等の色は色名・16進・rgb/hsl・`url(#id)`（同一scene内のローカル参照のみ）、`transform` は translate/rotate/scale/skew/matrix の数値指定だけを許可する。SVGの `id` はscene内で一意とし、描画時にsceneごとに接頭辞を付けて翻訳templateや他sceneと衝突させない。
 - レイアウトクラスは定義済みだけ: `card` / `panel` / `row` / `stack` / `grid` / `grid-2` / `grid-3` / `tile` / `muted` / `badge` / `spacer`。任意CSS・`style` 属性は禁止。スマホ幅ではグリッドが段階的に1列化し、320px幅まで横はみ出ししない。
-- 状態・操作: `data-var`（input/select/textareaで変数宣言。range・numberは数値、checkboxは真偽、text・select・textareaは文字列）、`data-text`（`{{変数名}}` を含むテキストで内容全体を置換）、`data-bind-*`（許可されたSVG属性へ変数を代入、式評価なし）、`data-show`（変数名または `!変数名` で条件表示）、`data-reset`（buttonで全状態を初期値へ）、共有状態（同名・同型の入力は同じ状態を共有し、初出の入力が初期値を決める。記事本文全体で共有する）、`data-plot="lissajous"`（groupに付け、`data-frequency` / `data-phase` / `data-density` の変数で制御する専用曲線）。
+- 状態・操作: `data-var`（input/select/textareaで変数宣言。range・numberは数値、checkboxは真偽、text・select・textareaは文字列）、`data-state="名前=リテラル"`（初期状態の宣言）、`data-text`（`{{式}}` を含むテキストで内容全体を置換）、`data-bind-*`（許可されたSVG属性へ式の値を代入。`fill` / `stroke` / `transform` / `points` も可）、`data-show`（変数名・`!変数名`・条件式で表示切替）、`data-set="名前=式"`（buttonで状態を変更。タブ・選択UI用）、`data-play="変数名"`（buttonで変数をアニメーション。`data-play-from` / `data-play-to` / `data-play-duration`（ms）/ `data-play-loop` / `data-play-scale="log"` を指定でき、再押下で一時停止、`prefers-reduced-motion` では終端値へ即時移動）、`data-reset`（buttonで全状態を初期値へ）、共有状態（同名・同型の入力は同じ状態を共有し、初出の入力が初期値を決める。記事本文全体で共有する）、`data-plot="lissajous"`（groupに付け、`data-frequency` / `data-phase` / `data-density` の変数で制御する専用曲線）。
+- 式（2027-01-03拡張）: `{{式}}`・`data-show`・`data-set` の式はサンドボックス評価する。四則・剰余・累乗・比較・論理・三項演算子、関数 `exp` / `log` / `sqrt` / `abs` / `sin` / `cos` / `tan` / `floor` / `ceil` / `round` / `min` / `max` / `clamp` / `pow` / `fixed(値,桁)`、定数 `pi` / `e`、単一引用符の文字列リテラルだけを許可する。プロパティアクセス・未知関数・任意コードは公開前チェックでエラー。温度スライダーのsoftmax、予算配分タイル、多様体上の勾配射影のような計算を伴う操作図はこの式で書く。
 - 入力種別は `range` / `number` / `checkbox` / `text` のみ。操作部品はキーボードで操作でき、タップ領域は48px以上とする。
 
 安全・互換の制限（GPT MDとの差分。いずれも公開前チェックでエラーになり公開されない）:

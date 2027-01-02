@@ -272,6 +272,7 @@ function applyVisualSettings() {
 }
 
 function updateTranslatedChrome() {
+  if (!window.__kiziArticleTitle && document.querySelector("[data-article-body]")) window.__kiziArticleTitle = document.title;
   document.documentElement.lang = readerSettings.language;
   document.documentElement.dir = readerSettings.language === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -297,7 +298,7 @@ function updateTranslatedChrome() {
   const isFavoritesPage = Boolean(document.querySelector("[data-favorites-page]"));
   const isReadLaterPage = Boolean(document.querySelector("[data-read-later-page]"));
   document.title = isArticle
-    ? `${t("articleTitle")} | kizi`
+    ? (window.__kiziArticleTitle || document.title)
     : isFavoritesPage
       ? `${t("favorites")} | kizi`
       : isReadLaterPage
@@ -1008,8 +1009,10 @@ initReader();
 (function initKiziScenesModule() {
   // State is shared by variable name across every scene in one article
   // body (same-name, same-type controls share state; the first control
-  // initializes it), matching the GPT MD Scene model. No expression
-  // evaluation: data-text / data-bind-* only substitute {{variable}}.
+  // initializes it), matching the GPT MD Scene model. Templates may
+  // contain sandboxed arithmetic expressions ({{exp(x/tau)}} etc.)
+  // evaluated by the whitelist evaluator below; arbitrary code and
+  // property access are never accepted (validator: scripts/scene.mjs).
   var scopes = typeof WeakMap === "function" ? new WeakMap() : null;
   function scopeOf(element) {
     return (element.closest && element.closest("[data-article-body]")) || document.body;
@@ -1031,12 +1034,181 @@ initReader();
   function formatValue(value) {
     if (value === undefined || value === null) return "";
     if (typeof value === "boolean") return value ? "true" : "false";
+    if (typeof value === "number") return isFinite(value) ? String(Math.round(value * 10000) / 10000) : "";
     return String(value);
   }
+  var EXPR_FUNCTIONS = {
+    exp: Math.exp, log: Math.log, sqrt: Math.sqrt, abs: Math.abs,
+    sin: Math.sin, cos: Math.cos, tan: Math.tan,
+    floor: Math.floor, ceil: Math.ceil, round: Math.round,
+    min: Math.min, max: Math.max,
+    clamp: function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); },
+    pow: Math.pow,
+    fixed: function (v, digits) {
+      return Number(v).toFixed(Math.min(10, Math.max(0, Math.round(digits || 0))));
+    }
+  };
+  var EXPR_CONSTANTS = { pi: Math.PI, e: Math.E, "true": true, "false": false };
+  function tokenizeExpr(source) {
+    var tokens = [], i = 0;
+    while (i < source.length) {
+      var ch = source.charAt(i), m;
+      if (/\s/.test(ch)) { i += 1; continue; }
+      if (/[0-9.]/.test(ch)) {
+        m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(source.slice(i));
+        if (!m) throw new Error("bad number");
+        tokens.push({ type: "number", value: Number(m[0]) }); i += m[0].length; continue;
+      }
+      if (ch === "'") {
+        var end = source.indexOf("'", i + 1);
+        if (end < 0) throw new Error("unterminated string");
+        var value = source.slice(i + 1, end);
+        if (/[<>\\]/.test(value) || value.length > 100) throw new Error("string not allowed");
+        tokens.push({ type: "string", value: value }); i = end + 1; continue;
+      }
+      if (/[A-Za-z_]/.test(ch)) {
+        m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(source.slice(i));
+        tokens.push({ type: "name", value: m[0] }); i += m[0].length; continue;
+      }
+      var two = source.slice(i, i + 2);
+      if (["==", "!=", "<=", ">=", "&&", "||"].indexOf(two) >= 0) {
+        tokens.push({ type: "op", value: two }); i += 2; continue;
+      }
+      if ("+-*/%^<>!?:(),".indexOf(ch) >= 0) {
+        tokens.push({ type: "op", value: ch }); i += 1; continue;
+      }
+      throw new Error("character not allowed");
+    }
+    return tokens;
+  }
+  function parseExpr(source) {
+    if (!source || !String(source).trim() || String(source).length > 4000) throw new Error("bad expression");
+    var tokens = tokenizeExpr(String(source)), pos = 0;
+    function peek() { return tokens[pos]; }
+    function next() { return tokens[pos++]; }
+    function expect(value) {
+      var token = next();
+      if (!token || token.value !== value) throw new Error("expected " + value);
+    }
+    function parseTernary() {
+      var cond = parseOr();
+      if (peek() && peek().value === "?") {
+        next(); var a = parseTernary(); expect(":"); var b = parseTernary();
+        return { kind: "ternary", cond: cond, a: a, b: b };
+      }
+      return cond;
+    }
+    function binary(parseOperand, ops) {
+      var left = parseOperand();
+      while (peek() && peek().type === "op" && ops.indexOf(peek().value) >= 0) {
+        var op = next().value;
+        left = { kind: "binary", op: op, left: left, right: parseOperand() };
+      }
+      return left;
+    }
+    function parseOr() { return binary(parseAnd, ["||"]); }
+    function parseAnd() { return binary(parseEquality, ["&&"]); }
+    function parseEquality() { return binary(parseCompare, ["==", "!="]); }
+    function parseCompare() { return binary(parseAdd, ["<", ">", "<=", ">="]); }
+    function parseAdd() { return binary(parseMul, ["+", "-"]); }
+    function parseMul() { return binary(parsePower, ["*", "/", "%"]); }
+    function parsePower() {
+      var base = parseUnary();
+      if (peek() && peek().value === "^") {
+        next(); return { kind: "binary", op: "^", left: base, right: parsePower() };
+      }
+      return base;
+    }
+    function parseUnary() {
+      if (peek() && (peek().value === "-" || peek().value === "!")) {
+        var op = next().value;
+        return { kind: "unary", op: op, arg: parseUnary() };
+      }
+      return parsePrimary();
+    }
+    function parsePrimary() {
+      var token = next();
+      if (!token) throw new Error("unexpected end");
+      if (token.type === "number" || token.type === "string") return { kind: "literal", value: token.value };
+      if (token.value === "(") { var inner = parseTernary(); expect(")"); return inner; }
+      if (token.type === "name") {
+        if (peek() && peek().value === "(") {
+          if (!EXPR_FUNCTIONS[token.value]) throw new Error("function not allowed");
+          next();
+          var args = [];
+          if (!(peek() && peek().value === ")")) {
+            args.push(parseTernary());
+            while (peek() && peek().value === ",") { next(); args.push(parseTernary()); }
+          }
+          expect(")");
+          if (args.length < 1 || args.length > 3) throw new Error("bad argument count");
+          return { kind: "call", name: token.value, args: args };
+        }
+        return { kind: "name", name: token.value };
+      }
+      throw new Error("unexpected token");
+    }
+    var ast = parseTernary();
+    if (pos !== tokens.length) throw new Error("trailing tokens");
+    return ast;
+  }
+  function evalExpr(node, state) {
+    var left, right, value;
+    switch (node.kind) {
+      case "literal": return node.value;
+      case "name":
+        if (node.name in EXPR_CONSTANTS) return EXPR_CONSTANTS[node.name];
+        return state[node.name];
+      case "unary":
+        value = evalExpr(node.arg, state);
+        return node.op === "-" ? -Number(value) : !value;
+      case "ternary":
+        return evalExpr(node.cond, state) ? evalExpr(node.a, state) : evalExpr(node.b, state);
+      case "call":
+        return EXPR_FUNCTIONS[node.name].apply(null, node.args.map(function (arg) {
+          return evalExpr(arg, state);
+        }));
+      case "binary":
+        if (node.op === "&&") return Boolean(evalExpr(node.left, state)) && Boolean(evalExpr(node.right, state));
+        if (node.op === "||") return Boolean(evalExpr(node.left, state)) || Boolean(evalExpr(node.right, state));
+        left = evalExpr(node.left, state); right = evalExpr(node.right, state);
+        switch (node.op) {
+          case "+": return (typeof left === "string" || typeof right === "string")
+            ? String(left == null ? "" : left) + String(right == null ? "" : right)
+            : Number(left) + Number(right);
+          case "-": return Number(left) - Number(right);
+          case "*": return Number(left) * Number(right);
+          case "/": return Number(left) / Number(right);
+          case "%": return Number(left) % Number(right);
+          case "^": return Math.pow(Number(left), Number(right));
+          case "==": return left === right || (left !== "" && right !== "" && Number(left) === Number(right));
+          case "!=": return !(left === right || (left !== "" && right !== "" && Number(left) === Number(right)));
+          case "<": return Number(left) < Number(right);
+          case ">": return Number(left) > Number(right);
+          case "<=": return Number(left) <= Number(right);
+          case ">=": return Number(left) >= Number(right);
+        }
+        return undefined;
+    }
+    return undefined;
+  }
+  function evaluate(source, state) { return evalExpr(parseExpr(source), state); }
   function interpolate(template, state) {
-    return template.replace(/\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}/g, function (_, name) {
-      return formatValue(state[name]);
+    return String(template).replace(/\{\{([\s\S]*?)\}\}/g, function (_, expression) {
+      try { return formatValue(evaluate(expression.trim(), state)); } catch (error) { return ""; }
     });
+  }
+  function showValue(spec, state) {
+    if (/^!?[A-Za-z_][A-Za-z0-9_]*$/.test(spec)) {
+      var negated = spec.charAt(0) === "!";
+      var value = state[negated ? spec.slice(1) : spec];
+      return negated ? !value : Boolean(value);
+    }
+    try { return Boolean(evaluate(spec, state)); } catch (error) { return false; }
+  }
+  function parseAssignment(value) {
+    var match = /^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([\s\S]+)$/.exec(value || "");
+    return match ? { name: match[1], expr: match[2].trim() } : null;
   }
   function lissajousPoints(group, state) {
     var svg = group.closest("svg");
@@ -1059,7 +1231,16 @@ initReader();
   function ensureState(scope) {
     var record = scopes ? scopes.get(scope) : scope._kiziSceneState;
     if (record) return record;
-    record = { state: {}, initial: {} };
+    record = { state: {}, initial: {}, animations: {} };
+    scope.querySelectorAll("[data-kizi-scene] [data-state]").forEach(function (element) {
+      var assignment = parseAssignment(element.getAttribute("data-state"));
+      if (assignment && !(assignment.name in record.state)) {
+        try {
+          record.state[assignment.name] = evaluate(assignment.expr, {});
+          record.initial[assignment.name] = record.state[assignment.name];
+        } catch (error) { /* 静的表示のまま */ }
+      }
+    });
     scope.querySelectorAll("[data-kizi-scene] [data-var]").forEach(function (control) {
       var name = control.getAttribute("data-var");
       if (!(name in record.state)) {
@@ -1088,16 +1269,59 @@ initReader();
         }
       });
       if (element.hasAttribute && element.hasAttribute("data-show")) {
-        var spec = element.getAttribute("data-show");
-        var negated = spec.charAt(0) === "!";
-        var value = state[negated ? spec.slice(1) : spec];
-        element.hidden = negated ? Boolean(value) : !value;
+        element.hidden = !showValue(element.getAttribute("data-show"), state);
       }
       if (element.getAttribute && element.getAttribute("data-plot") === "lissajous") {
         var line = element.querySelector(".kizi-scene-plot-line");
         if (line) line.setAttribute("points", lissajousPoints(element, state));
       }
     });
+  }
+  function stopAnimation(record, name) {
+    if (record.animations[name]) {
+      cancelAnimationFrame(record.animations[name]);
+      delete record.animations[name];
+    }
+  }
+  function playAnimation(scope, button) {
+    var record = ensureState(scope);
+    var name = button.getAttribute("data-play");
+    if (record.animations[name]) { stopAnimation(record, name); return; }
+    var to = Number(button.getAttribute("data-play-to"));
+    if (!isFinite(to)) return;
+    var fromAttr = button.getAttribute("data-play-from");
+    var from = fromAttr === null ? Number(record.state[name]) : Number(fromAttr);
+    if (!isFinite(from)) from = to;
+    var duration = Math.min(60000, Math.max(100, Number(button.getAttribute("data-play-duration")) || 4000));
+    var loop = button.getAttribute("data-play-loop") === "true";
+    var logScale = button.getAttribute("data-play-scale") === "log" && from > 0 && to > 0;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      record.state[name] = to; applyState(scope); return;
+    }
+    var direction = 1;
+    var startValue = from;
+    var startTime = null;
+    function frame(now) {
+      if (startTime === null) startTime = now;
+      var t = Math.min(1, (now - startTime) / duration);
+      var eased = t * t * (3 - 2 * t);
+      var target = direction > 0 ? to : from;
+      record.state[name] = logScale
+        ? Math.exp(Math.log(startValue) + (Math.log(target) - Math.log(startValue)) * eased)
+        : startValue + (target - startValue) * eased;
+      applyState(scope);
+      if (t < 1) {
+        record.animations[name] = requestAnimationFrame(frame);
+      } else if (loop) {
+        direction = -direction; startValue = record.state[name]; startTime = null;
+        record.animations[name] = requestAnimationFrame(frame);
+      } else {
+        delete record.animations[name];
+      }
+    }
+    record.state[name] = from;
+    applyState(scope);
+    record.animations[name] = requestAnimationFrame(frame);
   }
   var seenScenes = typeof WeakSet === "function" ? new WeakSet() : null;
   function initScenes(root) {
@@ -1107,8 +1331,6 @@ initReader();
     if (!scope) return;
     var scenes = scope.querySelectorAll("[data-kizi-scene]");
     if (!scenes.length) return;
-    // applyState itself mutates the DOM; only re-apply for scene nodes
-    // that are new (e.g. after a language swap), never in a loop.
     var fresh = false;
     scenes.forEach(function (scene) {
       if (!seenScenes || !seenScenes.has(scene)) { fresh = true; if (seenScenes) seenScenes.add(scene); }
@@ -1116,24 +1338,37 @@ initReader();
     if (!fresh) return;
     try { applyState(scope); } catch (error) { /* 静的表示のまま */ }
   }
-  // Event delegation, like the figure slider: works even when the article
-  // body was swapped for a translation or initialization was missed.
   function delegatedScene(event) {
     var target = event.target;
     if (!target || !target.closest || !target.closest("[data-kizi-scene]")) return;
     var scope = scopeOf(target);
     try {
-      var reset = target.closest("[data-reset]");
-      if (reset && event.type === "click") {
-        var record = ensureState(scope);
-        Object.keys(record.initial).forEach(function (name) { record.state[name] = record.initial[name]; });
-        applyState(scope);
-        return;
+      var record = ensureState(scope);
+      if (event.type === "click") {
+        var reset = target.closest("[data-reset]");
+        if (reset) {
+          Object.keys(record.animations).forEach(function (name) { stopAnimation(record, name); });
+          Object.keys(record.initial).forEach(function (name) { record.state[name] = record.initial[name]; });
+          applyState(scope);
+          return;
+        }
+        var play = target.closest("[data-play]");
+        if (play) { playAnimation(scope, play); return; }
+        var setter = target.closest("[data-set]");
+        if (setter) {
+          var assignment = parseAssignment(setter.getAttribute("data-set"));
+          if (assignment) {
+            stopAnimation(record, assignment.name);
+            record.state[assignment.name] = evaluate(assignment.expr, record.state);
+            applyState(scope);
+          }
+          return;
+        }
       }
       var control = target.closest("[data-var]");
       if (!control) return;
-      var state = ensureState(scope).state;
-      state[control.getAttribute("data-var")] = readControl(control);
+      stopAnimation(record, control.getAttribute("data-var"));
+      record.state[control.getAttribute("data-var")] = readControl(control);
       applyState(scope);
     } catch (error) { /* 表示は静的値のまま */ }
   }

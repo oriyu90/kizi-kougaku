@@ -71,3 +71,28 @@ test("extractScenes validates fences and cross-scene variable types", () => {
   assert.equal(scenes.length, 2);
   assert.deepEqual(errors, []);
 });
+
+test("evaluates sandboxed expressions, data-state, data-set and data-show conditions", () => {
+  const html = renderScene([
+    'box data-state="part=1"',
+    '  button data-set="part=2"',
+    '    | "two"',
+    '  box data-show="part==1"',
+    '    | "first"',
+    '  box data-show="part==2"',
+    '    | "second"',
+    'input type="range" data-var="tau" min="0.05" max="2" step="0.01" value="2"',
+    'canvas viewBox="0 0 340 120"',
+    '  circle cx="170" cy="62" data-bind-r="{{5+exp(1.15/tau)*4}}" data-bind-fill="{{tau<0.2 ? \'#7c3aed\' : \'#a5b4fc\'}}"',
+    'p data-text="tau={{fixed(tau,2)}} p={{fixed(exp(1.15/tau),3)}}"',
+    'button data-play="tau" data-play-from="2" data-play-to="0.05" data-play-duration="4200" data-play-scale="log"',
+    '  | "play"'
+  ].join("\n"));
+  assert.match(html, /data-show="part==1">/);
+  assert.match(html, /data-show="part==2" hidden>/);
+  assert.match(html, /tau=2\.00/);
+  assert.match(html, /fill="#a5b4fc"/);
+  assert.throws(() => renderScene('p data-text="{{alert(1)}}"'), /invalid scene/);
+  assert.throws(() => renderScene('p data-text="{{tau.constructor}}"'), /invalid scene/);
+  assert.throws(() => renderScene('box data-set="x=1"\n  | "x"'), /invalid scene/);
+});

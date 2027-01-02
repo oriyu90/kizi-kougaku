@@ -56,6 +56,75 @@
   },
   "articles": [
     {
+      "id": "2027.1.3.1",
+      "date": "2027-01-03",
+      "order": 1,
+      "category": "engineering",
+      "secondaryCategories": [],
+      "title": "GSQ-RCOとは何か",
+      "description": "GSQ-RCOはモデル名でも新フォーマットでもなく、丸め方とビット配分を勾配で最適化する量子化の作り方である。温度・予算・多様体の操作図、851テンソルの実配分、配布元評価と独立再現の食い違いまでを切り分けて解説する。",
+      "translations": {
+        "en": {
+          "title": "What Is GSQ-RCO?",
+          "subtitle": "Reading how quantization is “made,” with manipulable figures and real numbers",
+          "description": "GSQ-RCO is neither a model name nor a new format, but a way of making quantized models that optimizes rounding and bit allocation with gradients. We unpack it through manipulable figures for temperature, budget, and manifolds, the real allocation across 851 tensors, and the disagreements between distributor evaluations and independent reproductions."
+        },
+        "pt": {
+          "title": "O que é o GSQ-RCO",
+          "subtitle": "Como ler a “receita” da quantização com figuras interativas e números reais",
+          "description": "O GSQ-RCO não é nome de modelo nem um formato novo: é uma receita de quantização que otimiza por gradiente a forma de arredondar e a alocação de bits. Explicamos, separando-os, os diagramas interativos de temperatura, orçamento e variedade, a alocação real de 851 tensores e as divergências entre a avaliação do distribuidor e reproduções independentes."
+        },
+        "de": {
+          "title": "Was ist GSQ-RCO?",
+          "subtitle": "Die „Machart“ der Quantisierung, gelesen mit bedienbaren Diagrammen und echten Zahlen",
+          "description": "GSQ-RCO ist weder ein Modellname noch ein neues Format, sondern eine Machart der Quantisierung, die Rundungsweise und Bitverteilung per Gradienten optimiert. Wir erklären bedienbare Diagramme zu Temperatur, Budget und Mannigfaltigkeit, die tatsächliche Verteilung der 851 Tensoren sowie die Abweichungen zwischen Anbieterbewertung und unabhängiger Reproduktion."
+        },
+        "zh-CN": {
+          "title": "GSQ-RCO是什么",
+          "subtitle": "用可操作的图和实物数值来读量子化的“做法”",
+          "description": "GSQ-RCO既不是模型名，也不是新格式，而是用梯度优化舍入方式和比特分配的量子化做法。本文区分讲解温度、预算、流形的操作图，851个张量的实际分配，以及发布方评测与独立复现之间的分歧。"
+        },
+        "ar": {
+          "title": "ما هو GSQ-RCO؟",
+          "subtitle": "قراءة «طريقة صنع» التكميم بأشكال قابلة للتحريك وأرقام الملف الفعلي",
+          "description": "GSQ-RCO ليس اسم نموذج ولا تنسيقًا جديدًا، بل طريقة صنع للتكميم تُحسّن التقريب وتخصيص البتات بالتدرّج. نشرح بأشكال قابلة للتشغيل للحرارة والميزانية ومتعدد الشعب، والتخصيص الفعلي عبر 851 موتّرًا، وصولًا إلى اختلاف تقييم جهة التوزيع عن إعادة الإنتاج المستقلة."
+        }
+      },
+      "readingMinutes": 10,
+      "author": "kizi編集部",
+      "url": "/articles/2027.1.3.1",
+      "figures": [
+        {
+          "name": "pipeline.webp",
+          "hash": "b3d67f00e45d8ee89b0bffa37039ac787100c925b094cb244bcf9d7fa57fe391",
+          "ext": "webp",
+          "size": 218338,
+          "contentType": "image/webp"
+        },
+        {
+          "name": "ista.jpg",
+          "hash": "d51c2824c31e45cc8ed1b47d675ccbc5e5ddfdf5061115d4969336361f0b3d08",
+          "ext": "jpg",
+          "size": 119474,
+          "contentType": "image/jpeg"
+        },
+        {
+          "name": "eth.jpg",
+          "hash": "d5bc4356ddfffcfdbda09ec98646a18ab62da7d90e1cdcd832fd456d3c7f1d3f",
+          "ext": "jpg",
+          "size": 164531,
+          "contentType": "image/jpeg"
+        },
+        {
+          "name": "rtx4090.jpg",
+          "hash": "520d54a5a36e38a6e7d467e177d95946987c905765a62832786a086769665214",
+          "ext": "jpg",
+          "size": 475477,
+          "contentType": "image/jpeg"
+        }
+      ]
+    },
+    {
       "id": "2026.12.31.2",
       "date": "2026-12-31",
       "order": 2,

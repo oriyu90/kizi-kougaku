@@ -15,9 +15,12 @@
 // references are never accepted: commands, attributes, classes and values
 // are allow-listed and validated here, rendered to static HTML (usable
 // without JavaScript), and enhanced by the shared runtime in
-// website/assets/reader.js. State (data-var / data-text / data-bind-* /
-// data-show / data-reset / data-plot="lissajous") is declarative only;
-// no expression evaluation.
+// website/assets/reader.js. State (data-var / data-state / data-text /
+// data-bind-* / data-show / data-set / data-play / data-reset /
+// data-plot="lissajous") is declarative only. Templates may contain
+// sandboxed arithmetic expressions ({{exp(x/tau)}} etc.) parsed and
+// evaluated by the whitelist evaluator below; arbitrary code, property
+// access and external references are never accepted.
 
 import { createHash } from "node:crypto";
 import { escapeHtml } from "./figure.mjs";
@@ -85,12 +88,15 @@ const SVG_ATTRS = new Set([
 const BINDABLE_ATTRS = new Set([
   "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry",
   "width", "height", "opacity", "fill-opacity", "stroke-opacity",
-  "stroke-width", "font-size", "offset", "stop-opacity"
+  "stroke-width", "font-size", "offset", "stop-opacity",
+  "fill", "stroke", "transform", "points"
 ]);
 const INPUT_ATTRS = new Set(["type", "min", "max", "step", "value", "checked", "placeholder"]);
 const INPUT_TYPES = new Set(["range", "number", "checkbox", "text"]);
 const STATE_ATTRS = new Set([
-  "data-var", "data-text", "data-show", "data-reset",
+  "data-var", "data-state", "data-text", "data-show", "data-reset",
+  "data-set", "data-play", "data-play-from", "data-play-to",
+  "data-play-duration", "data-play-loop", "data-play-scale",
   "data-plot", "data-frequency", "data-phase", "data-density"
 ]);
 
@@ -113,6 +119,181 @@ function templateVars(template) {
   let match;
   while ((match = pattern.exec(template)) !== null) vars.push(match[1]);
   return vars;
+}
+
+// --- Sandboxed expression evaluator (shared semantics with reader.js) ---
+const EXPR_FUNCTIONS = {
+  exp: Math.exp, log: Math.log, sqrt: Math.sqrt, abs: Math.abs,
+  sin: Math.sin, cos: Math.cos, tan: Math.tan,
+  floor: Math.floor, ceil: Math.ceil, round: Math.round,
+  min: Math.min, max: Math.max,
+  clamp: (v, lo, hi) => Math.min(hi, Math.max(lo, v)),
+  pow: Math.pow,
+  fixed: (v, digits) => Number(v).toFixed(Math.min(10, Math.max(0, Math.round(digits || 0))))
+};
+const EXPR_CONSTANTS = { pi: Math.PI, e: Math.E, true: true, false: false };
+function tokenizeExpr(source) {
+  const tokens = [];
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i];
+    if (/\s/.test(ch)) { i += 1; continue; }
+    if (/[0-9.]/.test(ch)) {
+      const m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(source.slice(i));
+      if (!m) throw new Error(`bad number in expression: ${source}`);
+      tokens.push({ type: "number", value: Number(m[0]) }); i += m[0].length; continue;
+    }
+    if (ch === "'") {
+      const end = source.indexOf("'", i + 1);
+      if (end < 0) throw new Error(`unterminated string in expression: ${source}`);
+      const value = source.slice(i + 1, end);
+      if (/[<>\\]/.test(value) || value.length > 100) throw new Error("string literal not allowed in expression");
+      tokens.push({ type: "string", value }); i = end + 1; continue;
+    }
+    if (/[A-Za-z_]/.test(ch)) {
+      const m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(source.slice(i));
+      tokens.push({ type: "name", value: m[0] }); i += m[0].length; continue;
+    }
+    const two = source.slice(i, i + 2);
+    if (["==", "!=", "<=", ">=", "&&", "||"].includes(two)) {
+      tokens.push({ type: "op", value: two }); i += 2; continue;
+    }
+    if ("+-*/%^<>!?:(),".includes(ch)) {
+      tokens.push({ type: "op", value: ch }); i += 1; continue;
+    }
+    throw new Error(`character not allowed in expression: ${ch}`);
+  }
+  return tokens;
+}
+function parseExpr(source) {
+  if (typeof source !== "string" || !source.trim() || source.length > 4000) {
+    throw new Error("expression is empty or too long");
+  }
+  const tokens = tokenizeExpr(source);
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const next = () => tokens[pos++];
+  function expect(value) {
+    const token = next();
+    if (!token || token.value !== value) throw new Error(`expected ${value} in expression: ${source}`);
+  }
+  function parseTernary() {
+    const cond = parseOr();
+    if (peek() && peek().value === "?") {
+      next(); const a = parseTernary(); expect(":"); const b = parseTernary();
+      return { kind: "ternary", cond, a, b };
+    }
+    return cond;
+  }
+  function binary(parseOperand, ops) {
+    let left = parseOperand();
+    while (peek() && peek().type === "op" && ops.includes(peek().value)) {
+      const op = next().value;
+      left = { kind: "binary", op, left, right: parseOperand() };
+    }
+    return left;
+  }
+  const parseOr = () => binary(parseAnd, ["||"]);
+  const parseAnd = () => binary(parseEquality, ["&&"]);
+  const parseEquality = () => binary(parseCompare, ["==", "!="]);
+  const parseCompare = () => binary(parseAdd, ["<", ">", "<=", ">="]);
+  const parseAdd = () => binary(parseMul, ["+", "-"]);
+  const parseMul = () => binary(parsePower, ["*", "/", "%"]);
+  function parsePower() {
+    const base = parseUnary();
+    if (peek() && peek().value === "^") {
+      next(); return { kind: "binary", op: "^", left: base, right: parsePower() };
+    }
+    return base;
+  }
+  function parseUnary() {
+    if (peek() && (peek().value === "-" || peek().value === "!")) {
+      const op = next().value;
+      return { kind: "unary", op, arg: parseUnary() };
+    }
+    return parsePrimary();
+  }
+  function parsePrimary() {
+    const token = next();
+    if (!token) throw new Error(`unexpected end of expression: ${source}`);
+    if (token.type === "number" || token.type === "string") return { kind: "literal", value: token.value };
+    if (token.value === "(") { const inner = parseTernary(); expect(")"); return inner; }
+    if (token.type === "name") {
+      if (peek() && peek().value === "(") {
+        if (!EXPR_FUNCTIONS[token.value]) throw new Error(`function not allowed in expression: ${token.value}`);
+        next();
+        const args = [];
+        if (!(peek() && peek().value === ")")) {
+          args.push(parseTernary());
+          while (peek() && peek().value === ",") { next(); args.push(parseTernary()); }
+        }
+        expect(")");
+        if (args.length < 1 || args.length > 3) throw new Error(`bad argument count: ${token.value}`);
+        return { kind: "call", name: token.value, args };
+      }
+      return { kind: "name", name: token.value };
+    }
+    throw new Error(`unexpected token in expression: ${source}`);
+  }
+  const ast = parseTernary();
+  if (pos !== tokens.length) throw new Error(`trailing tokens in expression: ${source}`);
+  return ast;
+}
+function evalExpr(node, state) {
+  switch (node.kind) {
+    case "literal": return node.value;
+    case "name":
+      if (node.name in EXPR_CONSTANTS) return EXPR_CONSTANTS[node.name];
+      return state instanceof Map ? state.get(node.name) : state[node.name];
+    case "unary": {
+      const value = evalExpr(node.arg, state);
+      return node.op === "-" ? -Number(value) : !value;
+    }
+    case "ternary":
+      return evalExpr(node.cond, state) ? evalExpr(node.a, state) : evalExpr(node.b, state);
+    case "call":
+      return EXPR_FUNCTIONS[node.name](...node.args.map((arg) => evalExpr(arg, state)));
+    case "binary": {
+      if (node.op === "&&") return Boolean(evalExpr(node.left, state)) && Boolean(evalExpr(node.right, state));
+      if (node.op === "||") return Boolean(evalExpr(node.left, state)) || Boolean(evalExpr(node.right, state));
+      const left = evalExpr(node.left, state);
+      const right = evalExpr(node.right, state);
+      switch (node.op) {
+        case "+": return typeof left === "string" || typeof right === "string"
+          ? String(left ?? "") + String(right ?? "") : Number(left) + Number(right);
+        case "-": return Number(left) - Number(right);
+        case "*": return Number(left) * Number(right);
+        case "/": return Number(left) / Number(right);
+        case "%": return Number(left) % Number(right);
+        case "^": return Math.pow(Number(left), Number(right));
+        case "==": return left === right || Number(left) === Number(right) && left !== "" && right !== "";
+        case "!=": return !(left === right || Number(left) === Number(right) && left !== "" && right !== "");
+        case "<": return Number(left) < Number(right);
+        case ">": return Number(left) > Number(right);
+        case "<=": return Number(left) <= Number(right);
+        case ">=": return Number(left) >= Number(right);
+        default: return undefined;
+      }
+    }
+    default: return undefined;
+  }
+}
+export function evaluateExpression(source, state) {
+  return evalExpr(parseExpr(source), state);
+}
+function templateExpressions(template) {
+  const expressions = [];
+  const pattern = /\{\{([\s\S]*?)\}\}/g;
+  let match;
+  while ((match = pattern.exec(template)) !== null) expressions.push(match[1].trim());
+  return expressions;
+}
+function checkExpression(source, at, errors) {
+  try { parseExpr(source); } catch (error) { errors.push(`${at}: ${error.message}`); }
+}
+function parseAssignment(value) {
+  const match = /^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([\s\S]+)$/.exec(value || "");
+  return match ? { name: match[1], expr: match[2].trim() } : null;
 }
 
 // Parse one scene fence body into a node tree. Returns { root, errors }.
@@ -223,7 +404,11 @@ function validateNode(node, context, errors) {
     if (key.startsWith("data-bind-")) {
       const target = key.slice("data-bind-".length);
       if (!BINDABLE_ATTRS.has(target)) errors.push(`${at}: data-bind-${target} is not a bindable attribute`);
-      else if (!/^\{\{\s*[A-Za-z_][A-Za-z0-9_]*\s*\}\}$/.test(value)) errors.push(`${at}: ${key} must be "{{variable}}"`);
+      else {
+        const expressions = templateExpressions(value);
+        if (!expressions.length) errors.push(`${at}: ${key} must contain {{expression}}`);
+        for (const expression of expressions) checkExpression(expression, at, errors);
+      }
       continue;
     }
     const allowed = COMMON_ATTRS.has(key) || STATE_ATTRS.has(key)
@@ -318,13 +503,56 @@ function validateNode(node, context, errors) {
   }
   if (attrs.has("data-text")) {
     const template = attrs.get("data-text");
-    if (!isPlainText(template, 500) || !templateVars(template).length) {
-      errors.push(`${at}: data-text must be plain text containing {{variable}}`);
+    const expressions = templateExpressions(template);
+    if (!isPlainText(template, 500) || !expressions.length) {
+      errors.push(`${at}: data-text must be plain text containing {{expression}}`);
     }
+    for (const expression of expressions) checkExpression(expression, at, errors);
     if (node.children.length) errors.push(`${at}: data-text replaces content; do not add children`);
   }
-  if (attrs.has("data-show") && !/^!?[A-Za-z_][A-Za-z0-9_]*$/.test(attrs.get("data-show"))) {
-    errors.push(`${at}: data-show must be a variable name or !variable`);
+  if (attrs.has("data-state")) {
+    const assignment = parseAssignment(attrs.get("data-state"));
+    if (!assignment) errors.push(`${at}: data-state must be "name=literal"`);
+    else {
+      checkExpression(assignment.expr, at, errors);
+      try {
+        const value = evaluateExpression(assignment.expr, new Map());
+        const kind = typeof value === "number" ? "number" : typeof value === "boolean" ? "boolean" : "string";
+        const existing = context.vars.get(assignment.name);
+        if (existing && existing !== kind) {
+          errors.push(`${at}: variable ${assignment.name} declared with conflicting types (${existing} / ${kind})`);
+        } else if (!existing) {
+          context.vars.set(assignment.name, kind);
+          context.initials.set(assignment.name, value);
+        }
+      } catch { /* parse error already recorded */ }
+    }
+  }
+  if (attrs.has("data-show")) {
+    const spec = attrs.get("data-show");
+    if (/^!?[A-Za-z_][A-Za-z0-9_]*$/.test(spec)) { /* legacy form */ }
+    else checkExpression(spec, at, errors);
+  }
+  if (attrs.has("data-set")) {
+    if (command !== "button") errors.push(`${at}: data-set is only allowed on button`);
+    const assignment = parseAssignment(attrs.get("data-set"));
+    if (!assignment) errors.push(`${at}: data-set must be "name=expression"`);
+    else checkExpression(assignment.expr, at, errors);
+  }
+  if (attrs.has("data-play")) {
+    if (command !== "button") errors.push(`${at}: data-play is only allowed on button`);
+    if (!VAR_PATTERN.test(attrs.get("data-play"))) errors.push(`${at}: data-play must name a variable`);
+    for (const key of ["data-play-from", "data-play-to", "data-play-duration"]) {
+      if (attrs.has(key) && !PLAIN_NUMBER_PATTERN.test(attrs.get(key))) {
+        errors.push(`${at}: ${key} must be a number`);
+      }
+    }
+    if (attrs.has("data-play-loop") && !["true", "false"].includes(attrs.get("data-play-loop"))) {
+      errors.push(`${at}: data-play-loop must be true/false`);
+    }
+    if (attrs.has("data-play-scale") && !["linear", "log"].includes(attrs.get("data-play-scale"))) {
+      errors.push(`${at}: data-play-scale must be linear/log`);
+    }
   }
   if (attrs.has("data-reset") && command !== "button") {
     errors.push(`${at}: data-reset is only allowed on button`);
@@ -379,8 +607,23 @@ function formatStateValue(value) {
   return String(value);
 }
 function interpolate(template, initials) {
-  return template.replace(/\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}/g,
-    (_, name) => formatStateValue(initials.get(name)));
+  return template.replace(/\{\{([\s\S]*?)\}\}/g, (_, expression) => {
+    try {
+      const value = evaluateExpression(expression.trim(), initials);
+      if (typeof value === "number") {
+        return Number.isFinite(value) ? String(Math.round(value * 10000) / 10000) : "";
+      }
+      return formatStateValue(value);
+    } catch { return ""; }
+  });
+}
+function showValue(spec, initials) {
+  if (/^!?[A-Za-z_][A-Za-z0-9_]*$/.test(spec)) {
+    const negated = spec.startsWith("!");
+    const value = initials.get(negated ? spec.slice(1) : spec);
+    return negated ? !value : Boolean(value);
+  }
+  try { return Boolean(evaluateExpression(spec, initials)); } catch { return false; }
 }
 function lissajousPoints(frequency, phaseDegrees, density, viewBox) {
   const [vx, vy, vw, vh] = viewBox;
@@ -412,12 +655,7 @@ function renderNode(node, env) {
   }
   if (classes.length) attrs.push(`class="${escapeHtml(classes.join(" "))}"`);
   let hidden = false;
-  if (node.attrs.has("data-show")) {
-    const spec = node.attrs.get("data-show");
-    const negated = spec.startsWith("!");
-    const value = env.initials.get(negated ? spec.slice(1) : spec);
-    hidden = negated ? Boolean(value) : !value;
-  }
+  if (node.attrs.has("data-show")) hidden = !showValue(node.attrs.get("data-show"), env.initials);
   for (const [key, value] of node.attrs) {
     if (key === "class") continue;
     if (key === "id") {

@@ -5,8 +5,9 @@
     <link>https://kizi-kougaku.pages.dev/</link>
     <description>工学に関わるニュースを、理学や経済とのつながりまで読み解く。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 15:00:00 GMT</lastBuildDate>
     <atom:link href="https://kizi-kougaku.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item><title>GSQ-RCOとは何か</title><link>https://kizi.pages.dev/articles/2027.1.3.1</link><guid isPermaLink="true">https://kizi.pages.dev/articles/2027.1.3.1</guid><pubDate>Sat, 02 Jan 2027 15:00:00 GMT</pubDate><category>工学</category><description>GSQ-RCOはモデル名でも新フォーマットでもなく、丸め方とビット配分を勾配で最適化する量子化の作り方である。温度・予算・多様体の操作図、851テンソルの実配分、配布元評価と独立再現の食い違いまでを切り分けて解説する。</description></item>
     <item>
       <title>声が「返事」から「会話」になった日</title>
       <link>https://kizi.pages.dev/articles/2026.12.31.2</link>
